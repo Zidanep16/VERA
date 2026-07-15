@@ -1,79 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VERA · Nav Bar</title>
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Google Fonts (Inter) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-  <!-- External CSS -->
-  <link rel="stylesheet" href=".css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERA — Navigation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../navbar.css">
 </head>
 <body>
 
-  <!-- ===== FIXED NAVIGATION ===== -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-container">
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
 
-      <!-- Logo VERA -->
-      <a href="#" class="logo" aria-label="VERA home">
-        <i class="fas fa-shield-alt"></i>
-        VERA<span>.</span>
-      </a>
+    <a href="#" class="navbar__logo" aria-label="VERA home">
+      <img src="image.jpg" alt="VERA" class="navbar__logo-img">
+    </a>
 
-      <!-- Desktop navigation links -->
-      <ul class="nav-links">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Book Ride</a></li>
-        <li><a href="#">Safety</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">FAQ</a></li>
-        <li><a href="#">Contact</a></li>
-        <li><a href="#" class="login-link">Login</a></li>
-        <li><a href="#" class="signup-link">Sign Up</a></li>
+    <nav class="navbar__nav" id="navMenu" aria-label="Primary">
+      <ul class="navbar__links">
+        <li><a href="#home" class="navbar__link is-active">Home</a></li>
+        <li><a href="#book-ride" class="navbar__link">Book Ride</a></li>
+        <li><a href="#safety" class="navbar__link">Safety</a></li>
+        <li><a href="#about" class="navbar__link">About</a></li>
+        <li><a href="#faq" class="navbar__link">FAQ</a></li>
+        <li><a href="#contact" class="navbar__link">Contact</a></li>
       </ul>
 
-      <!-- Hamburger button (mobile) -->
-      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
-        <i class="fas fa-bars" id="hamburgerIcon"></i>
-      </button>
+      <div class="navbar__auth navbar__auth--mobile">
+        <a href="#login" class="btn btn--ghost">Login</a>
+        <a href="#signup" class="btn btn--solid">Sign Up</a>
+      </div>
+    </nav>
 
+    <div class="navbar__auth navbar__auth--desktop">
+      <a href="#login" class="btn btn--ghost">Login</a>
+      <a href="#signup" class="btn btn--solid">Sign Up</a>
     </div>
-  </nav>
 
-  <!-- ===== MOBILE MENU (hidden by default) ===== -->
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#">Home</a>
-    <a href="#">Book Ride</a>
-    <a href="#">Safety</a>
-    <a href="#">About</a>
-    <a href="#">FAQ</a>
-    <a href="#">Contact</a>
-    <a href="#" class="m-login">Login</a>
-    <a href="#" class="m-signup">Sign Up</a>
+    <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+      <span class="navbar__bar"></span>
+      <span class="navbar__bar"></span>
+      <span class="navbar__bar"></span>
+    </button>
+
   </div>
+</header>
 
-  <!-- ===== PAGE CONTENT (demo) ===== -->
-  <main class="hero-placeholder">
-    <h1>Safe. Reliable. VERA.</h1>
-    <p>
-      Scroll to see the fixed navbar stay on top. Resize your browser to see the hamburger menu appear.<br>
-      <span class="badge">✨ Figma‑inspired nav: clean, spaced, with login/signup styles</span>
-    </p>
-    <div class="card-grid">
-      <div class="card">🚗 Book Ride</div>
-      <div class="card">🛡️ Safety</div>
-      <div class="card">❓ FAQ</div>
-      <div class="card">📞 Contact</div>
-    </div>
-    <p class="note">Logo features “VERA” with a subtle shield icon, matching the Figma design direction. The navbar remains fixed at the top.</p>
-  </main>
+<div class="navbar__overlay" id="navOverlay"></div>
 
-  <!-- ===== JAVASCRIPT ===== -->
-  <script src="script.js"></script>
+<script src="../navbar.js"></script>
+<script src="../navbarLoader.js"></script>
 </body>
 </html>
