@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reusable Chatbot Window</title>
+    <!-- Internal CSS -->
+    <style>
+        /* ----- reset & base ----- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(145deg, #f5f7fc 0%, #e6ecf5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        /* ----- demo container (just to show the widget) ----- */
+        .demo-wrapper {
+            width: 100%;
+            max-width: 1300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .demo-card {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 20px 40px -12px rgba(0,20,40,0.3);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .demo-card h2 {
+            font-weight: 500;
+            color: #1a2639;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-card p {
+            color: #2c3e50;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ----- CHATBOT WINDOW (reusable component) ----- */
+        .chatbot-window {
+            --chat-primary: #4f7df3;
+            --chat-primary-light: #eef3fe;
+            --chat-bg: #ffffff;
+            --chat-border: #d9e0eb;
+            --chat-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.35);
+            --chat-radius: 24px;
+            --chat-header-bg: #ffffff;
+            --chat-msg-user: #4f7df3;
+            --chat-msg-bot: #f1f4fa;
+            --chat-text-dark: #1e293b;
+            --chat-text-light: #475569;
+
+            width: 380px;
+            max-width: 100%;
+            background: var(--chat-bg);
+            border-radius: var(--chat-radius);
+            border: 1px solid var(--chat-border);
+            box-shadow: var(--chat-shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        /* header */
+        .chatbot-header {
+            padding: 1.2rem 1.5rem;
+            background: var(--chat-header-bg);
+            border-bottom: 1px solid var(--chat-border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chatbot-header .avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--chat-primary);
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .chatbot-header .title {
+            font-weight: 600;
+            color: var(--chat-text-dark);
+            letter-spacing: -0.01em;
+        }
+
+        .chatbot-header .subtitle {
+            font-size: 0.8rem;
+            color: var(--chat-text-light);
+            opacity: 0.8;
+        }
+
+        .chatbot-header .spacer {
+            flex: 1;
+        }
+
+        .chatbot-header .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #2ecc71;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.2);
+        }
+
+        /* messages container */
+        .chatbot-messages {
+            padding: 1.25rem 1.25rem 0.5rem 1.25rem;
+            flex: 1;
+            min-height: 320px;
+            max-height: 420px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            background: #fafcff;
+            scroll-behavior: smooth;
+        }
+
+        .chatbot-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: #eef2f7;
+            border-radius: 12px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 12px;
+        }
+
+        /* message bubbles */
+        .message {
+            max-width: 85%;
+            padding: 0.7rem 1rem;
+            border-radius: 18px;
+            line-height: 1.5;
+            word-break: break-word;
+            animation: fadeSlide 0.25s ease;
+            font-size: 0.95rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--chat-msg-user);
+            color: white;
+            border-bottom-right-radius: 6px;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background: var(--chat-msg-bot);
+            color: var(--chat-text-dark);
+            border-bottom-left-radius: 6px;
+        }
+
+        .message .timestamp {
+            font-size: 0.65rem;
+            opacity: 0.6;
+            margin-top: 4px;
+            display: block;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+
+        .message.user .timestamp {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .message.bot .timestamp {
+            color: var(--chat-text-light);
+        }
+
+        /* typing indicator (bot) */
+        .typing-indicator {
+            align-self: flex-start;
+            background: var(--chat-msg-bot);
+            padding: 0.7rem 1.2rem;
+            border-radius: 18px;
+            border-bottom-left-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #94a3b8;
+            border-radius: 20px;
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* input area */
+        .chatbot-input-area {
+            padding: 0.8rem 1.25rem 1.25rem 1.25rem;
+            background: #ffffff;
+            border-top: 1px solid var(--chat-border);
+            display: flex;
+            gap: 0.6rem;
+            align-items: flex-end;
+        }
+
+        .chatbot-input-area textarea {
+            flex: 1;
+            border: 1px solid var(--chat-border);
+            border-radius: 30px;
+            padding: 0.7rem 1.2rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: none;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
+            background: #f8fafd;
+            min-height: 46px;
+            max-height: 120px;
+            line-height: 1.4;
+        }
+
+        .chatbot-input-area textarea:focus {
+            border-color: var(--chat-primary);
+            box-shadow: 0 0 0 3px rgba(79, 125, 243, 0.15);
+            background: white;
+        }
+
+        .chatbot-input-area textarea::placeholder {
+            color: #9aa8bb;
+            font-weight: 300;
+        }
+
+        .chatbot-input-area button {
+            background: var(--chat-primary);
+            border: none;
+            color: white;
+            width: 46px;
+            height: 46px;
+            border-radius: 46px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            flex-shrink: 0;
+            box-shadow: 0 6px 12px -6px rgba(79, 125, 243, 0.3);
+        }
+
+        .chatbot-input-area button:hover {
+            background: #3a66db;
+            transform: scale(0.96);
+        }
+
+        .chatbot-input-area button:active {
+            transform: scale(0.92);
+        }
+
+        /* footer / small note */
+        .chatbot-footer {
+            padding: 0.4rem 1.25rem 0.8rem 1.25rem;
+            font-size: 0.7rem;
+            color: var(--chat-text-light);
+            opacity: 0.5;
+            text-align: center;
+            border-top: 1px solid transparent;
+            background: #fafcff;
+        }
+
+        /* responsive */
+        @media (max-width: 480px) {
+            .chatbot-window {
+                width: 100%;
+                border-radius: 20px;
+            }
+            .demo-card {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-wrapper">
+        <div class="demo-card">
+            <!-- CHATBOT WINDOW — reusable component -->
+            <div id="chatbotRoot" class="chatbot-window">
+                <!-- header -->
+                <div class="chatbot-header">
+                    <div class="avatar">AI</div>
+                    <div>
+                        <div class="title">Chat Assistant</div>
+                        <div class="subtitle">always ready</div>
+                    </div>
+                    <span class="spacer"></span>
+                    <span class="status-dot"></span>
+                </div>
+                <!-- messages -->
+                <div id="chatMessages" class="chatbot-messages">
+                    <!-- messages will be injected by js -->
+                </div>
+                <!-- input -->
+                <div class="chatbot-input-area">
+                    <textarea id="chatInput" rows="1" placeholder="Type a message…" aria-label="Chat message"></textarea>
+                    <button id="chatSendBtn" aria-label="Send message">➤</button>
+                </div>
+                <div class="chatbot-footer">powered by reusable widget</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External JS (chatbot.js) -->
+    <script src="chatbot.js"></script>
+    <!-- small init script: uses the external module -->
+</body>
+</html>
