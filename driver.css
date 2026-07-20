@@ -1,0 +1,369 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f5fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        /* main card – Uber style, clean & light */
+        .profile-card {
+            max-width: 900px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15), 0 4px 18px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
+        }
+
+        /* header : avatar + name + badge */
+        .profile-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #eef2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+            border: 2px solid #e6ebf2;
+        }
+
+        .avatar i {
+            font-size: 4.5rem;
+            color: #7e8c9e;
+        }
+
+        /* status badge – Uber style (green = online) */
+        .status-badge {
+            position: absolute;
+            bottom: 6px;
+            right: 4px;
+            background: #2ecc71;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: white;
+            box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.3);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+
+        .name-title {
+            flex: 1;
+        }
+
+        .name-title h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1e2a3a;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        /* empty field placeholder style */
+        .name-title h1 .empty-field {
+            display: inline-block;
+            min-width: 140px;
+            border-bottom: 2px dashed #d0d9e6;
+            padding-bottom: 2px;
+            color: #2c3e50;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .name-title h1 small {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #6b7d93;
+            background: #f0f4fa;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #e2e9f2;
+            letter-spacing: 0.3px;
+        }
+
+        .name-title h1 small.empty-tag {
+            color: #6b7d93;
+            border-color: #e2e9f2;
+        }
+
+        .driver-tag {
+            display: inline-block;
+            background: #f0f5ff;
+            padding: 0.35rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e3a6b;
+            border: 1px solid #dce6f2;
+            margin-top: 0.4rem;
+        }
+
+        .driver-tag i {
+            margin-right: 6px;
+            color: #3b7bcf;
+        }
+
+        .driver-tag .empty-placeholder {
+            color: #5f7390;
+            font-weight: 400;
+        }
+
+        /* stat grid – Uber trips & ratings */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.2rem;
+            margin: 1.8rem 0 2rem;
+        }
+
+        .stat-item {
+            background: #f8faff;
+            border-radius: 24px;
+            padding: 1.2rem 0.6rem;
+            text-align: center;
+            border: 1px solid #eaf0f8;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .stat-item:hover {
+            background: #ffffff;
+            border-color: #cbd8e8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f1c2e;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #60758e;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            color: #3b7bcf;
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            display: block;
+            opacity: 0.7;
+        }
+
+        /* info panel: bio + vehicle */
+        .info-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            background: #f8faff;
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            border: 1px solid #eaf0f8;
+            margin-bottom: 2rem;
+        }
+
+        .bio {
+            flex: 2;
+            min-width: 200px;
+        }
+
+        .bio h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e3a6b;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bio h3 i {
+            color: #3b7bcf;
+        }
+
+        .bio p {
+            color: #2c405a;
+            line-height: 1.6;
+            font-size: 0.98rem;
+            opacity: 0.9;
+            min-height: 2.4rem;
+        }
+
+        .bio p .empty-bio {
+            color: #6f86a3;
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+        }
+
+        .vehicle-details {
+            flex: 1.2;
+            min-width: 160px;
+        }
+
+        .vehicle-details h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e3a6b;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vehicle-details h3 i {
+            color: #3b7bcf;
+        }
+
+        .vehicle-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.45rem 0;
+            border-bottom: 1px solid #e9eff6;
+            color: #1f344b;
+            font-size: 0.95rem;
+        }
+
+        .vehicle-item span:first-child {
+            opacity: 0.6;
+            font-weight: 400;
+        }
+
+        .vehicle-item span:last-child {
+            font-weight: 500;
+        }
+
+        .vehicle-item .empty-value {
+            color: #6f86a3;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* actions – Uber style buttons */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 0.2rem;
+        }
+
+        .btn {
+            background: #f0f4fa;
+            border: 1px solid #dce6f2;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1a2d47;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn i {
+            color: #4d6e92;
+        }
+
+        .btn-primary {
+            background: #1e2a3a;
+            border: 1px solid #1e2a3a;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-primary i {
+            color: #b0c8e5;
+        }
+
+        .btn-primary:hover {
+            background: #2a3a50;
+            border-color: #2a3a50;
+            transform: scale(1.01);
+        }
+
+        .btn-outline:hover {
+            background: #e9eff7;
+            border-color: #c5d3e5;
+        }
+
+        @media (max-width: 600px) {
+            .profile-card {
+                padding: 1.5rem;
+            }
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+            .name-title h1 {
+                font-size: 1.6rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .info-panel {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+            .actions {
+                justify-content: center;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
