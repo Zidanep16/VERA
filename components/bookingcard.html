@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Vera · Booking Card</title>
+  <!-- external CSS -->
+  <link rel="stylesheet" href="../booking.css" />
+</head>
+<body>
+  <div class="booking-card" id="bookingCard">
+    <!-- header -->
+    <div class="card-header">
+      <h2>
+        Ride
+        <span>Vera</span>
+      </h2>
+      <div class="driver-badge">
+        <span>Driver ID</span>
+        <span class="badge-id"></span>
+      </div>
+    </div>
+
+    <!-- driver profile -->
+    <div class="driver-profile">
+      <div class="driver-avatar" id="driverAvatar">JD</div>
+      <div class="driver-meta">
+        <div class="driver-name">
+          <!-- Driver name left blank -->
+          <span class="driver-name-placeholder"></span>
+          <span class="verified">✓ verified</span>
+        </div>
+        <div class="driver-vehicle">
+          <!-- Vehicle info left blank -->
+          <span class="vehicle-placeholder"></span>
+          <i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- trip details -->
+    <div class="trip-details">
+      <div class="trip-row">
+        <div class="trip-icon">📍</div>
+        <div class="trip-content">
+          <div class="trip-label">PICKUP</div>
+          <div class="trip-address"><span class="address-placeholder"></span></div>
+          <div class="trip-time">Now</div>
+        </div>
+      </div>
+      <hr class="trip-divider" />
+      <div class="trip-row">
+        <div class="trip-icon">🏁</div>
+        <div class="trip-content">
+          <div class="trip-label">DROP OFF</div>
+          <div class="trip-address"><span class="address-placeholder"></span></div>
+          <div class="trip-time">Est.  · mi</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- price + booking actions -->
+    <div class="booking-footer">
+      <div class="price-row">
+        <span class="price-label">Trip fare</span>
+        <div class="price-amount">
+          <!-- Earnings left blank -->
+          <span class="earnings-placeholder"></span>
+          <small>RAND</small>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <span class="eta-badge">ETA /span>
+        <span class="stop-badge">stops</span>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn btn-secondary" id="declineBtn">✕ Decline</button>
+        <button class="btn btn-primary" id="acceptBtn">✓ Accept ride</button>
+      </div>
+      <div id="actionFeedback" class="feedback-message"></div>
+    </div>
+  </div>
+
+  <!-- external JavaScript -->
+  <script src="../booking.js"></script>
+</body>
+</html>
