@@ -1,3 +1,2 @@
-# Frontend
-
-Contains the website frontend.
+# VERA
+Female-only ride-sharing website for our IT project
