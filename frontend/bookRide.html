@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vera · book ride</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f4f0fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .dashboard {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            padding: 2rem 2rem 2.5rem;
+            box-shadow: 0 20px 40px rgba(120, 80, 150, 0.15),
+                        0 6px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            background: #9f7bcb;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 12px rgba(159, 123, 203, 0.25);
+        }
+
+        .logo-text {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #2b1a3a;
+        }
+        .logo-text span {
+            color: #9f7bcb;
+            font-weight: 700;
+        }
+
+        .driver-badge {
+            background: #e7ddf5;
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #3f2a5a;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid #d5c3ea;
+        }
+        .driver-badge i {
+            color: #7b5ca8;
+        }
+
+        /* navigation tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.4rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            width: fit-content;
+        }
+
+        .nav-tab {
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            background: transparent;
+            border: none;
+            font-weight: 500;
+            color: #5b4670;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .nav-tab:hover {
+            background: rgba(159, 123, 203, 0.1);
+        }
+
+        .nav-tab.active {
+            background: #9f7bcb;
+            color: white;
+            box-shadow: 0 4px 12px rgba(159, 123, 203, 0.25);
+        }
+
+        .nav-tab i {
+            margin-right: 0.4rem;
+        }
+
+        /* book ride main layout */
+        .book-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .book-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* left column – booking form */
+        .booking-form {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem 2rem 2rem;
+            box-shadow: 0 8px 20px rgba(90, 60, 120, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .booking-form h3 {
+            font-weight: 600;
+            color: #271a36;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .booking-form .subtitle {
+            color: #6e5a7e;
+            font-size: 0.9rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: #3f2a56;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group label i {
+            color: #9f7bcb;
+            margin-right: 0.4rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1.2rem;
+            border: 1px solid #e4d6f2;
+            background: #faf8fc;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            color: #1a0f26;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #9f7bcb;
+            box-shadow: 0 0 0 3px rgba(159, 123, 203, 0.15);
+            background: white;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 500px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .passenger-verify {
+            background: #f6f1fd;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 1px solid #e4d6f2;
+            margin-bottom: 1.5rem;
+        }
+
+        .passenger-verify i {
+            color: #9f7bcb;
+            font-size: 1.2rem;
+        }
+
+        .passenger-verify span {
+            color: #3f2a56;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .passenger-verify .badge {
+            margin-left: auto;
+            background: #d5e6d5;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1d5a2b;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #9f7bcb;
+            color: white;
+            border: none;
+            border-radius: 1.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            box-shadow: 0 4px 12px rgba(159, 123, 203, 0.25);
+            margin-top: 0.5rem;
+        }
+
+        .book-btn:hover {
+            background: #8b68b8;
+            transform: scale(0.98);
+        }
+
+        /* right column – ride options & info */
+        .ride-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .option-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 20px rgba(90, 60, 120, 0.04);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .option-card:hover {
+            border-color: #9f7bcb;
+            box-shadow: 0 8px 24px rgba(159, 123, 203, 0.1);
+        }
+
+        .option-card.selected {
+            border-color: #9f7bcb;
+            background: #faf6ff;
+            box-shadow: 0 8px 24px rgba(159, 123, 203, 0.12);
+        }
+
+        .option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .option-name {
+            font-weight: 600;
+            color: #1e112b;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .option-name i {
+            color: #9f7bcb;
+        }
+
+        .option-price {
+            font-weight: 700;
+            color: #1e112b;
+            font-size: 1.1rem;
+        }
+
+        .option-desc {
+            color: #6e5a7e;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .option-desc span i {
+            color: #b494d6;
+            margin-right: 0.3rem;
+        }
+
+        .driver-note {
+            background: #f6f1fd;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid #e4d6f2;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .driver-note i {
+            color: #9f7bcb;
+            font-size: 1.1rem;
+        }
+
+        .driver-note span {
+            color: #3f2a56;
+            font-size: 0.9rem;
+        }
+
+        .driver-note strong {
+            color: #1e112b;
+        }
+
+        /* footer */
+        .footer-note {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #6a5a7a;
+            border-top: 1px solid #e7def2;
+            padding-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            color: #b494d6;
+            margin: 0 0.2rem;
+        }
+
+        .footer-note .safe {
+            background: #f0e8fa;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 550px) {
+            .dashboard {
+                padding: 1.5rem 1rem;
+            }
+            .nav-tabs {
+                width: 100%;
+                overflow-x: auto;
+                justify-content: center;
+                flex-wrap: nowrap;
+            }
+            .nav-tab {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+            .booking-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+
+    <!-- header -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-car-side"></i></div>
+            <div class="logo-text">Vera <span>·</span></div>
+            <span style="font-weight: 300; color: #5b4670; font-size: 1rem; margin-left: -0.2rem;">book ride</span>
+        </div>
+        <div class="driver-badge">
+            <i class="fas fa-user-circle"></i> Sarah K. <span style="font-weight: 300; margin: 0 0.2rem;">|</span> <i class="fas fa-venus"></i> female driver
+        </div>
+    </div>
+
+    <!-- navigation tabs -->
+    <div class="nav-tabs">
+        <a href="#" class="nav-tab" id="dashboardTab"><i class="fas fa-tachometer-alt"></i> dashboard</a>
+        <a href="#" class="nav-tab" id="earningsTab"><i class="fas fa-chart-line"></i> earnings</a>
+        <a href="#" class="nav-tab active"><i class="fas fa-book"></i> book ride</a>
+        <a href="#" class="nav-tab"><i class="fas fa-history"></i> history</a>
+    </div>
+
+    <!-- book ride grid -->
+    <div class="book-grid">
+
+        <!-- left: booking form -->
+        <div class="booking-form">
+            <h3><i class="fas fa-venus" style="color: #9f7bcb;"></i> book a ride</h3>
+            <p class="subtitle">only female passengers · verified drivers</p>
+
+            <div class="passenger-verify">
+                <i class="fas fa-venus"></i>
+                <span>You are verified as a <strong>female passenger</strong></span>
+                <span class="badge"><i class="fas fa-check-circle"></i> verified</span>
+            </div>
+
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="pickup"><i class="fas fa-map-pin"></i> pickup location</label>
+                    <input type="text" id="pickup" placeholder="Enter your current address or landmark" value="24 Maple St, Cape Town" />
+                </div>
+
+                <div class="form-group">
+                    <label for="dropoff"><i class="fas fa-flag-checkered"></i> drop-off location</label>
+                    <input type="text" id="dropoff" placeholder="Where are you going?" value="89 Oak Ave, Cape Town" />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rideType"><i class="fas fa-car"></i> ride type</label>
+                        <select id="rideType">
+                            <option value="standard">Standard · R 45 base</option>
+                            <option value="premium" selected>Premium · R 75 base</option>
+                            <option value="xl">XL · R 95 base</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="passengers"><i class="fas fa-user-friends"></i> passengers</label>
+                        <select id="passengers">
+                            <option value="1">1</option>
+                            <option value="2" selected>2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> schedule</label>
+                    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                        <label style="display: flex; align-items: center; gap: 0.4rem; font-weight: 400; color: #3f2a56; cursor: pointer;">
+                            <input type="radio" name="schedule" value="now" checked /> now
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.4rem; font-weight: 400; color: #3f2a56; cursor: pointer;">
+                            <input type="radio" name="schedule" value="later" /> later
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="book-btn" id="bookBtn">
+                    <i class="fas fa-check-circle"></i> confirm ride · R 75
+                </button>
+            </form>
+        </div>
+
+        <!-- right: ride options & info -->
+        <div class="ride-options">
+            <div class="option-card selected" id="standardCard">
+                <div class="option-header">
+                    <span class="option-name"><i class="fas fa-car"></i> Standard</span>
+                    <span class="option-price">R 45</span>
+                </div>
+                <div class="option-desc">
+                    <span><i class="fas fa-user"></i> 4 seats</span>
+                    <span><i class="fas fa-suitcase"></i> 2 bags</span>
+                    <span><i class="fas fa-clock"></i> 5-10 min</span>
+                </div>
+            </div>
+
+            <div class="option-card selected" id="premiumCard">
+                <div class="option-header">
+                    <span class="option-name"><i class="fas fa-crown"></i> Premium</span>
+                    <span class="option-price">R 75</span>
+                </div>
+                <div class="option-desc">
+                    <span><i class="fas fa-user"></i> 4 seats</span>
+                    <span><i class="fas fa-suitcase"></i> 3 bags</span>
+                    <span><i class="fas fa-clock"></i> 3-7 min</span>
+                    <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+                </div>
+            </div>
+
+            <div class="option-card" id="xlCard">
+                <div class="option-header">
+                    <span class="option-name"><i class="fas fa-truck"></i> XL</span>
+                    <span class="option-price">R 95</span>
+                </div>
+                <div class="option-desc">
+                    <span><i class="fas fa-user"></i> 6 seats</span>
+                    <span><i class="fas fa-suitcase"></i> 4 bags</span>
+                    <span><i class="fas fa-clock"></i> 5-12 min</span>
+                </div>
+            </div>
+
+            <div class="driver-note">
+                <i class="fas fa-user-check"></i>
+                <span><strong>female driver</strong> will be assigned to you · all Vera drivers are female-verified</span>
+            </div>
+
+            <div style="background: white; border-radius: 2rem; padding: 1rem 1.5rem; border: 1px solid #f0ebf5;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: #3f2a56;">
+                    <span><i class="fas fa-shield-alt" style="color: #9f7bcb;"></i> safety guarantee</span>
+                    <span><i class="fas fa-venus" style="color: #b494d6;"></i> female-only community</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div class="footer-note">
+        <span><i class="fas fa-shield-alt"></i> Vera safety · female only community</span>
+        <span class="safe"><i class="fas fa-venus"></i> 100% female drivers & passengers</span>
+        <span><i class="far fa-calendar-alt"></i> 24 Jul 2026</span>
+    </div>
+
+</div>
+
+<!-- interactive JS -->
+<script>
+    (function() {
+        // navigation
+        const dashboardTab = document.getElementById('dashboardTab');
+        const earningsTab = document.getElementById('earningsTab');
+
+        if (dashboardTab) {
+            dashboardTab.addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('↩️ Navigating to dashboard...', true);
+                setTimeout(() => {
+                    // simulate navigation
+                    window.location.href = 'dashboard.html';
+                }, 400);
+            });
+        }
+
+        if (earningsTab) {
+            earningsTab.addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('💰 Navigating to earnings...', true);
+                setTimeout(() => {
+                    window.location.href = 'earnings.html';
+                }, 400);
+            });
+        }
+
+        // booking form
+        const bookBtn = document.getElementById('bookBtn');
+        const bookingForm = document.getElementById('bookingForm');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const pickup = document.getElementById('pickup').value || 'your pickup';
+            const dropoff = document.getElementById('dropoff').value || 'your destination';
+            const rideType = document.getElementById('rideType');
+            const selectedOption = rideType.options[rideType.selectedIndex].text;
+            const passengers = document.getElementById('passengers').value;
+
+            showNotification(
+                `✅ Ride booked! ${selectedOption} from "${pickup}" to "${dropoff}" · ${passengers} passenger(s) · female driver assigned`,
+                true
+            );
+
+            // reset form visual
+            bookBtn.innerHTML = `<i class="fas fa-check-circle"></i> ride confirmed!`;
+            bookBtn.style.background = '#2a7a4a';
+            setTimeout(() => {
+                bookBtn.innerHTML = `<i class="fas fa-check-circle"></i> confirm ride · R 75`;
+                bookBtn.style.background = '#9f7bcb';
+            }, 3000);
+        });
+
+        // option card selection (visual only)
+        const cards = document.querySelectorAll('.option-card');
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                cards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                // update price in button
+                const priceText = this.querySelector('.option-price')?.textContent || 'R 75';
+                const price = priceText.replace('R', '').trim();
+                const bookBtn = document.getElementById('bookBtn');
+                const rideType = document.getElementById('rideType');
+                const optionName = this.querySelector('.option-name')?.textContent.trim() || 'Standard';
+
+                // update select
+                if (optionName.includes('Standard')) rideType.value = 'standard';
+                else if (optionName.includes('Premium')) rideType.value = 'premium';
+                else if (optionName.includes('XL')) rideType.value = 'xl';
+
+                bookBtn.innerHTML = `<i class="fas fa-check-circle"></i> confirm ride · R ${price}`;
+                showNotification(`🚗 Selected: ${optionName} · R ${price}`, false);
+            });
+        });
+
+        // toast notification
+        function showNotification(message, isSuccess) {
+            const oldToast = document.querySelector('.vera-toast');
+            if (oldToast) oldToast.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'vera-toast';
+            toast.style.position = 'fixed';
+            toast.style.bottom = '2rem';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.background = isSuccess ? '#2b1a3a' : '#4d3568';
+            toast.style.color = '#f4effa';
+            toast.style.padding = '0.9rem 2rem';
+            toast.style.borderRadius = '60px';
+            toast.style.fontWeight = '500';
+            toast.style.boxShadow = '0 12px 32px rgba(40,20,60,0.25)';
+            toast.style.backdropFilter = 'blur(4px)';
+            toast.style.border = '1px solid rgba(255,255,255,0.15)';
+            toast.style.zIndex = '999';
+            toast.style.fontSize = '0.95rem';
+            toast.style.letterSpacing = '0.3px';
+            toast.style.display = 'flex';
+            toast.style.alignItems = 'center';
+            toast.style.gap = '0.8rem';
+            toast.style.maxWidth = '90%';
+            toast.style.textAlign = 'center';
+            toast.innerHTML = `<i class="fas ${isSuccess ? 'fa-check-circle' : 'fa-info-circle'}" style="color: #d4bef0;"></i> ${message}`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // welcome
+        setTimeout(() => {
+            showNotification('🚗 Book a ride · female driver guaranteed', false);
+        }, 500);
+    })();
+</script>
+
+</body>
+</html>
