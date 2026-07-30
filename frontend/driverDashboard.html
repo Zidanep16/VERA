@@ -4,16 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vera · driver dashboard</title>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="footer.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-        }
-
+        /* Keep dashboard-specific styles inline or move to driver.css */
         body {
             background: #f4f0fa;
             display: flex;
@@ -31,8 +26,7 @@
             -webkit-backdrop-filter: blur(8px);
             border-radius: 2.5rem;
             padding: 2rem 2rem 2.5rem;
-            box-shadow: 0 20px 40px rgba(120, 80, 150, 0.15),
-                        0 6px 12px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 20px 40px rgba(120, 80, 150, 0.15), 0 6px 12px rgba(0, 0, 0, 0.02);
             border: 1px solid rgba(255, 255, 255, 0.5);
             transition: all 0.2s ease;
         }
@@ -348,210 +342,243 @@
     </style>
 </head>
 <body>
-<div class="dashboard">
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar__inner">
+            <a href="../index.html" class="navbar__logo">
+                <span class="navbar__logo-img" style="font-weight:700; font-size:1.6rem; color:var(--violet);">VERA</span>
+            </a>
+            
+            <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar__bar"></span>
+                <span class="navbar__bar"></span>
+                <span class="navbar__bar"></span>
+            </button>
 
-    <!-- header -->
-    <div class="header">
-        <div class="logo-area">
-            <div class="logo-icon"><i class="fas fa-car-side"></i></div>
-            <div class="logo-text">Vera <span>·</span></div>
-            <span style="font-weight: 300; color: #5b4670; font-size: 1rem; margin-left: -0.2rem;">driver</span>
+            <div class="navbar__nav" id="navMenu">
+                <ul class="navbar__links">
+                    <li><a href="../index.html" class="navbar__link">Home</a></li>
+                    <li><a href="driverDashboard.html" class="navbar__link is-active">Dashboard</a></li>
+                    <li><a href="bookRide.html" class="navbar__link">Book Ride</a></li>
+                    <li><a href="faq.html" class="navbar__link">FAQ</a></li>
+                    <li><a href="safety.html" class="navbar__link">Safety</a></li>
+                </ul>
+
+                <div class="navbar__auth navbar__auth--desktop">
+                    <a href="login.html" class="btn btn--ghost">Log In</a>
+                    <a href="signup.html" class="btn btn--solid">Sign Up</a>
+                </div>
+                <div class="navbar__auth navbar__auth--mobile">
+                    <a href="login.html" class="btn btn--ghost">Log In</a>
+                    <a href="signup.html" class="btn btn--solid">Sign Up</a>
+                </div>
+            </div>
         </div>
-        <div class="driver-badge">
-            <i class="fas fa-user-circle"></i> Sarah K. <span style="font-weight: 300; margin: 0 0.2rem;">|</span> <i class="fas fa-venus"></i> female driver
+    </nav>
+    <div class="navbar__overlay" id="navOverlay"></div>
+
+    <div style="padding-top: 76px; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 1.5rem; padding-top: 100px;">
+        <div class="dashboard">
+            <!-- header -->
+            <div class="header">
+                <div class="logo-area">
+                    <div class="logo-icon"><i class="fas fa-car-side"></i></div>
+                    <div class="logo-text">Vera <span>·</span></div>
+                    <span style="font-weight: 300; color: #5b4670; font-size: 1rem; margin-left: -0.2rem;">driver</span>
+                </div>
+                <div class="driver-badge">
+                    <i class="fas fa-user-circle"></i> Sarah K. <span style="font-weight: 300; margin: 0 0.2rem;">|</span> <i class="fas fa-venus"></i> female driver
+                </div>
+            </div>
+
+            <!-- stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label"><i class="fas fa-star" style="color: #b494d6;"></i> rating</div>
+                    <div class="stat-value">4.92</div>
+                    <div class="stat-sub"><i class="fas fa-chevron-up" style="color:#6f9e6f;"></i> +0.2 this week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label"><i class="fas fa-route"></i> trips</div>
+                    <div class="stat-value">18</div>
+                    <div class="stat-sub">today · 6 active</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label"><i class="fas fa-clock"></i> online</div>
+                    <div class="stat-value">6.2h</div>
+                    <div class="stat-sub"><i class="fas fa-circle" style="color: #60b060; font-size: 0.5rem;"></i> currently active</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label"><i class="fas fa-coins"></i> earnings</div>
+                    <div class="stat-value">R 2 840</div>
+                    <div class="stat-sub">+ R 620 bonus</div>
+                </div>
+            </div>
+
+            <!-- main grid -->
+            <div class="main-grid">
+                <div class="ride-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-list-ul" style="color: #9f7bcb; margin-right: 0.4rem;"></i> active rides</h3>
+                        <i class="fas fa-rotate-right" style="background: transparent; padding: 0; color: #b494d6;"></i>
+                    </div>
+
+                    <div class="ride-item">
+                        <div class="ride-info">
+                            <div class="ride-name"><i class="fas fa-user-circle"></i> Emma W. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
+                            <div class="ride-detail">
+                                <span><i class="fas fa-map-pin"></i> 24 Maple St</span>
+                                <span><i class="fas fa-flag-checkered"></i> 89 Oak Ave</span>
+                                <span class="ride-time"><i class="far fa-clock"></i> 8 min</span>
+                            </div>
+                        </div>
+                        <span class="ride-status status-active"><i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 4px;"></i> en route</span>
+                    </div>
+
+                    <div class="ride-item">
+                        <div class="ride-info">
+                            <div class="ride-name"><i class="fas fa-user-circle"></i> Sophia L. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
+                            <div class="ride-detail">
+                                <span><i class="fas fa-map-pin"></i> 15 Harbor Dr</span>
+                                <span><i class="fas fa-flag-checkered"></i> 7 Sunset Blvd</span>
+                                <span class="ride-time"><i class="far fa-clock"></i> 3 min</span>
+                            </div>
+                        </div>
+                        <span class="ride-status status-active"><i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 4px;"></i> waiting</span>
+                    </div>
+
+                    <div class="ride-item">
+                        <div class="ride-info">
+                            <div class="ride-name"><i class="fas fa-user-circle"></i> Olivia M. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
+                            <div class="ride-detail">
+                                <span><i class="fas fa-map-pin"></i> 22 Pine St</span>
+                                <span><i class="fas fa-flag-checkered"></i> 101 Lakeview</span>
+                                <span class="ride-time"><i class="far fa-clock"></i> 12 min</span>
+                            </div>
+                        </div>
+                        <span class="ride-status status-completed"><i class="fas fa-check-circle"></i> completed</span>
+                    </div>
+
+                    <div class="ride-item">
+                        <div class="ride-info">
+                            <div class="ride-name"><i class="fas fa-user-circle"></i> Mia T. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
+                            <div class="ride-detail">
+                                <span><i class="fas fa-map-pin"></i> 6 Central Ave</span>
+                                <span><i class="fas fa-flag-checkered"></i> 33 River Rd</span>
+                                <span class="ride-time"><i class="far fa-clock"></i> 5 min</span>
+                            </div>
+                        </div>
+                        <span class="ride-status status-active"><i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 4px;"></i> en route</span>
+                    </div>
+                </div>
+
+                <div class="actions-panel">
+                    <h3><i class="fas fa-bolt" style="color: #9f7bcb;"></i> quick actions</h3>
+                    <button class="action-btn" id="goOnlineBtn"><i class="fas fa-toggle-on"></i> Go online · <span style="font-weight: 300;">available</span></button>
+                    <button class="action-btn" id="newRideBtn"><i class="fas fa-plus-circle"></i> accept next ride</button>
+                    <button class="action-btn primary" id="breakBtn"><i class="fas fa-mug-hot"></i> take a break</button>
+                </div>
+            </div>
+
+            <!-- footer -->
+            <div class="footer-note">
+                <span><i class="fas fa-shield-alt"></i> Vera safety · female only community</span>
+                <span class="safe"><i class="fas fa-venus"></i> 100% female drivers & passengers</span>
+                <span><i class="far fa-calendar-alt"></i> 24 Jul 2026</span>
+            </div>
         </div>
     </div>
 
-    <!-- stats -->
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-label"><i class="fas fa-star" style="color: #b494d6;"></i> rating</div>
-            <div class="stat-value">4.92</div>
-            <div class="stat-sub"><i class="fas fa-chevron-up" style="color:#6f9e6f;"></i> +0.2 this week</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-label"><i class="fas fa-route"></i> trips</div>
-            <div class="stat-value">18</div>
-            <div class="stat-sub">today · 6 active</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-label"><i class="fas fa-clock"></i> online</div>
-            <div class="stat-value">6.2h</div>
-            <div class="stat-sub"><i class="fas fa-circle" style="color: #60b060; font-size: 0.5rem;"></i> currently active</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-label"><i class="fas fa-coins"></i> earnings</div>
-            <div class="stat-value">R 2 840</div>
-            <div class="stat-sub">+ R 620 bonus</div>
-        </div>
-    </div>
+    <script src="../assets/js/navbar.js"></script>
+    <script>
+        // Dashboard-specific JS
+        (function() {
+            const goOnlineBtn = document.getElementById('goOnlineBtn');
+            const newRideBtn = document.getElementById('newRideBtn');
+            const breakBtn = document.getElementById('breakBtn');
 
-    <!-- main grid -->
-    <div class="main-grid">
-        <!-- left: ride activity -->
-        <div class="ride-panel">
-            <div class="panel-header">
-                <h3><i class="fas fa-list-ul" style="color: #9f7bcb; margin-right: 0.4rem;"></i> active rides</h3>
-                <i class="fas fa-rotate-right" style="background: transparent; padding: 0; color: #b494d6;"></i>
-            </div>
-
-            <div class="ride-item">
-                <div class="ride-info">
-                    <div class="ride-name"><i class="fas fa-user-circle"></i> Emma W. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
-                    <div class="ride-detail">
-                        <span><i class="fas fa-map-pin"></i> 24 Maple St</span>
-                        <span><i class="fas fa-flag-checkered"></i> 89 Oak Ave</span>
-                        <span class="ride-time"><i class="far fa-clock"></i> 8 min</span>
-                    </div>
-                </div>
-                <span class="ride-status status-active"><i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 4px;"></i> en route</span>
-            </div>
-
-            <div class="ride-item">
-                <div class="ride-info">
-                    <div class="ride-name"><i class="fas fa-user-circle"></i> Sophia L. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
-                    <div class="ride-detail">
-                        <span><i class="fas fa-map-pin"></i> 15 Harbor Dr</span>
-                        <span><i class="fas fa-flag-checkered"></i> 7 Sunset Blvd</span>
-                        <span class="ride-time"><i class="far fa-clock"></i> 3 min</span>
-                    </div>
-                </div>
-                <span class="ride-status status-active"><i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 4px;"></i> waiting</span>
-            </div>
-
-            <div class="ride-item">
-                <div class="ride-info">
-                    <div class="ride-name"><i class="fas fa-user-circle"></i> Olivia M. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
-                    <div class="ride-detail">
-                        <span><i class="fas fa-map-pin"></i> 22 Pine St</span>
-                        <span><i class="fas fa-flag-checkered"></i> 101 Lakeview</span>
-                        <span class="ride-time"><i class="far fa-clock"></i> 12 min</span>
-                    </div>
-                </div>
-                <span class="ride-status status-completed"><i class="fas fa-check-circle"></i> completed</span>
-            </div>
-
-            <div class="ride-item">
-                <div class="ride-info">
-                    <div class="ride-name"><i class="fas fa-user-circle"></i> Mia T. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
-                    <div class="ride-detail">
-                        <span><i class="fas fa-map-pin"></i> 6 Central Ave</span>
-                        <span><i class="fas fa-flag-checkered"></i> 33 River Rd</span>
-                        <span class="ride-time"><i class="far fa-clock"></i> 5 min</span>
-                    </div>
-                </div>
-                <span class="ride-status status-active"><i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 4px;"></i> en route</span>
-            </div>
-        </div>
-
-        <!-- right: actions panel -->
-        <div class="actions-panel">
-            <h3><i class="fas fa-bolt" style="color: #9f7bcb;"></i> quick actions</h3>
-            <button class="action-btn" id="goOnlineBtn"><i class="fas fa-toggle-on"></i> Go online · <span style="font-weight: 300;">available</span></button>
-            <button class="action-btn" id="newRideBtn"><i class="fas fa-plus-circle"></i> accept next ride</button>
-            <button class="action-btn primary" id="breakBtn"><i class="fas fa-mug-hot"></i> take a break</button>
-        </div>
-    </div>
-
-    <!-- footer -->
-    <div class="footer-note">
-        <span><i class="fas fa-shield-alt"></i> Vera safety · female only community</span>
-        <span class="safe"><i class="fas fa-venus"></i> 100% female drivers & passengers</span>
-        <span><i class="far fa-calendar-alt"></i> 24 Jul 2026</span>
-    </div>
-
-</div>
-
-<!-- interactive JS -->
-<script>
-    (function() {
-        const goOnlineBtn = document.getElementById('goOnlineBtn');
-        const newRideBtn = document.getElementById('newRideBtn');
-        const breakBtn = document.getElementById('breakBtn');
-
-        function updateStatus(button, isOnline) {
-            if (isOnline) {
-                button.innerHTML = `<i class="fas fa-toggle-on"></i> Go online · <span style="font-weight: 300;">available</span>`;
-                button.style.background = '#f6f1fd';
-                button.style.color = '#2b1a3a';
-            } else {
-                button.innerHTML = `<i class="fas fa-toggle-off"></i> Offline · <span style="font-weight: 300;">paused</span>`;
-                button.style.background = '#f0e8fa';
-                button.style.color = '#5b4670';
+            function updateStatus(button, isOnline) {
+                if (isOnline) {
+                    button.innerHTML = `<i class="fas fa-toggle-on"></i> Go online · <span style="font-weight: 300;">available</span>`;
+                    button.style.background = '#f6f1fd';
+                    button.style.color = '#2b1a3a';
+                } else {
+                    button.innerHTML = `<i class="fas fa-toggle-off"></i> Offline · <span style="font-weight: 300;">paused</span>`;
+                    button.style.background = '#f0e8fa';
+                    button.style.color = '#5b4670';
+                }
             }
-        }
 
-        let online = true; 
+            let online = true; 
 
-        goOnlineBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            online = !online;
-            updateStatus(goOnlineBtn, online);
-            const statusMsg = online ? '🟢 You are now online — ready for female passengers' : '🔴 You are offline. Vera keeps you safe.';
-            showNotification(statusMsg, online);
-        });
+            goOnlineBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                online = !online;
+                updateStatus(goOnlineBtn, online);
+                const statusMsg = online ? '🟢 You are now online — ready for female passengers' : '🔴 You are offline. Vera keeps you safe.';
+                showNotification(statusMsg, online);
+            });
 
-        newRideBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            const messages = [
-                '🚗 New ride accepted! Passenger: Emma (female) · 3 min away',
-                '🚙 Ride assigned: Sophia (female) · pickup at 24 Maple St',
-                '✅ You accepted a ride from Olivia (female) · ETA 5 min'
-            ];
-            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
-            showNotification(randomMsg, true);
-        });
+            newRideBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const messages = [
+                    '🚗 New ride accepted! Passenger: Emma (female) · 3 min away',
+                    '🚙 Ride assigned: Sophia (female) · pickup at 24 Maple St',
+                    '✅ You accepted a ride from Olivia (female) · ETA 5 min'
+                ];
+                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                showNotification(randomMsg, true);
+            });
 
-        breakBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            showNotification('☕ Break mode · you will not receive new ride requests', false);
-            if (online) {
-                online = false;
-                updateStatus(goOnlineBtn, false);
+            breakBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('☕ Break mode · you will not receive new ride requests', false);
+                if (online) {
+                    online = false;
+                    updateStatus(goOnlineBtn, false);
+                }
+            });
+
+            function showNotification(message, isSuccess) {
+                const oldToast = document.querySelector('.vera-toast');
+                if (oldToast) oldToast.remove();
+
+                const toast = document.createElement('div');
+                toast.className = 'vera-toast';
+                toast.style.position = 'fixed';
+                toast.style.bottom = '2rem';
+                toast.style.left = '50%';
+                toast.style.transform = 'translateX(-50%)';
+                toast.style.background = isSuccess ? '#2b1a3a' : '#4d3568';
+                toast.style.color = '#f4effa';
+                toast.style.padding = '0.9rem 2rem';
+                toast.style.borderRadius = '60px';
+                toast.style.fontWeight = '500';
+                toast.style.boxShadow = '0 12px 32px rgba(40,20,60,0.25)';
+                toast.style.backdropFilter = 'blur(4px)';
+                toast.style.border = '1px solid rgba(255,255,255,0.15)';
+                toast.style.zIndex = '999';
+                toast.style.fontSize = '0.95rem';
+                toast.style.letterSpacing = '0.3px';
+                toast.style.display = 'flex';
+                toast.style.alignItems = 'center';
+                toast.style.gap = '0.8rem';
+                toast.innerHTML = `<i class="fas ${isSuccess ? 'fa-check-circle' : 'fa-info-circle'}" style="color: #d4bef0;"></i> ${message}`;
+                document.body.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.3s';
+                    setTimeout(() => toast.remove(), 400);
+                }, 2800);
             }
-        });
 
-        function showNotification(message, isSuccess) {
-            const oldToast = document.querySelector('.vera-toast');
-            if (oldToast) oldToast.remove();
-
-            const toast = document.createElement('div');
-            toast.className = 'vera-toast';
-            toast.style.position = 'fixed';
-            toast.style.bottom = '2rem';
-            toast.style.left = '50%';
-            toast.style.transform = 'translateX(-50%)';
-            toast.style.background = isSuccess ? '#2b1a3a' : '#4d3568';
-            toast.style.color = '#f4effa';
-            toast.style.padding = '0.9rem 2rem';
-            toast.style.borderRadius = '60px';
-            toast.style.fontWeight = '500';
-            toast.style.boxShadow = '0 12px 32px rgba(40,20,60,0.25)';
-            toast.style.backdropFilter = 'blur(4px)';
-            toast.style.border = '1px solid rgba(255,255,255,0.15)';
-            toast.style.zIndex = '999';
-            toast.style.fontSize = '0.95rem';
-            toast.style.letterSpacing = '0.3px';
-            toast.style.display = 'flex';
-            toast.style.alignItems = 'center';
-            toast.style.gap = '0.8rem';
-            toast.innerHTML = `<i class="fas ${isSuccess ? 'fa-check-circle' : 'fa-info-circle'}" style="color: #d4bef0;"></i> ${message}`;
-            document.body.appendChild(toast);
+            updateStatus(goOnlineBtn, true);
 
             setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s';
-                setTimeout(() => toast.remove(), 400);
-            }, 2800);
-        }
-
-        updateStatus(goOnlineBtn, true);
-
-        setTimeout(() => {
-            showNotification('👋 Welcome Sarah · Vera driver community', true);
-        }, 600);
-    })();
-</script>
-
+                showNotification('👋 Welcome Sarah · Vera driver community', true);
+            }, 600);
+        })();
+    </script>
 </body>
 </html>
