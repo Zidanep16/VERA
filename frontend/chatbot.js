@@ -9,7 +9,7 @@
                     sendBtnId: 'chatSendBtn',     // button id
                     botName: 'Assistant',
                     initialMessages: [
-                        { text: '👋 Hello! I\'m your reusable chatbot.', sender: 'bot' },
+                        { text: 'Hello! I\'m your reusable chatbot.', sender: 'bot' },
                         { text: 'Ask me anything — or just say hi.', sender: 'bot' }
                     ]
                 });
