@@ -61,6 +61,16 @@
 
     <!-- price + booking actions -->
     <div class="booking-footer">
+      <div class="ride-select-row">
+        <label for="rideSelect">Choose a ride</label>
+        <select id="rideSelect" aria-label="Choose a ride option">
+          <option value="">-- Select a ride --</option>
+          <option value="standard" data-price="50" data-eta="6">Standard</option>
+          <option value="premium" data-price="120" data-eta="3">Premium</option>
+          <option value="pool" data-price="35" data-eta="8">Pool</option>
+          <option value="bike" data-price="25" data-eta="2">Bike</option>
+        </select>
+      </div>
       <div class="price-row">
         <span class="price-label">Trip fare</span>
         <div class="price-amount">
@@ -71,13 +81,13 @@
       </div>
 
       <div class="meta-row">
-        <span class="eta-badge">ETA /span>
+        <span class="eta-badge"></span>
         <span class="stop-badge">stops</span>
       </div>
 
       <div class="action-buttons">
-        <button class="btn btn-secondary" id="declineBtn">✕ Decline</button>
-        <button class="btn btn-primary" id="acceptBtn">✓ Accept ride</button>
+        <button class="btn btn-secondary" id="declineBtn" disabled>✕ Decline</button>
+        <button class="btn btn-primary" id="acceptBtn" disabled>✓ Accept ride</button>
       </div>
       <div id="actionFeedback" class="feedback-message"></div>
     </div>

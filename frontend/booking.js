@@ -8,6 +8,9 @@
   const feedback = document.getElementById('actionFeedback');
   const driverAvatar = document.getElementById('driverAvatar');
   const etaBadge = document.querySelector('.eta-badge');
+  const rideSelect = document.getElementById('rideSelect');
+  const rideDetails = document.getElementById('rideDetails');
+  const earningsPlaceholder = document.querySelector('.earnings-placeholder');
 
   // state
   let bookingStatus = 'idle'; // idle | accepted | declined
@@ -124,12 +127,54 @@
 
     feedback.textContent = '';
     feedback.style.color = '#475569';
-    setFeedback('🔄 Card reset. Ready for booking.', 'info');
+    // reset selection UI as well
+    if (rideSelect) {
+      rideSelect.value = '';
+    }
+    if (rideDetails) {
+      rideDetails.classList.add('hidden');
+    }
+    if (earningsPlaceholder) {
+      earningsPlaceholder.textContent = '';
+    }
+    setFeedback('🔄 Card reset. Choose a ride to continue.', 'info');
   }
 
   // Event listeners
   acceptBtn.addEventListener('click', acceptRide);
   declineBtn.addEventListener('click', declineRide);
+
+  // Enable/disable actions based on ride selection
+  function updateForSelection() {
+    if (!rideSelect) return;
+    const val = rideSelect.value;
+    if (!val) {
+      acceptBtn.disabled = true;
+      declineBtn.disabled = true;
+      if (earningsPlaceholder) earningsPlaceholder.textContent = '';
+      if (etaBadge) etaBadge.textContent = '';
+      if (rideDetails) {
+        rideDetails.classList.add('hidden');
+      }
+      setFeedback('Please choose a ride option to continue.', 'info');
+      return;
+    }
+
+    const opt = rideSelect.selectedOptions[0];
+    const price = opt ? opt.dataset.price : '';
+    const eta = opt ? opt.dataset.eta : '';
+
+    acceptBtn.disabled = false;
+    declineBtn.disabled = false;
+    if (earningsPlaceholder) earningsPlaceholder.textContent = price;
+    if (etaBadge) etaBadge.textContent = `⏱️ ETA ${eta} min`;
+    if (rideDetails) rideDetails.classList.remove('hidden');
+    setFeedback(`Selected ${opt.textContent}. Tap Accept to book.`, 'info');
+  }
+
+  if (rideSelect) {
+    rideSelect.addEventListener('change', updateForSelection);
+  }
 
   // Double-click on card resets state (convenience for demo)
   document.getElementById('bookingCard').addEventListener('dblclick', function(e) {
@@ -137,8 +182,10 @@
     resetCard();
   });
 
-  // Initial message
-  setFeedback('Tap “Accept ride” to book', 'info');
+  // Initial message and disabled actions until selection
+  acceptBtn.disabled = true;
+  declineBtn.disabled = true;
+  setFeedback('Choose a ride option to continue.', 'info');
 
   // Expose reset for console debugging
   window.__resetBooking = resetCard;
