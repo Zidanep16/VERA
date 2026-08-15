@@ -124,51 +124,6 @@ button { font-family: inherit; }
   color: var(--violet);
 }
 
-/* ---------------- Auth buttons ---------------- */
-
-.navbar__auth {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
-}
-
-.navbar__auth--mobile { display: none; }
-
-.btn {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 600;
-  padding: 10px 22px;
-  border-radius: 999px;
-  transition: all 0.2s ease;
-  border: 1.5px solid transparent;
-  display: inline-block;
-}
-
-.btn--ghost {
-  color: var(--violet);
-  border-color: var(--violet);
-  background: transparent;
-}
-
-.btn--ghost:hover,
-.btn--ghost:focus-visible {
-  background: var(--lilac);
-}
-
-.btn--solid {
-  color: #fff;
-  background: linear-gradient(135deg, var(--violet) 0%, var(--violet-dark) 100%);
-  box-shadow: 0 6px 16px rgba(108, 63, 197, 0.28);
-}
-
-.btn--solid:hover,
-.btn--solid:focus-visible {
-  box-shadow: 0 8px 20px rgba(108, 63, 197, 0.4);
-  transform: translateY(-1px);
-}
-
 /* ---------------- Hamburger toggle ---------------- */
 
 .navbar__toggle {
@@ -230,18 +185,6 @@ button { font-family: inherit; }
   .navbar { height: var(--nav-height-mobile); }
 
   .navbar__toggle { display: flex; }
-
-  .navbar__auth--desktop { display: none; }
-  .navbar__auth--mobile {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    margin-top: 28px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-  }
-  .navbar__auth--mobile .btn { text-align: center; }
 
   .navbar__nav {
     position: fixed;
