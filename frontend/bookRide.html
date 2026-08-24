@@ -40,33 +40,19 @@
         <!-- booking card -->
         <div class="booking-card" id="bookingCard">
             <!-- header -->
-            <div class="card-header">
-                <h2>🚖 Booking <span>#V422</span></h2>
-                <div class="driver-badge">Driver <span class="badge-id">#D829</span></div>
-            </div>
+            <div class="card-header"><h2>🚖 Book a ride</h2><div class="driver-badge">Live estimate</div></div>
 
-            <!-- driver profile -->
-            <div class="driver-profile">
-                <div class="driver-avatar" id="driverAvatar">JD</div>
-                <div class="driver-meta">
-                    <div class="driver-name">
-                        James Daniel <span class="verified">✓ Verified</span>
-                    </div>
-                    <div class="driver-vehicle">
-                        🚘 Tesla Model 3 · <i>Black</i>
-                        <span class="rating">4.92</span>
-                    </div>
-                </div>
-            </div>
+            <form id="bookingForm" novalidate>
+                <div class="location-fields"><label for="pickup">Pickup location</label><input id="pickup" name="pickup" type="text" placeholder="Where should we pick you up?" required><label for="destination">Destination</label><input id="destination" name="destination" type="text" placeholder="Where are you going?" required></div>
+                <fieldset class="ride-options"><legend>Choose your ride</legend><label class="ride-option"><input type="radio" name="rideType" value="vera" data-price="35" data-rate="12" data-eta="4" required><span><strong>VERA</strong><small>Affordable everyday ride</small></span><b>From R35</b></label><label class="ride-option"><input type="radio" name="rideType" value="comfort" data-price="55" data-rate="18"><span><strong>VERA Comfort</strong><small>More room, newer cars</small></span><b>From R55</b></label><label class="ride-option"><input type="radio" name="rideType" value="xl" data-price="75" data-rate="24"><span><strong>VERA XL</strong><small>Up to 6 passengers</small></span><b>From R75</b></label></fieldset>
 
             <!-- trip details -->
-            <div class="trip-details">
+            <div class="trip-details" id="rideDetails" aria-live="polite">
                 <div class="trip-row">
                     <div class="trip-icon">📍</div>
                     <div class="trip-content">
                         <div class="trip-label">Pickup</div>
-                        <div class="trip-address">24 Maple Street, Cape Town</div>
-                        <span class="trip-time">🕐 10:30</span>
+                        <div class="trip-address" id="pickupSummary">Not entered</div>
                     </div>
                 </div>
                 <hr class="trip-divider" />
@@ -74,8 +60,7 @@
                     <div class="trip-icon">🏁</div>
                     <div class="trip-content">
                         <div class="trip-label">Drop-off</div>
-                        <div class="trip-address">89 Oak Avenue, Cape Town</div>
-                        <span class="trip-time">🕐 10:50</span>
+                        <div class="trip-address" id="destinationSummary">Not entered</div>
                     </div>
                 </div>
             </div>
@@ -83,19 +68,18 @@
             <!-- footer -->
             <div class="booking-footer">
                 <div class="meta-row">
-                    <span class="eta-badge">⏱️ ETA 6 min</span>
-                    <span class="stop-badge">🔄 1 stop</span>
+                    <span class="eta-badge" id="etaBadge">Select a ride</span><span class="stop-badge">Direct trip</span>
                 </div>
                 <div class="price-row">
                     <span class="price-label">Estimated fare</span>
-                    <span class="price-amount">R 145<small>.00</small></span>
+                    <span class="price-amount" id="priceAmount">R 0<small>.00</small></span>
                 </div>
                 <div class="action-buttons">
-                    <button class="btn btn-secondary" id="declineBtn">✕ Decline</button>
-                    <button class="btn btn-primary" id="acceptBtn">✓ Accept ride</button>
+                    <button class="btn btn-primary" id="acceptBtn" type="submit">Confirm booking</button>
                 </div>
-                <div class="feedback-message" id="actionFeedback">Tap “Accept ride” to book</div>
+                <div class="feedback-message" id="actionFeedback" role="status">Enter your trip details to continue</div>
             </div>
+            </form>
         </div>
     </div>
 
@@ -113,7 +97,7 @@
         </div>
     </footer>
 
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/booking.js"></script>
+    <script src="navbar.js"></script>
+    <script src="booking.js"></script>
 </body>
 </html>

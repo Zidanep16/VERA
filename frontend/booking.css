@@ -395,3 +395,14 @@ body {
     padding: 0.8rem;
   }
 }
+
+.location-fields { display: grid; gap: 0.45rem; margin-bottom: 1.2rem; }
+.location-fields label, .ride-options legend { color: #334155; font-size: 0.76rem; font-weight: 700; }
+.location-fields input { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.75rem; padding: 0.8rem 0.9rem; font-size: 0.9rem; color: #0f172a; outline: none; }
+.location-fields input:focus { border-color: #6c3fc5; box-shadow: 0 0 0 3px rgba(108, 63, 197, 0.12); }
+.ride-options { display: grid; gap: 0.55rem; border: 0; margin-bottom: 1.2rem; }
+.ride-option { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.7rem; border: 1px solid #e2e8f0; border-radius: 0.8rem; padding: 0.7rem; cursor: pointer; }
+.ride-option:has(input:checked) { border-color: #6c3fc5; background: #faf7ff; }
+.ride-option span { display: grid; gap: 0.15rem; }
+.ride-option small { color: #64748b; font-size: 0.7rem; }
+.ride-option b { color: #334155; font-size: 0.75rem; white-space: nowrap; }
