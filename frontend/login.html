@@ -483,7 +483,7 @@
         <span class="field-label"><i class="far fa-envelope" style="margin-right: 6px;"></i> Email or Phone</span>
         <div class="input-wrap">
           <i class="fas fa-user-circle"></i>
-          <input type="text" id="loginEmail" placeholder="Enter email or phone" value="demo@vera.com">
+          <input type="text" id="loginEmail" placeholder="Enter email or phone">
         </div>
       </div>
 
@@ -492,7 +492,7 @@
         <div class="input-wrap">
           <i class="fas fa-key"></i>
           <div class="password-wrapper">
-            <input type="password" id="loginPassword" placeholder="Enter your password" value="password123">
+            <input type="password" id="loginPassword" placeholder="Enter your password">
             <button type="button" class="toggle-password toggle-login-password" aria-label="Toggle password visibility">
               <i class="fas fa-eye"></i>
             </button>
@@ -552,7 +552,7 @@
             </button>
           </div>
         </div>
-        <span class="password-hint">Must be at least 8 characters</span>
+        <span class="password-hint">Use 8+ characters with uppercase, lowercase, a number, and a symbol.</span>
       </div>
 
       <div class="field-group">
@@ -673,6 +673,25 @@
       return phoneStr.replace(/[\s\-()]/g, '').length >= 10;
     }
 
+    function getPasswordError(passwordStr) {
+      const commonPasswords = ['123', '123456', '12345678', 'password', 'password123', 'qwerty', 'letmein', 'admin'];
+
+      if (passwordStr.length < 8) {
+        return 'Password must be at least 8 characters';
+      }
+      if (commonPasswords.includes(passwordStr.toLowerCase())) {
+        return 'Please choose a less common password';
+      }
+      if (/^(.)\1+$/.test(passwordStr)) {
+        return 'Password cannot use the same character repeatedly';
+      }
+      if (!/[a-z]/.test(passwordStr) || !/[A-Z]/.test(passwordStr) ||
+          !/\d/.test(passwordStr) || !/[^A-Za-z\d]/.test(passwordStr)) {
+        return 'Use uppercase, lowercase, a number, and a symbol';
+      }
+      return '';
+    }
+
     function validateField(input, isValid) {
       const wrap = input.closest('.input-wrap');
       if (isValid) {
@@ -703,15 +722,30 @@
         setFeedback('loginFeedback', '❌ Please enter your password', 'error');
         return;
       }
+
+      const savedUser = JSON.parse(localStorage.getItem('veraUser') || 'null');
+      if (!savedUser ||
+          (email.toLowerCase() !== savedUser.email.toLowerCase() && email !== savedUser.phone) ||
+          password !== savedUser.password) {
+        setFeedback('loginFeedback', '❌ No matching account found. Sign up first or check your details.', 'error');
+        return;
+      }
       
       const loginBtn = document.getElementById('loginBtn');
       loginBtn.disabled = true;
       loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
       
       setTimeout(() => {
+        localStorage.setItem('veraCurrentUser', JSON.stringify({
+          name: savedUser.name,
+          email: savedUser.email,
+          phone: savedUser.phone,
+          loggedInAt: new Date().toISOString()
+        }));
         setFeedback('loginFeedback', '✅ Welcome back! You have been logged in successfully.', 'success');
         loginBtn.disabled = false;
         loginBtn.innerHTML = '<i class="fas fa-arrow-right-to-bracket"></i> Log In';
+        window.location.href = 'index.html';
       }, 1500);
     });
 
@@ -738,7 +772,7 @@
     });
 
     password.addEventListener('blur', function() {
-      validateField(this, this.value.length >= 8);
+      validateField(this, !getPasswordError(this.value));
     });
 
     confirmPassword.addEventListener('blur', function() {
@@ -778,8 +812,9 @@
         validateField(phone, true);
       }
 
-      if (pass.length < 8) {
-        errors.push('Password must be at least 8 characters');
+      const passwordError = getPasswordError(pass);
+      if (passwordError) {
+        errors.push(passwordError);
         validateField(password, false);
       } else {
         validateField(password, true);
@@ -806,6 +841,18 @@
       signupBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
 
       setTimeout(() => {
+        localStorage.setItem('veraUser', JSON.stringify({
+          name,
+          email: emailVal,
+          phone: phoneVal,
+          password: pass
+        }));
+        localStorage.setItem('veraCurrentUser', JSON.stringify({
+          name,
+          email: emailVal,
+          phone: phoneVal,
+          loggedInAt: new Date().toISOString()
+        }));
         setFeedback('signupFeedback', '✅ Account created successfully! Welcome to Vera!', 'success');
         signupBtn.disabled = false;
         signupBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
