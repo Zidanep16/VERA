@@ -377,33 +377,7 @@
                     <div class="logo-text">Vera <span>·</span></div>
                     <span style="font-weight: 300; color: #5b4670; font-size: 1rem; margin-left: -0.2rem;">driver</span>
                 </div>
-                <div class="driver-badge">
-                    <i class="fas fa-user-circle"></i> Sarah K. <span style="font-weight: 300; margin: 0 0.2rem;">|</span> <i class="fas fa-venus"></i> female driver
-                </div>
-            </div>
-
-            <!-- stats -->
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-label"><i class="fas fa-star" style="color: #b494d6;"></i> rating</div>
-                    <div class="stat-value">4.92</div>
-                    <div class="stat-sub"><i class="fas fa-chevron-up" style="color:#6f9e6f;"></i> +0.2 this week</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label"><i class="fas fa-route"></i> trips</div>
-                    <div class="stat-value">18</div>
-                    <div class="stat-sub">today · 6 active</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label"><i class="fas fa-clock"></i> online</div>
-                    <div class="stat-value">6.2h</div>
-                    <div class="stat-sub"><i class="fas fa-circle" style="color: #60b060; font-size: 0.5rem;"></i> currently active</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label"><i class="fas fa-coins"></i> earnings</div>
-                    <div class="stat-value">R 2 840</div>
-                    <div class="stat-sub">+ R 620 bonus</div>
-                </div>
+                <div class="driver-badge"></div>
             </div>
 
             <!-- main grid -->
@@ -414,53 +388,6 @@
                         <i class="fas fa-rotate-right" style="background: transparent; padding: 0; color: #b494d6;"></i>
                     </div>
 
-                    <div class="ride-item">
-                        <div class="ride-info">
-                            <div class="ride-name"><i class="fas fa-user-circle"></i> Emma W. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
-                            <div class="ride-detail">
-                                <span><i class="fas fa-map-pin"></i> 24 Maple St</span>
-                                <span><i class="fas fa-flag-checkered"></i> 89 Oak Ave</span>
-                                <span class="ride-time"><i class="far fa-clock"></i> 8 min</span>
-                            </div>
-                        </div>
-                        <span class="ride-status status-active"><i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 4px;"></i> en route</span>
-                    </div>
-
-                    <div class="ride-item">
-                        <div class="ride-info">
-                            <div class="ride-name"><i class="fas fa-user-circle"></i> Sophia L. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
-                            <div class="ride-detail">
-                                <span><i class="fas fa-map-pin"></i> 15 Harbor Dr</span>
-                                <span><i class="fas fa-flag-checkered"></i> 7 Sunset Blvd</span>
-                                <span class="ride-time"><i class="far fa-clock"></i> 3 min</span>
-                            </div>
-                        </div>
-                        <span class="ride-status status-active"><i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 4px;"></i> waiting</span>
-                    </div>
-
-                    <div class="ride-item">
-                        <div class="ride-info">
-                            <div class="ride-name"><i class="fas fa-user-circle"></i> Olivia M. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
-                            <div class="ride-detail">
-                                <span><i class="fas fa-map-pin"></i> 22 Pine St</span>
-                                <span><i class="fas fa-flag-checkered"></i> 101 Lakeview</span>
-                                <span class="ride-time"><i class="far fa-clock"></i> 12 min</span>
-                            </div>
-                        </div>
-                        <span class="ride-status status-completed"><i class="fas fa-check-circle"></i> completed</span>
-                    </div>
-
-                    <div class="ride-item">
-                        <div class="ride-info">
-                            <div class="ride-name"><i class="fas fa-user-circle"></i> Mia T. <span class="female-badge"><i class="fas fa-venus"></i> female</span></div>
-                            <div class="ride-detail">
-                                <span><i class="fas fa-map-pin"></i> 6 Central Ave</span>
-                                <span><i class="fas fa-flag-checkered"></i> 33 River Rd</span>
-                                <span class="ride-time"><i class="far fa-clock"></i> 5 min</span>
-                            </div>
-                        </div>
-                        <span class="ride-status status-active"><i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 4px;"></i> en route</span>
-                    </div>
                 </div>
 
                 <div class="actions-panel">
@@ -506,16 +433,16 @@
                 e.preventDefault();
                 online = !online;
                 updateStatus(goOnlineBtn, online);
-                const statusMsg = online ? '🟢 You are now online — ready for female passengers' : '🔴 You are offline. Vera keeps you safe.';
+                const statusMsg = online ? ' You are now online — ready for female passengers' : '🔴 You are offline. Vera keeps you safe.';
                 showNotification(statusMsg, online);
             });
 
             newRideBtn.addEventListener('click', function(e) {
                 e.preventDefault();
                 const messages = [
-                    '🚗 New ride accepted! Passenger: Emma (female) · 3 min away',
-                    '🚙 Ride assigned: Sophia (female) · pickup at 24 Maple St',
-                    '✅ You accepted a ride from Olivia (female) · ETA 5 min'
+                    'New ride accepted! Passenger: Emma (female) · 3 min away',
+                    'Ride assigned: Sophia (female) · pickup at 24 Maple St',
+                    'You accepted a ride from Olivia (female) · ETA 5 min'
                 ];
                 const randomMsg = messages[Math.floor(Math.random() * messages.length)];
                 showNotification(randomMsg, true);
