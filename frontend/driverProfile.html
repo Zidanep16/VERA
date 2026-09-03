@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Driver Profile · Uber</title>
+    <title>VERA · Driver Profile</title>
     <!-- Font Awesome 6 (free) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <link rel="stylesheet" href="driver.css">
@@ -21,8 +21,8 @@
         </div>
         <div class="name-title">
             <h1>
-                <span class="empty-field">Driver name</span>
-                <small class="empty-tag">#ID</small>
+                <span id="profileName">VERA Driver</span>
+                <small id="profileTag">Driver profile</small>
             </h1>
             <div class="driver-tag">
                 <i class="fas fa-star"></i> <span class="empty-placeholder">Class · seasons</span>
@@ -58,19 +58,18 @@
     <div class="info-panel">
         <div class="bio">
             <h3><i class="fas fa-pen-fancy"></i> About</h3>
-            <p><span class="empty-bio">— driver bio —</span></p>
+                <p><span id="profileBio">Signed up to drive with VERA.</span></p>
         </div>
         <div class="vehicle-details">
             <h3><i class="fas fa-car"></i> Vehicle</h3>
-            <div class="vehicle-item"><span>Model</span><span class="empty-value">—</span></div>
-            <div class="vehicle-item"><span>License</span><span class="empty-value">—</span></div>
-            <div class="vehicle-item"><span>Color</span><span class="empty-value">—</span></div>
+            <div class="vehicle-item"><span>Model</span><span id="profileVehicle">—</span></div>
+            <div class="vehicle-item"><span>License</span><span id="profileLicense">—</span></div>
+            <div class="vehicle-item"><span>City</span><span id="profileCity">—</span></div>
         </div>
     </div>
 
-    <!-- ACTIONS: fully functional (status toggle + refresh) -->
+    <!-- ACTIONS -->
     <div class="actions">
-        <button class="btn btn-outline" id="refreshStatsBtn"><i class="fas fa-sync-alt"></i> Refresh stats</button>
         <button class="btn btn-primary" id="toggleStatusBtn"><i class="fas fa-circle" style="color: #2ecc71; font-size: 0.7rem;"></i> Online</button>
     </div>
 </div>
@@ -84,15 +83,17 @@
         const ratingEl = document.getElementById('rating');
         const hoursEl = document.getElementById('hours');
         const distanceEl = document.getElementById('distance');
-        const refreshBtn = document.getElementById('refreshStatsBtn');
         const toggleBtn = document.getElementById('toggleStatusBtn');
         const statusBadge = document.getElementById('statusBadge');
 
-        // base values (start at zero / empty)
-        let baseTrips = 0;
-        let baseRating = 0.0;
-        let baseHours = 0;
-        let baseDistance = 0;
+        const driverApplication = JSON.parse(localStorage.getItem('veraDriverApplication') || 'null');
+        if (driverApplication) {
+            document.getElementById('profileTag').textContent = 'Active driver';
+            document.getElementById('profileBio').textContent = 'Ready to drive with VERA in ' + driverApplication.city + '.';
+            document.getElementById('profileVehicle').textContent = driverApplication.vehicle;
+            document.getElementById('profileLicense').textContent = driverApplication.license;
+            document.getElementById('profileCity').textContent = driverApplication.city;
+        }
 
         // helper: update stats display (blank-friendly for Uber)
         function updateStats(trips, rating, hours, distance) {
@@ -110,24 +111,6 @@
             } else {
                 distanceEl.textContent = distance + ' km';
             }
-        }
-
-        // generate small random numbers (Uber style)
-        function randomizeStats() {
-            const tripOffset = Math.floor(Math.random() * 6);      // 0..5
-            const ratingOffset = (Math.random() * 0.8);            // 0.0..0.8
-            const hoursOffset = Math.floor(Math.random() * 4);     // 0..3
-            const distOffset = (Math.random() * 3.5);              // 0..3.5
-
-            let newTrips = baseTrips + tripOffset;
-            let newRating = Math.min(5.0, Math.round((baseRating + ratingOffset) * 10) / 10);
-            let newHours = baseHours + hoursOffset;
-            let newDistance = Math.round((baseDistance + distOffset) * 10) / 10;
-
-            // if trips are 0, rating stays 0.0
-            if (newTrips === 0) newRating = 0.0;
-
-            updateStats(newTrips, newRating, newHours, newDistance);
         }
 
         // Toggle driver status (online/offline) + badge color
@@ -148,26 +131,7 @@
             }
         }
 
-        // refresh: adds small random numbers (starts from 0)
-        function refreshStats() {
-            const t = baseTrips + Math.floor(Math.random() * 5);
-            const r = Math.min(5.0, Math.round((baseRating + (Math.random() * 0.7)) * 10) / 10);
-            const h = baseHours + Math.floor(Math.random() * 3);
-            const d = Math.round((baseDistance + (Math.random() * 2.5)) * 10) / 10;
-
-            // if trips are 0, rating stays 0.0
-            const finalRating = (t === 0) ? 0.0 : r;
-            updateStats(t, finalRating, h, d);
-        }
-
         // Event listeners
-        refreshBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            refreshStats();
-            refreshBtn.style.transform = 'scale(0.95)';
-            setTimeout(() => { refreshBtn.style.transform = ''; }, 150);
-        });
-
         toggleBtn.addEventListener('click', function(e) {
             e.preventDefault();
             toggleStatus();

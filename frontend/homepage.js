@@ -14,10 +14,10 @@ document.addEventListener('DOMContentLoaded', function() {
       const dropoff = document.getElementById('dropoff').value;
       
       if (pickup && dropoff) {
-        alert(`✅ Ride booked from "${pickup}" to "${dropoff}"!\nA driver will be with you shortly.`);
+        alert(`Ride booked from "${pickup}" to "${dropoff}"!\nA driver will be with you shortly.`);
         rideForm.reset();
       } else {
-        alert('⚠️ Please fill in both pickup and drop-off locations.');
+        alert('Please fill in both pickup and drop-off locations.');
       }
     });
   }

@@ -1,0 +1,81 @@
+:root {
+	--setup-ink: #241454;
+	--setup-muted: #6b647f;
+	--setup-violet: #6c3fc5;
+	--setup-line: #e2dcef;
+	--setup-paper: #fff;
+}
+
+body {
+	min-height: 100vh;
+	background: #f7f5fb;
+}
+
+.setup-page {
+	width: min(1180px, calc(100% - 40px));
+	margin: 0 auto;
+	padding: calc(var(--nav-height) + 72px) 0 72px;
+	display: grid;
+	grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1.28fr);
+	gap: clamp(42px, 7vw, 100px);
+	align-items: start;
+}
+
+.setup-intro { padding-top: 32px; }
+.setup-eyebrow {
+	margin: 0 0 18px;
+	color: var(--setup-violet);
+	font-family: var(--font-display);
+	font-size: 0.76rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.setup-intro h1 {
+	max-width: 400px;
+	margin: 0;
+	color: var(--setup-ink);
+	font-family: var(--font-display);
+	font-size: clamp(3rem, 6vw, 5.4rem);
+	font-weight: 600;
+	line-height: 0.98;
+}
+.setup-intro > p:not(.setup-eyebrow) {
+	max-width: 360px;
+	margin: 30px 0 34px;
+	color: var(--setup-muted);
+	font-size: 1.02rem;
+	line-height: 1.7;
+}
+.setup-points { display: grid; gap: 13px; color: var(--setup-ink); font-family: var(--font-display); font-size: 0.88rem; }
+.setup-points span::before { content: '✓'; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; background: #e4daf8; color: var(--setup-violet); font-weight: 700; }
+
+.setup-panel { padding: clamp(28px, 4vw, 48px); background: var(--setup-paper); border: 1px solid var(--setup-line); box-shadow: 0 22px 60px rgba(36, 20, 84, 0.09); }
+.panel-heading { margin-bottom: 30px; }
+.account-status { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; padding: 8px 11px; border: 1px solid #d8eadf; background: #f4fbf6; color: #28704f; font-size: 0.76rem; font-weight: 600; }
+.account-status__dot { width: 7px; height: 7px; border-radius: 50%; background: #3a9b68; }
+.panel-heading .setup-eyebrow { margin-bottom: 10px; }
+.panel-heading h2 { margin: 0; color: var(--setup-ink); font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 600; }
+.panel-heading p:last-child { margin: 10px 0 0; color: var(--setup-muted); line-height: 1.55; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+.field label { display: block; margin-bottom: 7px; color: var(--setup-ink); font-size: 0.82rem; font-weight: 600; }
+.field input, .field select { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--setup-line); border-radius: 2px; background: #fcfbfe; color: var(--setup-ink); font: inherit; outline: none; }
+.field input:focus, .field select:focus { border-color: var(--setup-violet); box-shadow: 0 0 0 3px rgba(108, 63, 197, 0.13); }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: #b73555; }
+.field small { display: block; min-height: 17px; margin-top: 4px; color: #b73555; font-size: 0.75rem; }
+.check-field { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 24px; color: var(--setup-muted); font-size: 0.82rem; line-height: 1.5; }
+.check-field input { width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--setup-violet); flex: 0 0 auto; }
+.submit-button { width: 100%; min-height: 50px; border: 0; border-radius: 2px; background: var(--setup-violet); color: #fff; font-family: var(--font-display); font-size: 0.94rem; font-weight: 600; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease; }
+.submit-button:hover, .submit-button:focus-visible { background: #5a2fb0; transform: translateY(-1px); }
+.submit-button span { margin-left: 8px; font-size: 1.2rem; }
+.form-status { min-height: 23px; margin: 16px 0 0; color: #28704f; font-size: 0.88rem; line-height: 1.5; }
+.profile-link { display: inline-block; margin-top: 4px; color: var(--setup-violet); font-family: var(--font-display); font-size: 0.86rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+	.setup-page { width: min(100% - 36px, 560px); padding: calc(var(--nav-height-mobile) + 38px) 0 42px; grid-template-columns: 1fr; gap: 34px; }
+	.setup-intro { padding-top: 0; }
+	.setup-intro h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+	.setup-intro > p:not(.setup-eyebrow) { margin: 22px 0 24px; }
+	.setup-panel { padding: 26px 20px; }
+	.form-grid { grid-template-columns: 1fr; gap: 8px; }
+}
