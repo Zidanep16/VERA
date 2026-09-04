@@ -328,7 +328,6 @@
             margin-bottom: 0.2rem;
         }
 
-        /* contact support */
         .support-box {
             background: linear-gradient(135deg, #f6f1fd, #ede4fc);
             border-radius: 1.8rem;
@@ -447,16 +446,13 @@
             <div class="logo-text">Vera <span>·</span></div>
             <span style="font-weight: 300; color: #5b4670; font-size: 1rem; margin-left: -0.2rem;">help centre</span>
         </div>
-        <div class="header-badge">
-            <i class="fas fa-user-circle"></i> Sarah K. <span style="font-weight: 300; margin: 0 0.2rem;">|</span> <i class="fas fa-venus"></i> female driver
-        </div>
     </div>
 
     <!-- navigation -->
     <div class="nav-tabs">
-        <a href="#" class="nav-tab" id="dashboardTab"><i class="fas fa-tachometer-alt"></i> dashboard</a>
-        <a href="#" class="nav-tab" id="earningsTab"><i class="fas fa-chart-line"></i> earnings</a>
-        <a href="#" class="nav-tab" id="bookTab"><i class="fas fa-book"></i> book ride</a>
+        <a href="driverDashboard.html" class="nav-tab" id="dashboardTab"><i class="fas fa-tachometer-alt"></i> dashboard</a>
+        <a href="earnings.html" class="nav-tab" id="earningsTab"><i class="fas fa-chart-line"></i> earnings</a>
+        <a href="bookRide.html" class="nav-tab" id="bookTab"><i class="fas fa-book"></i> book ride</a>
         <a href="#" class="nav-tab active"><i class="fas fa-question-circle"></i> FAQ</a>
     </div>
 
@@ -641,18 +637,6 @@
         </div>
     </div>
 
-    <!-- support -->
-    <div class="support-box">
-        <div class="left">
-            <i class="fas fa-headset"></i>
-            <div>
-                <h4>still have questions?</h4>
-                <p>we're here to help — reach out anytime</p>
-            </div>
-        </div>
-        <button class="btn-support" id="contactSupportBtn"><i class="fas fa-comment"></i> contact support</button>
-    </div>
-
     <!-- footer -->
     <div class="footer-note">
         <span><i class="fas fa-shield-alt"></i> Vera safety · female only community</span>
@@ -785,7 +769,7 @@
             dashboardTab.addEventListener('click', function(e) {
                 e.preventDefault();
                 showNotification('↩️ Navigating to dashboard...', true);
-                setTimeout(() => window.location.href = 'dashboard.html', 400);
+                setTimeout(() => window.location.href = 'driverDashboard.html', 400);
             });
         }
 
@@ -801,16 +785,9 @@
             bookTab.addEventListener('click', function(e) {
                 e.preventDefault();
                 showNotification('🚗 Navigating to book ride...', true);
-                setTimeout(() => window.location.href = 'book.html', 400);
+                setTimeout(() => window.location.href = 'bookRide.html', 400);
             });
         }
-
-        // ============================================================
-        // Support button
-        // ============================================================
-        document.getElementById('contactSupportBtn')?.addEventListener('click', function() {
-            showNotification('💬 Opening support chat ...', true);
-        });
 
         // ============================================================
         // Toast notification

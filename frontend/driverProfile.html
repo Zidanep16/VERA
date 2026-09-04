@@ -14,9 +14,10 @@
     <!-- HEADER: all text fields blank / placeholder (female driver) -->
     <div class="profile-header">
         <div class="avatar-wrapper">
-            <div class="avatar">
-                <i class="fas fa-user-circle"></i>   <!-- female-friendly icon -->
-            </div>
+            <button class="avatar" id="avatarPreviewBtn" type="button" aria-label="View profile picture">
+                <i class="fas fa-user-circle" id="profileAvatarIcon"></i>
+                <img id="profileAvatarImage" alt="Profile picture">
+            </button>
             <span class="status-badge" id="statusBadge"><i class="fas fa-check" style="font-size: 0.5rem;"></i></span>
         </div>
         <div class="name-title">
@@ -65,13 +66,46 @@
             <div class="vehicle-item"><span>Model</span><span id="profileVehicle">—</span></div>
             <div class="vehicle-item"><span>License</span><span id="profileLicense">—</span></div>
             <div class="vehicle-item"><span>City</span><span id="profileCity">—</span></div>
+            <div class="vehicle-item"><span>Experience</span><span id="profileExperience">—</span></div>
         </div>
     </div>
 
     <!-- ACTIONS -->
     <div class="actions">
+        <button class="btn" id="editProfileBtn" type="button"><i class="fas fa-pen"></i> Edit profile</button>
         <button class="btn btn-primary" id="toggleStatusBtn"><i class="fas fa-circle" style="color: #2ecc71; font-size: 0.7rem;"></i> Online</button>
     </div>
+
+    <form class="profile-edit" id="profileEditForm" hidden>
+        <div class="profile-edit__heading">
+            <div>
+                <p class="profile-edit__eyebrow">Your details</p>
+                <h2>Edit profile</h2>
+            </div>
+            <button class="profile-edit__close" id="cancelEditBtn" type="button" aria-label="Cancel editing">&times;</button>
+        </div>
+        <div class="profile-edit__grid">
+            <label class="profile-edit__photo">Profile picture<input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG, or WebP up to 5 MB</small></label>
+            <label class="profile-edit__photo-zoom">Adjust picture fit<input id="profilePhotoZoom" type="range" min="1" max="2.5" step="0.05" value="1"><small>Drag the slider to zoom and frame your picture</small></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
+            <label>City<input name="city" type="text" autocomplete="address-level2"></label>
+            <label>Driver's license number<input name="license" type="text"></label>
+            <label>Driving experience<select name="experience"><option value="">Choose experience</option><option>Less than 1 year</option><option>1-3 years</option><option>4-7 years</option><option>8+ years</option></select></label>
+            <label>Vehicle make and model<input name="vehicle" type="text" placeholder="e.g. Toyota Corolla"></label>
+            <label>License plate<input name="plate" type="text"></label>
+            <label class="profile-edit__full">About you<textarea name="bio" rows="3" placeholder="Tell riders a little about yourself"></textarea></label>
+        </div>
+        <div class="profile-edit__actions">
+            <button class="btn" id="cancelEditBtnBottom" type="button">Cancel</button>
+            <button class="btn btn-primary" type="submit"><i class="fas fa-check"></i> Save changes</button>
+        </div>
+        <p class="profile-edit__status" id="profileEditStatus" role="status" aria-live="polite"></p>
+    </form>
+</div>
+
+<div class="photo-lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="Profile picture preview">
+    <button class="photo-lightbox__close" id="closePhotoPreview" type="button" aria-label="Close profile picture preview">&times;</button>
+    <img id="photoLightboxImage" alt="Enlarged profile picture">
 </div>
 
 <script>
@@ -85,15 +119,131 @@
         const distanceEl = document.getElementById('distance');
         const toggleBtn = document.getElementById('toggleStatusBtn');
         const statusBadge = document.getElementById('statusBadge');
+        const editBtn = document.getElementById('editProfileBtn');
+        const editForm = document.getElementById('profileEditForm');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const cancelEditBtnBottom = document.getElementById('cancelEditBtnBottom');
+        const editStatus = document.getElementById('profileEditStatus');
+        const avatarIcon = document.getElementById('profileAvatarIcon');
+        const avatarImage = document.getElementById('profileAvatarImage');
+        const photoInput = document.getElementById('profilePhotoInput');
+        const photoZoom = document.getElementById('profilePhotoZoom');
+        const avatarPreviewBtn = document.getElementById('avatarPreviewBtn');
+        const photoLightbox = document.getElementById('photoLightbox');
+        const photoLightboxImage = document.getElementById('photoLightboxImage');
+        const closePhotoPreview = document.getElementById('closePhotoPreview');
 
-        const driverApplication = JSON.parse(localStorage.getItem('veraDriverApplication') || 'null');
-        if (driverApplication) {
-            document.getElementById('profileTag').textContent = 'Active driver';
-            document.getElementById('profileBio').textContent = 'Ready to drive with VERA in ' + driverApplication.city + '.';
-            document.getElementById('profileVehicle').textContent = driverApplication.vehicle;
-            document.getElementById('profileLicense').textContent = driverApplication.license;
-            document.getElementById('profileCity').textContent = driverApplication.city;
+        let driverApplication = JSON.parse(localStorage.getItem('veraDriverApplication') || 'null') || {};
+        let pendingProfileImage = driverApplication.profileImage || '';
+        let pendingProfileZoom = Number(driverApplication.profileImageZoom) || 1;
+
+        function applyPhotoZoom() {
+            avatarImage.style.transform = `scale(${pendingProfileZoom})`;
         }
+
+        function renderProfile() {
+            document.getElementById('profileTag').textContent = driverApplication.city ? 'Active driver' : 'Driver profile';
+            document.getElementById('profileBio').textContent = driverApplication.bio || (driverApplication.city ? 'Ready to drive with VERA in ' + driverApplication.city + '.' : 'Signed up to drive with VERA.');
+            document.getElementById('profileVehicle').textContent = driverApplication.vehicle || '—';
+            document.getElementById('profileLicense').textContent = driverApplication.license || '—';
+            document.getElementById('profileCity').textContent = driverApplication.city || '—';
+            document.getElementById('profileExperience').textContent = driverApplication.experience || '—';
+            avatarImage.hidden = !driverApplication.profileImage;
+            avatarIcon.hidden = Boolean(driverApplication.profileImage);
+            if (driverApplication.profileImage) avatarImage.src = driverApplication.profileImage;
+            pendingProfileZoom = Number(driverApplication.profileImageZoom) || 1;
+            applyPhotoZoom();
+        }
+
+        function openEditor() {
+            Object.keys(driverApplication).forEach(function (key) {
+                const field = editForm.elements.namedItem(key);
+                if (field) field.value = driverApplication[key];
+            });
+            editStatus.textContent = '';
+            pendingProfileImage = driverApplication.profileImage || '';
+            pendingProfileZoom = Number(driverApplication.profileImageZoom) || 1;
+            photoInput.value = '';
+            photoZoom.value = pendingProfileZoom;
+            editForm.hidden = false;
+            editBtn.hidden = true;
+            editForm.elements.phone.focus();
+        }
+
+        function closeEditor() {
+            pendingProfileImage = driverApplication.profileImage || '';
+            pendingProfileZoom = Number(driverApplication.profileImageZoom) || 1;
+            renderProfile();
+            editForm.hidden = true;
+            editBtn.hidden = false;
+        }
+
+        function openPhotoPreview() {
+            const imageSource = pendingProfileImage || driverApplication.profileImage;
+            if (!imageSource) return;
+            photoLightboxImage.src = imageSource;
+            photoLightbox.hidden = false;
+            closePhotoPreview.focus();
+        }
+
+        function closePhotoPreviewOverlay() {
+            photoLightbox.hidden = true;
+            avatarPreviewBtn.focus();
+        }
+
+        renderProfile();
+
+        editBtn.addEventListener('click', openEditor);
+        cancelEditBtn.addEventListener('click', closeEditor);
+        cancelEditBtnBottom.addEventListener('click', closeEditor);
+        avatarPreviewBtn.addEventListener('click', openPhotoPreview);
+        closePhotoPreview.addEventListener('click', closePhotoPreviewOverlay);
+        photoLightbox.addEventListener('click', function (event) {
+            if (event.target === photoLightbox) closePhotoPreviewOverlay();
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !photoLightbox.hidden) closePhotoPreviewOverlay();
+        });
+
+        photoInput.addEventListener('change', function () {
+            const file = photoInput.files[0];
+            if (!file) return;
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+                editStatus.textContent = 'Choose a JPG, PNG, or WebP image under 5 MB.';
+                editStatus.style.color = '#b73555';
+                photoInput.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.addEventListener('load', function () {
+                pendingProfileImage = reader.result;
+                avatarImage.src = pendingProfileImage;
+                avatarImage.hidden = false;
+                avatarIcon.hidden = true;
+                editStatus.textContent = 'New picture ready to save.';
+                editStatus.style.color = '#28704f';
+            });
+            reader.readAsDataURL(file);
+        });
+
+        photoZoom.addEventListener('input', function () {
+            pendingProfileZoom = Number(photoZoom.value);
+            applyPhotoZoom();
+        });
+
+        editForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const updates = Object.fromEntries(new FormData(editForm).entries());
+            delete updates.profilePhotoInput;
+            updates.profileImage = pendingProfileImage;
+            updates.profileImageZoom = pendingProfileZoom;
+            driverApplication = Object.assign({}, driverApplication, updates);
+            localStorage.setItem('veraDriverApplication', JSON.stringify(driverApplication));
+            renderProfile();
+            editStatus.textContent = 'Profile updated successfully.';
+            editStatus.style.color = '#28704f';
+            setTimeout(closeEditor, 700);
+        });
 
         // helper: update stats display (blank-friendly for Uber)
         function updateStats(trips, rating, hours, distance) {

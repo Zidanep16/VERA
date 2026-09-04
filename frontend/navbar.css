@@ -124,6 +124,34 @@ button { font-family: inherit; }
   color: var(--violet);
 }
 
+.navbar__profile {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: var(--violet);
+  color: var(--paper);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.navbar__profile-icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.navbar__profile:hover,
+.navbar__profile:focus-visible {
+  background: var(--violet-dark);
+  transform: translateY(-1px);
+}
+
 /* ---------------- Hamburger toggle ---------------- */
 
 .navbar__toggle {
@@ -185,6 +213,11 @@ button { font-family: inherit; }
   .navbar { height: var(--nav-height-mobile); }
 
   .navbar__toggle { display: flex; }
+
+  .navbar__profile {
+    width: 40px;
+    height: 40px;
+  }
 
   .navbar__nav {
     position: fixed;
