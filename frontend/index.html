@@ -11,146 +11,7 @@
   
   <!-- Styles -->
   <link rel="stylesheet" href="navbar.css">
-  <style>
-    body {
-      background: #f7f5fb;
-    }
-
-    .driver-entry {
-      min-height: 100vh;
-      padding: calc(var(--nav-height) + 64px) var(--side-pad) 64px;
-    }
-
-    .driver-entry__layout {
-      width: min(1120px, 100%);
-      min-height: min(660px, calc(100vh - var(--nav-height) - 128px));
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-      align-items: stretch;
-      overflow: hidden;
-      background: #ffffff;
-      border: 1px solid #e4deef;
-      box-shadow: 0 24px 70px rgba(36, 20, 84, 0.1);
-    }
-
-    .driver-entry__content {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: clamp(40px, 7vw, 96px);
-    }
-
-    .driver-entry__eyebrow {
-      margin: 0 0 22px;
-      color: var(--violet);
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .driver-entry__title {
-      max-width: 620px;
-      margin: 0;
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 7vw, 6.4rem);
-      font-weight: 600;
-      letter-spacing: 0;
-      line-height: 0.98;
-    }
-
-    .driver-entry__copy {
-      max-width: 470px;
-      margin: 28px 0 36px;
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.7;
-    }
-
-    .driver-entry__link {
-      align-self: flex-start;
-      padding: 15px 26px;
-      background: var(--violet);
-      color: #ffffff;
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .driver-entry__link:hover,
-    .driver-entry__link:focus-visible {
-      background: var(--violet-dark);
-      transform: translateY(-2px);
-    }
-
-    .driver-entry__aside {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      padding: 40px;
-      overflow: hidden;
-      background: #e9e3f5;
-    }
-
-    .driver-entry__aside::before,
-    .driver-entry__aside::after {
-      position: absolute;
-      content: '';
-      border: 1px solid rgba(108, 63, 197, 0.22);
-      border-radius: 50%;
-    }
-
-    .driver-entry__aside::before {
-      width: 360px;
-      height: 360px;
-      top: 12%;
-      right: -120px;
-    }
-
-    .driver-entry__aside::after {
-      width: 210px;
-      height: 210px;
-      top: 29%;
-      right: 28%;
-    }
-
-    .driver-entry__aside-label {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      font-weight: 600;
-      line-height: 1;
-    }
-
-    @media (max-width: 760px) {
-      .driver-entry {
-        padding: calc(var(--nav-height-mobile) + 24px) 18px 24px;
-      }
-
-      .driver-entry__layout {
-        min-height: calc(100vh - var(--nav-height-mobile) - 48px);
-        grid-template-columns: 1fr;
-      }
-
-      .driver-entry__content {
-        padding: 48px 28px 56px;
-      }
-
-      .driver-entry__aside {
-        min-height: 190px;
-        padding: 28px;
-      }
-    }
-  </style>
-
+  <link rel="stylesheet" href="homepage.css">
   <script src="auth-guard.js"></script>
 </head>
 <body data-page="home">
@@ -159,7 +20,7 @@
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
       <a href="index.html" class="navbar__logo">
-        <span class="navbar__logo-img" style="font-weight:700; font-size:1.6rem; color:var(--violet);">VERA</span>
+        <span class="navbar__logo-img navbar__logo-img--text">VERA</span>
       </a>
       
       <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
@@ -211,10 +72,10 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer" style="max-width:1280px; margin:0 auto; padding: 2rem var(--side-pad); border-top: 1px solid var(--line);">
+  <footer class="footer homepage-footer">
     <div class="footer__brand">
-      <span style="font-weight:700; color:var(--violet);">VERA</span>
-      <span style="color:var(--text-muted); margin-left:0.5rem;">© 2026</span>
+      <span class="footer__brand-name">VERA</span>
+      <span class="footer__copyright">© 2026</span>
     </div>
     <div class="footer__links">
       <a href="privactPolicy.html">Privacy</a>
