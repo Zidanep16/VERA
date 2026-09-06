@@ -10,7 +10,7 @@
       <header class="navbar" id="navbar">
         <div class="navbar__inner">
           <a href="../frontend/index.html" class="navbar__logo" aria-label="VERA home">
-            <span style="font-weight:700; font-size:1.6rem; color:#6C3FC5;">VERA</span>
+            <span class="navbar__logo-img navbar__logo-img--text">VERA</span>
           </a>
 
           <nav class="navbar__nav" id="navMenu" aria-label="Primary">
@@ -19,7 +19,7 @@
               <li><a href="driverDashboard.html" class="navbar__link" data-page="dashboard">Dashboard</a></li>
               <li><a href="bookRide.html" class="navbar__link" data-page="book-ride">Book Ride</a></li>
               <li><a href="safety.html" class="navbar__link" data-page="safety">Safety</a></li>
-              <li><a href="faq.html" class="navbar__link" data-page="faq">FAQ</a></li>
+              <li><a href="../frontend/faq.html" class="navbar__link" data-page="faq">FAQ</a></li>
               <li><a href="terms.html" class="navbar__link" data-page="terms">Terms</a></li>
             </ul>
           </nav>
@@ -29,6 +29,12 @@
             <span class="navbar__bar"></span>
             <span class="navbar__bar"></span>
           </button>
+          <a href="driverProfile.html" class="navbar__profile" aria-label="Profile" title="Profile">
+            <svg class="navbar__profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </a>
         </div>
       </header>
       <div class="navbar__overlay" id="navOverlay"></div>

@@ -12,28 +12,41 @@
 <body>
 
 <div class="profile-card">
-    <!-- HEADER: all text fields blank / placeholder (female driver) -->
-    <div class="profile-header">
-        <div class="avatar-wrapper">
-            <button class="avatar" id="avatarPreviewBtn" type="button" aria-label="View profile picture">
-                <i class="fas fa-user-circle" id="profileAvatarIcon"></i>
-                <img id="profileAvatarImage" alt="Profile picture">
-            </button>
-            <span class="status-badge" id="statusBadge"><i class="fas fa-check" style="font-size: 0.5rem;"></i></span>
-        </div>
-        <div class="name-title">
-            <h1>
-                <span id="profileName">VERA Driver</span>
-                <small id="profileTag">Driver profile</small>
-            </h1>
-            <div class="driver-tag">
-                <i class="fas fa-star"></i> <span class="empty-placeholder">Class · seasons</span>
+    <aside class="profile-sidebar">
+        <a class="back-link" href="index.html" aria-label="Back to home"><i class="fas fa-arrow-left"></i></a>
+        <div class="profile-header">
+            <div class="avatar-wrapper">
+                <button class="avatar" id="avatarPreviewBtn" type="button" aria-label="View profile picture">
+                    <i class="fas fa-user-circle" id="profileAvatarIcon"></i>
+                    <img id="profileAvatarImage" alt="Profile picture">
+                </button>
+                <span class="status-badge" id="statusBadge"><i class="fas fa-check" style="font-size: 0.5rem;"></i></span>
+            </div>
+            <div class="name-title">
+                <h1><span id="profileName">VERA Driver</span></h1>
+                <p id="profileTag">Driver profile</p>
             </div>
         </div>
-    </div>
+        <p class="driver-tag"><i class="fas fa-star"></i> <span class="empty-placeholder">Class · seasons</span></p>
+        <nav class="profile-nav" aria-label="Profile sections">
+            <a class="is-active" href="#profile-overview"><i class="fas fa-user"></i> Profile</a>
+            <a href="#statsGrid"><i class="fas fa-chart-line"></i> Activity</a>
+            <a href="#vehicle-details"><i class="fas fa-car"></i> Vehicle</a>
+            <a href="#profileEditForm"><i class="fas fa-folder"></i> Documents</a>
+        </nav>
+        <button class="btn btn-primary sidebar-status" id="toggleStatusBtn"><i class="fas fa-circle" style="color: #70d39b; font-size: 0.7rem;"></i> Online</button>
+    </aside>
 
-    <!-- STATS: Uber style – trips, rating, etc. (blank-friendly) -->
-    <div class="stats-grid" id="statsGrid">
+    <main class="profile-content" id="profile-overview">
+        <div class="content-heading">
+            <div>
+                <p class="content-eyebrow">Driver workspace</p>
+                <h2>Profile overview</h2>
+            </div>
+            <button class="btn" id="editProfileBtn" type="button"><i class="fas fa-pen"></i> Edit profile</button>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
         <div class="stat-item">
             <span class="stat-icon"><i class="fas fa-car-side"></i></span>
             <div class="stat-value" id="trips">0</div>
@@ -54,30 +67,24 @@
             <div class="stat-value" id="distance">--</div>
             <div class="stat-label">Total km</div>
         </div>
-    </div>
+        </div>
 
     <!-- BIO & VEHICLE: all blank for female Uber driver -->
-    <div class="info-panel">
+        <div class="info-panel">
         <div class="bio">
             <h3><i class="fas fa-pen-fancy"></i> About</h3>
                 <p><span id="profileBio">Signed up to drive with VERA.</span></p>
         </div>
-        <div class="vehicle-details">
+        <div class="vehicle-details" id="vehicle-details">
             <h3><i class="fas fa-car"></i> Vehicle</h3>
             <div class="vehicle-item"><span>Model</span><span id="profileVehicle">—</span></div>
             <div class="vehicle-item"><span>License</span><span id="profileLicense">—</span></div>
             <div class="vehicle-item"><span>City</span><span id="profileCity">—</span></div>
             <div class="vehicle-item"><span>Experience</span><span id="profileExperience">—</span></div>
         </div>
-    </div>
+        </div>
 
-    <!-- ACTIONS -->
-    <div class="actions">
-        <button class="btn" id="editProfileBtn" type="button"><i class="fas fa-pen"></i> Edit profile</button>
-        <button class="btn btn-primary" id="toggleStatusBtn"><i class="fas fa-circle" style="color: #2ecc71; font-size: 0.7rem;"></i> Online</button>
-    </div>
-
-    <form class="profile-edit" id="profileEditForm" hidden>
+        <form class="profile-edit" id="profileEditForm" hidden>
         <div class="profile-edit__heading">
             <div>
                 <p class="profile-edit__eyebrow">Your details</p>
@@ -101,7 +108,8 @@
             <button class="btn btn-primary" type="submit"><i class="fas fa-check"></i> Save changes</button>
         </div>
         <p class="profile-edit__status" id="profileEditStatus" role="status" aria-live="polite"></p>
-    </form>
+        </form>
+    </main>
 </div>
 
 <div class="photo-lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="Profile picture preview">

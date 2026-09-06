@@ -6,403 +6,39 @@
     <title>Vera · Safety</title>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background: #f4f0fa;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 1.5rem;
-        }
-
-        .app-container {
-            max-width: 1300px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 2.5rem;
-            padding: 2rem 2rem 2.5rem;
-            box-shadow: 0 20px 40px rgba(120, 80, 150, 0.15),
-                        0 6px 12px rgba(0, 0, 0, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-        }
-
-        /* header */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 2.2rem;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .logo-icon {
-            background: #9f7bcb;
-            color: white;
-            width: 48px;
-            height: 48px;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            box-shadow: 0 6px 12px rgba(159, 123, 203, 0.25);
-        }
-
-        .logo-text {
-            font-size: 1.9rem;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-            color: #2b1a3a;
-        }
-        .logo-text span {
-            color: #9f7bcb;
-            font-weight: 700;
-        }
-
-        .header-badge {
-            background: #e7ddf5;
-            padding: 0.5rem 1.4rem;
-            border-radius: 60px;
-            font-weight: 500;
-            color: #3f2a5a;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            border: 1px solid #d5c3ea;
-        }
-        .header-badge i {
-            color: #7b5ca8;
-        }
-
-        /* navigation tabs */
-        .nav-tabs {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 2rem;
-            background: rgba(255, 255, 255, 0.5);
-            padding: 0.4rem;
-            border-radius: 60px;
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            width: fit-content;
-            flex-wrap: wrap;
-        }
-
-        .nav-tab {
-            padding: 0.6rem 1.6rem;
-            border-radius: 40px;
-            background: transparent;
-            border: none;
-            font-weight: 500;
-            color: #5b4670;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 0.9rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .nav-tab:hover {
-            background: rgba(159, 123, 203, 0.1);
-        }
-
-        .nav-tab.active {
-            background: #9f7bcb;
-            color: white;
-            box-shadow: 0 4px 12px rgba(159, 123, 203, 0.25);
-        }
-
-        .nav-tab i {
-            margin-right: 0.2rem;
-        }
-
-        /* safety hero */
-        .safety-hero {
-            text-align: center;
-            margin-bottom: 2.5rem;
-            padding: 2rem 1.5rem;
-            background: linear-gradient(135deg, #f6f1fd, #ede4fc);
-            border-radius: 2rem;
-            border: 1px solid #e4d6f2;
-        }
-
-        .safety-hero .icon {
-            font-size: 3.5rem;
-            color: #9f7bcb;
-            margin-bottom: 0.5rem;
-        }
-
-        .safety-hero h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #1e112b;
-        }
-
-        .safety-hero p {
-            color: #5b4670;
-            font-size: 1.05rem;
-            max-width: 700px;
-            margin: 0.5rem auto 0;
-        }
-
-        /* safety grid */
-        .safety-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .safety-card {
-            background: white;
-            border-radius: 1.8rem;
-            padding: 1.8rem;
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 8px 20px rgba(90, 60, 120, 0.04);
-            transition: 0.2s;
-            text-align: center;
-        }
-
-        .safety-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(120, 80, 170, 0.08);
-            border-color: #d5c3ea;
-        }
-
-        .safety-card .card-icon {
-            font-size: 2.5rem;
-            color: #9f7bcb;
-            margin-bottom: 0.8rem;
-        }
-
-        .safety-card h4 {
-            font-size: 1.05rem;
-            color: #1e112b;
-            margin-bottom: 0.4rem;
-        }
-
-        .safety-card p {
-            color: #6e5a7e;
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .safety-card .badge {
-            display: inline-block;
-            margin-top: 0.8rem;
-            background: #d5e6d5;
-            padding: 0.2rem 1rem;
-            border-radius: 40px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: #1d5a2b;
-        }
-
-        .safety-card .badge i {
-            margin-right: 0.3rem;
-        }
-
-        /* detailed sections */
-        .safety-details {
-            background: white;
-            border-radius: 2rem;
-            padding: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 8px 20px rgba(90, 60, 120, 0.04);
-            margin-bottom: 2rem;
-        }
-
-        .safety-details h2 {
-            font-size: 1.3rem;
-            color: #1e112b;
-            margin-bottom: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .safety-details h2 i {
-            color: #9f7bcb;
-        }
-
-        .safety-details .step {
-            display: flex;
-            gap: 1.2rem;
-            padding: 1rem 0;
-            border-bottom: 1px solid #f0ebf5;
-            align-items: flex-start;
-        }
-
-        .safety-details .step:last-child {
-            border-bottom: none;
-        }
-
-        .safety-details .step .step-number {
-            background: #f0e8fa;
-            color: #6e4b8f;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.9rem;
-            flex-shrink: 0;
-        }
-
-        .safety-details .step .step-content h4 {
-            color: #1e112b;
-            font-size: 0.95rem;
-            margin-bottom: 0.1rem;
-        }
-
-        .safety-details .step .step-content p {
-            color: #6e5a7e;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .safety-details .step .step-content i {
-            color: #9f7bcb;
-            margin-right: 0.3rem;
-        }
-
-        .highlight-box {
-            background: #f6f1fd;
-            border-radius: 1.2rem;
-            padding: 1.2rem 1.5rem;
-            border-left: 4px solid #9f7bcb;
-            margin: 1rem 0;
-        }
-
-        .highlight-box i {
-            color: #9f7bcb;
-            margin-right: 0.5rem;
-        }
-
-        .highlight-box p {
-            margin-bottom: 0;
-            color: #3f2a56;
-        }
-
-        /* emergency button */
-        .emergency-section {
-            background: linear-gradient(135deg, #fde8e8, #fad4d4);
-            border-radius: 2rem;
-            padding: 2rem;
-            border: 1px solid #f5c2c2;
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .emergency-section h3 {
-            color: #8a2a2a;
-            font-size: 1.3rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .emergency-section p {
-            color: #6a3a3a;
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-        }
-
-        .emergency-btn {
-            background: #c0392b;
-            color: white;
-            border: none;
-            padding: 1rem 2.5rem;
-            border-radius: 1.5rem;
-            font-weight: 600;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            box-shadow: 0 4px 16px rgba(192, 57, 43, 0.25);
-        }
-
-        .emergency-btn:hover {
-            background: #a93226;
-            transform: scale(0.98);
-        }
-
-        /* footer */
-        .footer-note {
-            margin-top: 2.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.8rem;
-            color: #6a5a7a;
-            border-top: 1px solid #e7def2;
-            padding-top: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-note i {
-            color: #b494d6;
-            margin: 0 0.2rem;
-        }
-
-        .footer-note .safe {
-            background: #f0e8fa;
-            padding: 0.2rem 1rem;
-            border-radius: 60px;
-            font-weight: 500;
-        }
-
-        @media (max-width: 600px) {
-            .app-container {
-                padding: 1.5rem 1rem;
-            }
-            .nav-tabs {
-                width: 100%;
-                justify-content: center;
-            }
-            .nav-tab {
-                padding: 0.4rem 0.8rem;
-                font-size: 0.8rem;
-                white-space: nowrap;
-            }
-            .safety-hero h1 {
-                font-size: 1.5rem;
-            }
-            .safety-details {
-                padding: 1.2rem;
-            }
-            .safety-details .step {
-                flex-direction: column;
-                gap: 0.4rem;
-            }
-            .emergency-section {
-                padding: 1.5rem;
-            }
-        }
-    </style>
-    <script src="auth-guard.js"></script>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="safety.css">
+    
 </head>
 <body>
+<nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo" aria-label="VERA home">
+            <span class="navbar__logo-img navbar__logo-img--text">VERA</span>
+        </a>
+        <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar__bar"></span>
+            <span class="navbar__bar"></span>
+            <span class="navbar__bar"></span>
+        </button>
+        <div class="navbar__nav" id="navMenu">
+            <ul class="navbar__links">
+                <li><a href="index.html" class="navbar__link">Home</a></li>
+                <li><a href="driverDashboard.html" class="navbar__link">Dashboard</a></li>
+                <li><a href="bookRide.html" class="navbar__link">Book Ride</a></li>
+                <li><a href="faq.html" class="navbar__link">FAQ</a></li>
+                <li><a href="safety.html" class="navbar__link is-active" aria-current="page">Safety</a></li>
+            </ul>
+        </div>
+        <a href="driverProfile.html" class="navbar__profile" aria-label="Profile" title="Profile">
+            <svg class="navbar__profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+        </a>
+    </div>
+</nav>
+<div class="navbar__overlay" id="navOverlay"></div>
 <div class="app-container">
 
     <!-- header -->
@@ -412,20 +48,6 @@
             <div class="logo-text">Vera <span>·</span></div>
             <span style="font-weight: 300; color: #5b4670; font-size: 1rem; margin-left: -0.2rem;">safety</span>
         </div>
-        <div class="header-badge">
-            <i class="fas fa-user-circle"></i> Sarah K. <span style="font-weight: 300; margin: 0 0.2rem;">|</span> <i class="fas fa-venus"></i> female driver
-        </div>
-    </div>
-
-    <!-- navigation -->
-    <div class="nav-tabs">
-        <a href="#" class="nav-tab" id="dashboardTab"><i class="fas fa-tachometer-alt"></i> dashboard</a>
-        <a href="#" class="nav-tab" id="earningsTab"><i class="fas fa-chart-line"></i> earnings</a>
-        <a href="#" class="nav-tab" id="bookTab"><i class="fas fa-book"></i> book ride</a>
-        <a href="#" class="nav-tab" id="faqTab"><i class="fas fa-question-circle"></i> FAQ</a>
-        <a href="#" class="nav-tab" id="privacyTab"><i class="fas fa-shield-alt"></i> privacy</a>
-        <a href="#" class="nav-tab" id="termsTab"><i class="fas fa-file-contract"></i> terms</a>
-        <a href="#" class="nav-tab active"><i class="fas fa-shield-alt" style="color: inherit;"></i> safety</a>
     </div>
 
     <!-- safety hero -->
@@ -525,22 +147,12 @@
         </div>
     </div>
 
-    <!-- emergency section -->
-    <div class="emergency-section">
-        <h3><i class="fas fa-exclamation-circle"></i> emergency? we're here</h3>
-        <p>If you're in immediate danger, call emergency services first. Then use Vera's in-app SOS feature to alert our support team.</p>
-        <button class="emergency-btn" id="emergencyBtn"><i class="fas fa-phone"></i> emergency SOS</button>
-        <p style="margin-top: 0.8rem; font-size: 0.85rem; color: #6a3a3a;">
-            <i class="fas fa-shield-alt"></i> Our support team will contact you within 30 seconds.
-        </p>
-    </div>
-
     <!-- driver safety tips -->
     <div class="safety-details" style="margin-bottom: 0;">
         <h2><i class="fas fa-car"></i> driver safety tips</h2>
 
         <div class="step">
-            <div class="step-number"><i class="fas fa-car" style="color: #9f7bcb;"></i></div>
+            <div class="step-number"><i class="fas fa-car" style="color: #e85d75;"></i></div>
             <div class="step-content">
                 <h4><i class="fas fa-clipboard-check"></i> vehicle maintenance</h4>
                 <p>Check your vehicle regularly — brakes, lights, tyres, and indicators. A safe car is the foundation of a safe ride.</p>
@@ -548,7 +160,7 @@
         </div>
 
         <div class="step">
-            <div class="step-number"><i class="fas fa-user-check" style="color: #9f7bcb;"></i></div>
+            <div class="step-number"><i class="fas fa-user-check" style="color: #e85d75;"></i></div>
             <div class="step-content">
                 <h4><i class="fas fa-id-card"></i> verify passengers</h4>
                 <p>Only pick up passengers who match the verified Vera account. If something feels off, trust your instincts and cancel the ride.</p>
@@ -556,7 +168,7 @@
         </div>
 
         <div class="step">
-            <div class="step-number"><i class="fas fa-route" style="color: #9f7bcb;"></i></div>
+            <div class="step-number"><i class="fas fa-route" style="color: #e85d75;"></i></div>
             <div class="step-content">
                 <h4><i class="fas fa-map"></i> follow the route</h4>
                 <p>Use the in-app GPS and stick to the recommended route. If a passenger asks you to deviate, politely explain that you need to follow the app's guidance for safety.</p>
@@ -564,7 +176,7 @@
         </div>
 
         <div class="step">
-            <div class="step-number"><i class="fas fa-clock" style="color: #9f7bcb;"></i></div>
+            <div class="step-number"><i class="fas fa-clock" style="color: #e85d75;"></i></div>
             <div class="step-content">
                 <h4><i class="fas fa-moon"></i> drive smart</h4>
                 <p>Avoid driving in unsafe areas, especially late at night. Use well-lit, populated routes. Your safety is more important than a fare.</p>
@@ -578,134 +190,19 @@
     </div>
 
     <!-- footer -->
-    <div class="footer-note">
-        <span><i class="fas fa-shield-alt"></i> Vera safety · female only community</span>
-        <span class="safe"><i class="fas fa-venus"></i> 100% female drivers & passengers</span>
-        <span><i class="far fa-calendar-alt"></i> 24 Jul 2026</span>
-    </div>
+    <footer class="footer-note">
+        <span><strong>VERA</strong> · Here when you need us</span>
+        <span class="footer-links">
+            <a href="privactPolicy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="faq.html">FAQ</a>
+        </span>
+        <span class="safe"><i class="fas fa-shield-alt"></i> Women-first support</span>
+    </footer>
 
 </div>
-
-<!-- JS -->
-<script>
-    (function() {
-        // ============================================================
-        // Navigation
-        // ============================================================
-        const dashboardTab = document.getElementById('dashboardTab');
-        const earningsTab = document.getElementById('earningsTab');
-        const bookTab = document.getElementById('bookTab');
-        const faqTab = document.getElementById('faqTab');
-        const privacyTab = document.getElementById('privacyTab');
-        const termsTab = document.getElementById('termsTab');
-
-        if (dashboardTab) {
-            dashboardTab.addEventListener('click', function(e) {
-                e.preventDefault();
-                showNotification('↩️ Navigating to dashboard...', true);
-                setTimeout(() => window.location.href = 'driverDashboard.html', 400);
-            });
-        }
-
-        if (earningsTab) {
-            earningsTab.addEventListener('click', function(e) {
-                e.preventDefault();
-                showNotification('💰 Navigating to earnings...', true);
-                setTimeout(() => window.location.href = 'earnings.html', 400);
-            });
-        }
-
-        if (bookTab) {
-            bookTab.addEventListener('click', function(e) {
-                e.preventDefault();
-                showNotification('🚗 Navigating to book ride...', true);
-                setTimeout(() => window.location.href = 'bookRide.html', 400);
-            });
-        }
-
-        if (faqTab) {
-            faqTab.addEventListener('click', function(e) {
-                e.preventDefault();
-                showNotification('❓ Navigating to FAQ...', true);
-                setTimeout(() => window.location.href = 'faq.html', 400);
-            });
-        }
-
-        if (privacyTab) {
-            privacyTab.addEventListener('click', function(e) {
-                e.preventDefault();
-                showNotification('🔒 Navigating to Privacy Policy...', true);
-                setTimeout(() => window.location.href = 'privacy.html', 400);
-            });
-        }
-
-        if (termsTab) {
-            termsTab.addEventListener('click', function(e) {
-                e.preventDefault();
-                showNotification('📋 Navigating to Terms of Service...', true);
-                setTimeout(() => window.location.href = 'terms.html', 400);
-            });
-        }
-
-        // ============================================================
-        // Emergency button
-        // ============================================================
-        document.getElementById('emergencyBtn')?.addEventListener('click', function() {
-            showNotification('🚨 Emergency SOS activated! Support team is being notified.', false);
-            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> alerting support...';
-            this.style.background = '#8a2a2a';
-            setTimeout(() => {
-                this.innerHTML = '<i class="fas fa-phone"></i> emergency SOS';
-                this.style.background = '#c0392b';
-                showNotification('✅ Support team has been alerted. They will contact you shortly.', true);
-            }, 3000);
-        });
-
-        // ============================================================
-        // Toast notification
-        // ============================================================
-        function showNotification(message, isSuccess) {
-            const oldToast = document.querySelector('.vera-toast');
-            if (oldToast) oldToast.remove();
-
-            const toast = document.createElement('div');
-            toast.className = 'vera-toast';
-            toast.style.position = 'fixed';
-            toast.style.bottom = '2rem';
-            toast.style.left = '50%';
-            toast.style.transform = 'translateX(-50%)';
-            toast.style.background = isSuccess ? '#2b1a3a' : '#4d3568';
-            toast.style.color = '#f4effa';
-            toast.style.padding = '0.9rem 2rem';
-            toast.style.borderRadius = '60px';
-            toast.style.fontWeight = '500';
-            toast.style.boxShadow = '0 12px 32px rgba(40,20,60,0.25)';
-            toast.style.backdropFilter = 'blur(4px)';
-            toast.style.border = '1px solid rgba(255,255,255,0.15)';
-            toast.style.zIndex = '999';
-            toast.style.fontSize = '0.95rem';
-            toast.style.letterSpacing = '0.3px';
-            toast.style.display = 'flex';
-            toast.style.alignItems = 'center';
-            toast.style.gap = '0.8rem';
-            toast.style.maxWidth = '90%';
-            toast.style.textAlign = 'center';
-            toast.innerHTML = `<i class="fas ${isSuccess ? 'fa-check-circle' : 'fa-info-circle'}" style="color: #d4bef0;"></i> ${message}`;
-            document.body.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s';
-                setTimeout(() => toast.remove(), 400);
-            }, 3500);
-        }
-
-        // welcome
-        setTimeout(() => {
-            showNotification('🛡️ Safety is our priority — you are protected', false);
-        }, 500);
-    })();
-</script>
+<script src="auth-guard.js"></script>
+<script src="navbar.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,440 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f4f0fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            padding: 2rem 2rem 2.5rem;
+            box-shadow: 0 20px 40px rgba(120, 80, 150, 0.15),
+                        0 6px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            background: #9f7bcb;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 12px rgba(159, 123, 203, 0.25);
+        }
+
+        .logo-text {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #2b1a3a;
+        }
+        .logo-text span {
+            color: #9f7bcb;
+            font-weight: 700;
+        }
+
+        .header-badge {
+            background: #e7ddf5;
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #3f2a5a;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid #d5c3ea;
+        }
+        .header-badge i {
+            color: #7b5ca8;
+        }
+
+        /* navigation tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.4rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            width: fit-content;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            background: transparent;
+            border: none;
+            font-weight: 500;
+            color: #5b4670;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-tab:hover {
+            background: rgba(159, 123, 203, 0.1);
+        }
+
+        .nav-tab.active {
+            background: #9f7bcb;
+            color: white;
+            box-shadow: 0 4px 12px rgba(159, 123, 203, 0.25);
+        }
+
+        .nav-tab i {
+            margin-right: 0.2rem;
+        }
+
+        /* safety hero */
+        .safety-hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(135deg, #f6f1fd, #ede4fc);
+            border-radius: 2rem;
+            border: 1px solid #e4d6f2;
+        }
+
+        .safety-hero .icon {
+            font-size: 3.5rem;
+            color: #9f7bcb;
+            margin-bottom: 0.5rem;
+        }
+
+        .safety-hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e112b;
+        }
+
+        .safety-hero p {
+            color: #5b4670;
+            font-size: 1.05rem;
+            max-width: 700px;
+            margin: 0.5rem auto 0;
+        }
+
+        /* safety grid */
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .safety-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 20px rgba(90, 60, 120, 0.04);
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .safety-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(120, 80, 170, 0.08);
+            border-color: #d5c3ea;
+        }
+
+        .safety-card .card-icon {
+            font-size: 2.5rem;
+            color: #9f7bcb;
+            margin-bottom: 0.8rem;
+        }
+
+        .safety-card h4 {
+            font-size: 1.05rem;
+            color: #1e112b;
+            margin-bottom: 0.4rem;
+        }
+
+        .safety-card p {
+            color: #6e5a7e;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .safety-card .badge {
+            display: inline-block;
+            margin-top: 0.8rem;
+            background: #d5e6d5;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1d5a2b;
+        }
+
+        .safety-card .badge i {
+            margin-right: 0.3rem;
+        }
+
+        /* detailed sections */
+        .safety-details {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 20px rgba(90, 60, 120, 0.04);
+            margin-bottom: 2rem;
+        }
+
+        .safety-details h2 {
+            font-size: 1.3rem;
+            color: #1e112b;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .safety-details h2 i {
+            color: #9f7bcb;
+        }
+
+        .safety-details .step {
+            display: flex;
+            gap: 1.2rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0ebf5;
+            align-items: flex-start;
+        }
+
+        .safety-details .step:last-child {
+            border-bottom: none;
+        }
+
+        .safety-details .step .step-number {
+            background: #f0e8fa;
+            color: #6e4b8f;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .safety-details .step .step-content h4 {
+            color: #1e112b;
+            font-size: 0.95rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .safety-details .step .step-content p {
+            color: #6e5a7e;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .safety-details .step .step-content i {
+            color: #9f7bcb;
+            margin-right: 0.3rem;
+        }
+
+        .highlight-box {
+            background: #f6f1fd;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            border-left: 4px solid #9f7bcb;
+            margin: 1rem 0;
+        }
+
+        .highlight-box i {
+            color: #9f7bcb;
+            margin-right: 0.5rem;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            color: #3f2a56;
+        }
+
+        /* footer */
+        .footer-note {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #6a5a7a;
+            border-top: 1px solid #e7def2;
+            padding-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            color: #b494d6;
+            margin: 0 0.2rem;
+        }
+
+        .footer-note .safe {
+            background: #f0e8fa;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .app-container {
+                padding: 1.5rem 1rem;
+            }
+            .nav-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+            .nav-tab {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+            .safety-hero h1 {
+                font-size: 1.5rem;
+            }
+            .safety-details {
+                padding: 1.2rem;
+            }
+            .safety-details .step {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+        }
+
+        /* VERA safety visual alignment */
+        :root {
+            --safety-ink: #20242b;
+            --safety-muted: #6f7075;
+            --safety-line: #eadfe2;
+            --safety-accent: #e85d75;
+            --safety-soft: #fff7f8;
+        }
+
+        body {
+            background: #faf7f6;
+            color: var(--safety-ink);
+            padding: 1.25rem;
+            align-items: flex-start;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        .app-container {
+            max-width: 1120px;
+            margin: calc(var(--nav-height) + 2rem) auto 2rem;
+            padding: clamp(1.4rem, 4vw, 3rem);
+            background: #fff;
+            border: 1px solid var(--safety-line);
+            border-radius: 8px;
+            box-shadow: 0 24px 64px rgba(32, 36, 43, 0.08);
+        }
+
+        .header {
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--safety-line);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 6px;
+            background: var(--safety-accent);
+            box-shadow: none;
+        }
+
+        .logo-text { color: var(--safety-ink); font-size: 1.75rem; }
+        .logo-text span { color: var(--safety-accent); }
+        .logo-area > span { color: var(--safety-muted) !important; }
+
+        .safety-hero {
+            padding: clamp(1.5rem, 4vw, 3rem);
+            background: var(--safety-soft);
+            border: 1px solid #ffe1e5;
+            border-radius: 6px;
+        }
+
+        .safety-hero .icon { color: var(--safety-accent); }
+        .safety-hero h1 { color: var(--safety-ink); }
+        .safety-hero p { color: var(--safety-muted); }
+
+        .safety-grid { gap: 0.8rem; }
+        .safety-card {
+            border: 1px solid var(--safety-line);
+            border-radius: 5px;
+            box-shadow: none;
+            background: #fff;
+        }
+
+        .safety-card:hover {
+            border-color: var(--safety-accent);
+            box-shadow: 0 10px 24px rgba(232, 93, 117, 0.1);
+        }
+
+        .safety-card .card-icon { color: var(--safety-accent); }
+        .safety-card h4 { color: var(--safety-ink); }
+        .safety-card p { color: var(--safety-muted); }
+        .safety-card .badge { background: var(--safety-soft); color: #c9475d; }
+        .safety-details { border-color: var(--safety-line); background: #fff; }
+
+        .footer-note {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-color: var(--safety-line);
+            color: var(--safety-muted);
+        }
+
+        .footer-note strong { color: var(--safety-ink); letter-spacing: 0.08em; }
+        .footer-note i { color: var(--safety-accent); }
+        .footer-note .safe { background: var(--safety-soft); color: #c9475d; border-radius: 4px; }
+        .footer-links { display: inline-flex; gap: 1rem; }
+        .footer-links a { color: var(--safety-muted); text-decoration: none; }
+        .footer-links a:hover,
+        .footer-links a:focus-visible { color: #c9475d; text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            .app-container { margin: calc(var(--nav-height-mobile) + 0.6rem) auto 0.6rem; }
+        }
