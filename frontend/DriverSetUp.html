@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERA | Become a Driver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="DriverSetUp.css">
+  <script src="auth-guard.js"></script>
+</head>
+<body data-page="driver-setup">
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="VERA home">
+        <span class="navbar__logo-img">VERA</span>
+      </a>
+      <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar__bar"></span><span class="navbar__bar"></span><span class="navbar__bar"></span>
+      </button>
+      <div class="navbar__nav" id="navMenu">
+        <ul class="navbar__links">
+          <li><a href="index.html" class="navbar__link">Home</a></li>
+          <li><a href="driverDashboard.html" class="navbar__link">Dashboard</a></li>
+          <li><a href="bookRide.html" class="navbar__link">Book Ride</a></li>
+          <li><a href="faq.html" class="navbar__link">FAQ</a></li>
+          <li><a href="safety.html" class="navbar__link">Safety</a></li>
+        </ul>
+      </div>
+        <a href="driverProfile.html" class="navbar__profile" aria-label="Profile" title="Profile">
+          <svg class="navbar__profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21a8 8 0 0 1 16 0"></path>
+          </svg>
+        </a>
+    </div>
+  </nav>
+  <div class="navbar__overlay" id="navOverlay"></div>
+
+  <main class="setup-page">
+    <section class="setup-intro" aria-labelledby="setup-title">
+      <p class="setup-eyebrow">VERA driver sign-up</p>
+      <h1 id="setup-title">Drive with purpose.</h1>
+      <p>Use your existing VERA account to unlock driver mode and build a schedule that works for you.</p>
+      <div class="setup-points">
+        <span>Flexible hours</span><span>Weekly payouts</span><span>Community-first support</span>
+      </div>
+    </section>
+
+    <section class="setup-panel" aria-labelledby="form-title">
+      <div class="panel-heading">
+        <div class="account-status"><span class="account-status__dot" aria-hidden="true"></span>Signed in to your VERA account</div>
+        <p class="setup-eyebrow">Driver sign-up</p>
+        <h2 id="form-title">Create your driver profile</h2>
+        <p>Complete your driver details to sign up for driving with VERA.</p>
+      </div>
+      <form id="driverForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required><small></small></div>
+          <div class="field"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2" required><small></small></div>
+          <div class="field"><label for="license">Driver's license number</label><input id="license" name="license" type="text" required><small></small></div>
+          <div class="field"><label for="experience">Driving experience</label><select id="experience" name="experience" required><option value="">Choose experience</option><option>Less than 1 year</option><option>1-3 years</option><option>4-7 years</option><option>8+ years</option></select><small></small></div>
+          <div class="field"><label for="vehicle">Vehicle make and model</label><input id="vehicle" name="vehicle" type="text" placeholder="e.g. Toyota Corolla" required><small></small></div>
+          <div class="field"><label for="plate">License plate</label><input id="plate" name="plate" type="text" required><small></small></div>
+        </div>
+        <label class="check-field"><input id="requirements" name="requirements" type="checkbox" required><span>I confirm that I am at least 21, have a valid license, and carry current vehicle insurance.</span></label>
+        <button class="submit-button" type="submit">Sign up as a driver <span aria-hidden="true">→</span></button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <a class="profile-link" id="profileLink" href="driverProfile.html" hidden>View your driver profile</a>
+      </form>
+    </section>
+  </main>
+  <script src="navbar.js"></script>
+  <script src="DriverSetuo.js"></script>
+  <script src="chatbot-access.js"></script>
+</body>
+</html>

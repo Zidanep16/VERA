@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login & Signup · vera</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Vera · Login & Sign Up</title>
   <!-- Font Awesome 6 (free) for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
@@ -45,7 +45,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 2.2rem;
+      margin-bottom: 2rem;
     }
 
     .logo-icon {
@@ -73,18 +73,91 @@
       font-weight: 300;
     }
 
-    /* ----- form fields ----- */
+    /* ----- Tabs ----- */
+    .auth-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.03);
+      padding: 0.4rem;
+      border-radius: 60px;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(190, 210, 225, 0.3);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border: none;
+      border-radius: 60px;
+      background: transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #5b778c;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn i {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    .tab-btn.active {
+      background: #1b3a4f;
+      color: white;
+      box-shadow: 0 4px 12px rgba(27, 58, 79, 0.25);
+    }
+
+    .tab-btn.active i {
+      opacity: 1;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(27, 58, 79, 0.05);
+    }
+
+    /* ----- Forms Container ----- */
+    .forms-container {
+      position: relative;
+      min-height: 400px;
+    }
+
+    .auth-form {
+      display: none;
+      animation: fadeSlideIn 0.3s ease forwards;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ----- Form Fields ----- */
     .field-group {
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
     .field-label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #1f3a4b;
       letter-spacing: 0.3px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       text-transform: uppercase;
       opacity: 0.7;
     }
@@ -110,6 +183,7 @@
       font-size: 1rem;
       margin-right: 10px;
       opacity: 0.7;
+      min-width: 18px;
     }
 
     .input-wrap input {
@@ -129,7 +203,122 @@
       letter-spacing: 0.2px;
     }
 
-    /* continue button */
+    /* Password wrapper */
+    .password-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .password-wrapper input {
+      padding-right: 3rem;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 0.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 0.5rem 0.8rem;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+      color: #3b7ca5;
+    }
+
+    .toggle-password:hover {
+      opacity: 1;
+    }
+
+    .password-hint {
+      font-size: 0.7rem;
+      color: #8ba6b9;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    /* Checkbox */
+    .checkbox-group {
+      margin: 1rem 0 0.5rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      color: #2d5775;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      display: none;
+    }
+
+    .checkbox-custom {
+      min-width: 20px;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      margin-top: 1px;
+    }
+
+    .checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+      background: #1b3a4f;
+      border-color: #1b3a4f;
+    }
+
+    .checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after {
+      content: "✓";
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .checkbox-label input[type="checkbox"]:focus + .checkbox-custom {
+      box-shadow: 0 0 0 3px rgba(27, 58, 79, 0.15);
+    }
+
+    .terms-link {
+      color: #1b3a4f;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .terms-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Forgot password */
+    .forgot-password {
+      text-align: right;
+      margin-top: -0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .forgot-password a {
+      font-size: 0.8rem;
+      color: #5b778c;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .forgot-password a:hover {
+      color: #1b3a4f;
+      text-decoration: underline;
+    }
+
+    /* Buttons */
     .btn-primary {
       width: 100%;
       background: #1b3a4f;
@@ -139,7 +328,7 @@
       font-weight: 600;
       font-size: 1.1rem;
       color: white;
-      margin: 1.5rem 0 0.75rem;
+      margin: 1.2rem 0 0.75rem;
       cursor: pointer;
       transition: background 0.2s, transform 0.1s;
       box-shadow: 0 8px 18px rgba(22, 55, 80, 0.20);
@@ -164,78 +353,42 @@
       transform: scale(0.96);
     }
 
-    /* OR divider */
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin: 1.8rem 0 1.5rem;
-      color: #8ba6b9;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.4px;
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
     }
 
-    .divider-line {
-      flex: 1;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, #cbdbe8, transparent);
-    }
-
-    /* social buttons */
-    .social-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .social-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: white;
-      border: 1px solid #dce8f0;
-      border-radius: 60px;
-      padding: 0.8rem 1.2rem;
-      font-size: 1rem;
-      font-weight: 550;
-      color: #1f3a4b;
-      cursor: pointer;
-      transition: all 0.15s;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-      text-decoration: none;
-    }
-
-    .social-btn i {
-      font-size: 1.3rem;
-      width: 24px;
+    /* Feedback */
+    .form-feedback {
       text-align: center;
+      font-size: 0.85rem;
+      color: #475569;
+      margin-top: 1rem;
+      min-height: 1.5rem;
+      transition: opacity 0.15s;
+      padding: 0.5rem;
+      border-radius: 1rem;
     }
 
-    .social-btn.google i {
-      color: #db4437;
+    .form-feedback.success {
+      color: #15803d;
+      background: #f0fdf4;
     }
 
-    .social-btn.apple i {
-      color: #1d1d1f;
+    .form-feedback.error {
+      color: #b91c1c;
+      background: #fef2f2;
     }
 
-    .social-btn:hover {
-      background: #f4faff;
-      border-color: #b8d0e0;
-      box-shadow: 0 4px 10px rgba(0, 20, 30, 0.06);
-      transform: translateY(-1px);
+    .form-feedback.info {
+      color: #1e3a8a;
+      background: #eff6ff;
     }
 
-    .social-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* footer */
+    /* Footer */
     .footer {
-      margin-top: 2rem;
+      margin-top: 1.8rem;
       padding-top: 1.2rem;
       border-top: 1px solid rgba(190, 210, 225, 0.3);
       display: flex;
@@ -274,7 +427,7 @@
       opacity: 0.3;
     }
 
-    /* small screen adjustment */
+    /* Responsive */
     @media (max-width: 480px) {
       .card {
         padding: 2rem 1.2rem 1.5rem;
@@ -283,43 +436,39 @@
       .logo-text {
         font-size: 1.6rem;
       }
+      .tab-btn {
+        font-size: 0.85rem;
+        padding: 0.6rem 0.8rem;
+      }
+      .tab-btn i {
+        font-size: 0.8rem;
+      }
+      .input-wrap {
+        padding-left: 1rem;
+      }
+      .input-wrap input {
+        padding: 0.75rem 0.8rem 0.75rem 0.2rem;
+        font-size: 0.95rem;
+      }
     }
 
-    /* signup / login hint (inline) */
-    .switch-action {
-      text-align: center;
-      margin: 0.5rem 0 0.2rem;
-      font-size: 0.9rem;
-      color: #2d5775;
-    }
-
-    .switch-action a {
-      font-weight: 600;
-      color: #1f4a66;
-      margin-left: 6px;
-      text-decoration: none;
-      border-bottom: 1.5px dotted #b0ccdf;
-    }
-
-    .switch-action a:hover {
-      color: #0b2c40;
-      border-bottom-color: #1f4a66;
-    }
-
-    /* dummy subtle helper */
-    .note {
-      font-size: 0.7rem;
-      text-align: center;
-      margin-top: 12px;
-      opacity: 0.5;
-      color: #3c5f74;
-    }
+    /* Shared VERA authentication finish */
+    body { background: #faf7f6; color: #20242b; font-family: 'Inter', 'Segoe UI', sans-serif; }
+    .card { max-width: 480px; border: 1px solid #eadfe2; border-radius: 8px; box-shadow: 0 24px 64px rgba(32, 36, 43, 0.1); }
+    .logo-icon { color: #c9475d; background: #fff0f2; border-radius: 8px; box-shadow: none; }
+    .logo-text { color: #20242b; }
+    .logo-text span { color: #e85d75; }
+    .auth-tabs { border-radius: 6px; background: #fff7f8; border-color: #ffe1e5; }
+    .tab-btn.active { background: #20242b; color: #fff; box-shadow: none; }
+    .input-wrap { border-color: #eadfe2; border-radius: 4px; }
+    .input-wrap:focus-within { border-color: #e85d75; box-shadow: 0 0 0 3px rgba(232, 93, 117, 0.13); }
+    .submit-btn { background: #20242b; border-radius: 4px; }
+    .submit-btn:hover, .submit-btn:focus-visible { background: #c9475d; }
   </style>
 </head>
 <body>
 
 <div class="card">
-
   <!-- Logo -->
   <div class="logo">
     <div class="logo-icon">
@@ -328,55 +477,121 @@
     <div class="logo-text">v<span>era</span></div>
   </div>
 
-  <!-- login / signup fields (combined) -->
-  <form onsubmit="event.preventDefault(); alert('Continue to your account (demo)');">
-    <div class="field-group">
-      <span class="field-label"><i class="far fa-envelope" style="margin-right: 6px;"></i> Phone or Email</span>
-      <div class="input-wrap">
-        <i class="fas fa-user-circle"></i>
-        <input type="text" id="loginInput" placeholder="Enter Phone num/Email" value="demo@vera.com">
-      </div>
-    </div>
-
-    <!-- optional password (signup style) – we keep it minimal, but include a second field for signup context -->
-    <div class="field-group" style="margin-top: -0.2rem;">
-      <span class="field-label"><i class="fas fa-lock" style="margin-right: 6px;"></i> Password</span>
-      <div class="input-wrap">
-        <i class="fas fa-key"></i>
-        <input type="password" id="passwordInput" placeholder="••••••••" value="password123">
-      </div>
-    </div>
-
-    <!-- Continue button (login / signup) -->
-    <button class="btn-primary" type="submit">
-      <i class="fas fa-arrow-right-to-bracket"></i> Continue
+  <!-- Tabs -->
+  <div class="auth-tabs">
+    <button class="tab-btn active" data-tab="login">
+      <i class="fas fa-sign-in-alt"></i> Log In
     </button>
-  </form>
-
-  <!-- inline switch: login / signup hint (both in one page) -->
-  <div class="switch-action">
-    <i class="far fa-address-card" style="opacity: 0.6;"></i>
-    <span>New here?</span>
-    <a href="#" onclick="event.preventDefault(); alert('Switch to Signup (demo)');">Create account</a>
-    <span style="opacity:0.3; margin:0 6px;">·</span>
-    <a href="#" onclick="event.preventDefault(); alert('Switch to Login (demo)');">Log in</a>
+    <button class="tab-btn" data-tab="signup">
+      <i class="fas fa-user-plus"></i> Sign Up
+    </button>
   </div>
 
-  <!-- OR divider -->
-  <div class="divider">
-    <span class="divider-line"></span>
-    <span><i class="fas fa-ellipsis-h" style="opacity:0.5;"></i> or <i class="fas fa-ellipsis-h" style="opacity:0.5;"></i></span>
-    <span class="divider-line"></span>
-  </div>
+  <!-- Forms Container -->
+  <div class="forms-container">
+    
+    <!-- LOGIN FORM -->
+    <form id="login-form" class="auth-form active" novalidate>
+      <div class="field-group">
+        <span class="field-label"><i class="far fa-envelope" style="margin-right: 6px;"></i> Email or Phone</span>
+        <div class="input-wrap">
+          <i class="fas fa-user-circle"></i>
+          <input type="text" id="loginEmail" placeholder="Enter email or phone">
+        </div>
+      </div>
 
-  <!-- Social buttons (exactly as brief: Google & Apple) -->
-  <div class="social-grid">
-    <a href="#" class="social-btn google" onclick="event.preventDefault(); alert('Continue with Google (demo)');">
-      <i class="fab fa-google"></i> Continue with Google
-    </a>
-    <a href="#" class="social-btn apple" onclick="event.preventDefault(); alert('Continue with Apple (demo)');">
-      <i class="fab fa-apple"></i> Continue with Apple
-    </a>
+      <div class="field-group">
+        <span class="field-label"><i class="fas fa-lock" style="margin-right: 6px;"></i> Password</span>
+        <div class="input-wrap">
+          <i class="fas fa-key"></i>
+          <div class="password-wrapper">
+            <input type="password" id="loginPassword" placeholder="Enter your password">
+            <button type="button" class="toggle-password toggle-login-password" aria-label="Toggle password visibility">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="forgot-password">
+        <a href="#" onclick="event.preventDefault(); alert('Password reset link sent to your email (demo)');">
+          <i class="fas fa-key"></i> Forgot password?
+        </a>
+      </div>
+
+      <button type="submit" class="btn-primary" id="loginBtn">
+        <i class="fas fa-arrow-right-to-bracket"></i> Log In
+      </button>
+      
+      <div id="loginFeedback" class="form-feedback info">
+        <i class="fas fa-info-circle"></i> Enter your credentials to log in
+      </div>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form id="signup-form" class="auth-form" novalidate>
+      <div class="field-group">
+        <span class="field-label"><i class="fas fa-user" style="margin-right: 6px;"></i> Full Name</span>
+        <div class="input-wrap">
+          <i class="fas fa-user-circle"></i>
+          <input type="text" id="fullName" placeholder="Enter your full name" required>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label"><i class="fas fa-envelope" style="margin-right: 6px;"></i> Email Address</span>
+        <div class="input-wrap">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label"><i class="fas fa-phone" style="margin-right: 6px;"></i> Phone Number</span>
+        <div class="input-wrap">
+          <i class="fas fa-phone"></i>
+          <input type="tel" id="phone" placeholder="Enter your phone number" required>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label"><i class="fas fa-lock" style="margin-right: 6px;"></i> Password</span>
+        <div class="input-wrap">
+          <i class="fas fa-key"></i>
+          <div class="password-wrapper">
+            <input type="password" id="password" placeholder="Create a password" required minlength="8">
+            <button type="button" class="toggle-password toggle-signup-password" aria-label="Toggle password visibility">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <span class="password-hint">Use 8+ characters with uppercase, lowercase, a number, and a symbol.</span>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label"><i class="fas fa-lock" style="margin-right: 6px;"></i> Confirm Password</span>
+        <div class="input-wrap">
+          <i class="fas fa-check-circle"></i>
+          <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+        </div>
+      </div>
+
+      <div class="field-group checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="terms" required>
+          <span class="checkbox-custom"></span>
+          I agree to the <a href="terms.html" class="terms-link">Terms of Service</a> and <a href="privactPolicy.html" class="terms-link">Privacy Policy</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-primary" id="signupBtn">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+      
+      <div id="signupFeedback" class="form-feedback info">
+        <i class="fas fa-info-circle"></i> Fill in the details to create your Vera account
+      </div>
+    </form>
   </div>
 
   <!-- Footer -->
@@ -385,36 +600,287 @@
       <i class="far fa-copyright"></i> 2026 vera
     </div>
     <div class="footer-links">
-      <a href="#"><i class="fas fa-shield-alt"></i> Privacy</a>
+      <a href="privactPolicy.html"><i class="fas fa-shield-alt"></i> Privacy</a>
       <span>·</span>
-      <a href="#"><i class="fas fa-file-contract"></i> Terms</a>
-      <span>·</span>
-      <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+      <a href="terms.html"><i class="fas fa-file-contract"></i> Terms</a>
     </div>
   </div>
-
-  <!-- small note: both login & signup in one page (demo) -->
-  <div class="note">
-    <i class="fas fa-sync-alt"></i> login & signup · demo
-  </div>
-
 </div>
 
-<!-- tiny interactive script (only for demo clarity) -->
 <script>
   (function() {
-    // just to make the placeholder "Enter Phone num/Email" consistent
-    // also handles the "Continue" click with a message.
-    const btn = document.querySelector('.btn-primary');
-    const inputField = document.getElementById('loginInput');
-    const passField = document.getElementById('passwordInput');
+    "use strict";
 
-    // optional: click on 'continue' shows both login + signup hint
-    // but we already have alert in form submit.
-    // also demonstrate that we have both login & signup fields
-    console.log('✨ Login & Signup page ready (unified) · vera');
+    // ====== TAB SWITCHING ======
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const forms = {
+      login: document.getElementById('login-form'),
+      signup: document.getElementById('signup-form')
+    };
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        // Remove active from all tabs
+        tabBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Show corresponding form
+        const tab = this.dataset.tab;
+        Object.keys(forms).forEach(key => {
+          forms[key].classList.remove('active');
+        });
+        forms[tab].classList.add('active');
+        
+        // Clear feedback when switching
+        document.querySelectorAll('.form-feedback').forEach(f => {
+          f.className = 'form-feedback';
+          f.textContent = '';
+        });
+      });
+    });
+
+    // ====== PASSWORD TOGGLE ======
+    // Login toggle
+    const loginToggle = document.querySelector('.toggle-login-password');
+    const loginPassword = document.getElementById('loginPassword');
+    loginToggle.addEventListener('click', function() {
+      const isVisible = loginPassword.type === 'text';
+      loginPassword.type = isVisible ? 'password' : 'text';
+      this.innerHTML = isVisible ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+    });
+
+    // Signup toggle
+    const signupToggle = document.querySelector('.toggle-signup-password');
+    const signupPassword = document.getElementById('password');
+    signupToggle.addEventListener('click', function() {
+      const isVisible = signupPassword.type === 'text';
+      signupPassword.type = isVisible ? 'password' : 'text';
+      this.innerHTML = isVisible ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+    });
+
+    // ====== HELPER FUNCTIONS ======
+    function setFeedback(formId, message, type = 'info') {
+      const feedback = document.getElementById(formId);
+      feedback.textContent = message;
+      feedback.className = 'form-feedback';
+      if (type) {
+        feedback.classList.add(type);
+      }
+      if (type === 'success' || type === 'error') {
+        setTimeout(() => {
+          if (feedback.textContent === message) {
+            feedback.textContent = '';
+            feedback.className = 'form-feedback';
+          }
+        }, 5000);
+      }
+    }
+
+    function isValidEmail(emailStr) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailStr);
+    }
+
+    function isValidPhone(phoneStr) {
+      return phoneStr.replace(/[\s\-()]/g, '').length >= 10;
+    }
+
+    function getPasswordError(passwordStr) {
+      const commonPasswords = ['123', '123456', '12345678', 'password', 'password123', 'qwerty', 'letmein', 'admin'];
+
+      if (passwordStr.length < 8) {
+        return 'Password must be at least 8 characters';
+      }
+      if (commonPasswords.includes(passwordStr.toLowerCase())) {
+        return 'Please choose a less common password';
+      }
+      if (/^(.)\1+$/.test(passwordStr)) {
+        return 'Password cannot use the same character repeatedly';
+      }
+      if (!/[a-z]/.test(passwordStr) || !/[A-Z]/.test(passwordStr) ||
+          !/\d/.test(passwordStr) || !/[^A-Za-z\d]/.test(passwordStr)) {
+        return 'Use uppercase, lowercase, a number, and a symbol';
+      }
+      return '';
+    }
+
+    function validateField(input, isValid) {
+      const wrap = input.closest('.input-wrap');
+      if (isValid) {
+        wrap.style.borderColor = '#22c55e';
+        wrap.style.boxShadow = '0 0 0 4px rgba(34, 197, 94, 0.12)';
+      } else if (input.value.length > 0) {
+        wrap.style.borderColor = '#ef4444';
+        wrap.style.boxShadow = '0 0 0 4px rgba(239, 68, 68, 0.12)';
+      } else {
+        wrap.style.borderColor = '#e2edf5';
+        wrap.style.boxShadow = 'none';
+      }
+    }
+
+    // ====== LOGIN FORM ======
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      
+      if (!email) {
+        setFeedback('loginFeedback', '❌ Please enter your email or phone number', 'error');
+        return;
+      }
+      
+      if (password.length < 1) {
+        setFeedback('loginFeedback', '❌ Please enter your password', 'error');
+        return;
+      }
+
+      const savedUser = JSON.parse(localStorage.getItem('veraUser') || 'null');
+      if (!savedUser ||
+          (email.toLowerCase() !== savedUser.email.toLowerCase() && email !== savedUser.phone) ||
+          password !== savedUser.password) {
+        setFeedback('loginFeedback', '❌ No matching account found. Sign up first or check your details.', 'error');
+        return;
+      }
+      
+      const loginBtn = document.getElementById('loginBtn');
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+      
+      setTimeout(() => {
+        localStorage.setItem('veraCurrentUser', JSON.stringify({
+          name: savedUser.name,
+          email: savedUser.email,
+          phone: savedUser.phone,
+          loggedInAt: new Date().toISOString()
+        }));
+        setFeedback('loginFeedback', '✅ Welcome back! You have been logged in successfully.', 'success');
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<i class="fas fa-arrow-right-to-bracket"></i> Log In';
+        window.location.href = 'index.html';
+      }, 1500);
+    });
+
+    // ====== SIGNUP FORM ======
+    const signupForm = document.getElementById('signup-form');
+    const fullName = document.getElementById('fullName');
+    const email = document.getElementById('email');
+    const phone = document.getElementById('phone');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const terms = document.getElementById('terms');
+
+    // Real-time validation on blur
+    fullName.addEventListener('blur', function() {
+      validateField(this, this.value.trim().length >= 2);
+    });
+
+    email.addEventListener('blur', function() {
+      validateField(this, isValidEmail(this.value.trim()));
+    });
+
+    phone.addEventListener('blur', function() {
+      validateField(this, isValidPhone(this.value.trim()));
+    });
+
+    password.addEventListener('blur', function() {
+      validateField(this, !getPasswordError(this.value));
+    });
+
+    confirmPassword.addEventListener('blur', function() {
+      validateField(this, this.value === password.value && this.value.length >= 8);
+    });
+
+    signupForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = fullName.value.trim();
+      const emailVal = email.value.trim();
+      const phoneVal = phone.value.trim();
+      const pass = password.value;
+      const confirmPass = confirmPassword.value;
+      const termsChecked = terms.checked;
+
+      let errors = [];
+
+      if (name.length < 2) {
+        errors.push('Full name is required (min 2 characters)');
+        validateField(fullName, false);
+      } else {
+        validateField(fullName, true);
+      }
+
+      if (!isValidEmail(emailVal)) {
+        errors.push('Please enter a valid email address');
+        validateField(email, false);
+      } else {
+        validateField(email, true);
+      }
+
+      if (!isValidPhone(phoneVal)) {
+        errors.push('Please enter a valid phone number (min 10 digits)');
+        validateField(phone, false);
+      } else {
+        validateField(phone, true);
+      }
+
+      const passwordError = getPasswordError(pass);
+      if (passwordError) {
+        errors.push(passwordError);
+        validateField(password, false);
+      } else {
+        validateField(password, true);
+      }
+
+      if (confirmPass !== pass || confirmPass.length < 8) {
+        errors.push('Passwords do not match');
+        validateField(confirmPassword, false);
+      } else {
+        validateField(confirmPassword, true);
+      }
+
+      if (!termsChecked) {
+        errors.push('You must agree to the Terms of Service');
+      }
+
+      if (errors.length > 0) {
+        setFeedback('signupFeedback', '❌ ' + errors.join(' • '), 'error');
+        return;
+      }
+
+      const signupBtn = document.getElementById('signupBtn');
+      signupBtn.disabled = true;
+      signupBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+
+      setTimeout(() => {
+        localStorage.setItem('veraUser', JSON.stringify({
+          name,
+          email: emailVal,
+          phone: phoneVal,
+          password: pass
+        }));
+        localStorage.setItem('veraCurrentUser', JSON.stringify({
+          name,
+          email: emailVal,
+          phone: phoneVal,
+          loggedInAt: new Date().toISOString()
+        }));
+        setFeedback('signupFeedback', '✅ Account created successfully! Welcome to Vera!', 'success');
+        signupBtn.disabled = false;
+        signupBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+        
+        // Reset validation styles
+        document.querySelectorAll('#signup-form .input-wrap').forEach(el => {
+          el.style.borderColor = '#e2edf5';
+          el.style.boxShadow = 'none';
+        });
+        window.location.href = 'index.html';
+      }, 2000);
+    });
+
+    console.log('✅ Vera unified login/signup page loaded');
   })();
 </script>
 
+  <script src="chatbot-access.js"></script>
 </body>
 </html>

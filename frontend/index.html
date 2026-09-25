@@ -3,358 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VERA — Your Ride, On Your Terms</title>
+  <title>VERA — Become a Driver</title>
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   
   <!-- Styles -->
   <link rel="stylesheet" href="navbar.css">
   <link rel="stylesheet" href="homepage.css">
+  <script src="auth-guard.js"></script>
 </head>
 <body data-page="home">
   
-  <!-- Navbar placeholder - navbar will be injected here -->
-  <div id="navbar-placeholder"></div>
-
-  <!-- ============================================================ -->
-  <!-- HERO SECTION -->
-  <!-- ============================================================ -->
-  <section class="hero" id="home">
-    <div class="hero__inner">
-      <div class="hero__content">
-        <span class="hero__badge">🚀 Premium Rides</span>
-        <h1 class="hero__title">
-          Your ride, <br><span class="hero__highlight">on your terms.</span>
-        </h1>
-        <p class="hero__subtitle">
-          Experience safe, reliable, and comfortable transportation with VERA. 
-          Book your ride in seconds and travel with peace of mind.
-        </p>
-        <div class="hero__actions">
-          <a href="#book-ride" class="btn btn--solid btn--large">Book Your Ride</a>
-          <a href="#how-it-works" class="btn btn--ghost btn--large">How It Works →</a>
-        </div>
-        <div class="hero__stats">
-          <div class="hero__stat">
-            <span class="hero__stat-number">50K+</span>
-            <span class="hero__stat-label">Rides Completed</span>
-          </div>
-          <div class="hero__stat">
-            <span class="hero__stat-number">4.9★</span>
-            <span class="hero__stat-label">Average Rating</span>
-          </div>
-          <div class="hero__stat">
-            <span class="hero__stat-number">99.7%</span>
-            <span class="hero__stat-label">On-Time Rate</span>
-          </div>
-        </div>
-      </div>
-      <div class="hero__image">
-        <div class="hero__image-placeholder">
-          <svg width="100%" height="100%" viewBox="0 0 500 400" fill="none">
-            <rect width="500" height="400" rx="24" fill="#6C3FC5" fill-opacity="0.1"/>
-            <text x="250" y="200" text-anchor="middle" font-family="Poppins" font-size="24" fill="#6C3FC5">🚗</text>
-            <text x="250" y="240" text-anchor="middle" font-family="Poppins" font-size="16" fill="#6B647F">Hero Image</text>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- BOOKING FORM SECTION -->
-  <!-- ============================================================ -->
-  <section class="booking" id="book-ride">
-    <div class="booking__inner">
-      <div class="booking__header">
-        <span class="section__tag">Book Your Ride</span>
-        <h2 class="section__title">Ready to go? <br>Book in seconds.</h2>
-        <p class="section__subtitle">Fill in the details below and we'll get you where you need to be.</p>
-      </div>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-img navbar__logo-img--text">VERA</span>
+      </a>
       
-      <form class="booking__form" id="bookingForm">
-        <div class="booking__grid">
-          <div class="form__group">
-            <label for="pickup">📍 Pickup Location</label>
-            <input type="text" id="pickup" placeholder="Enter pickup address" required>
-          </div>
-          <div class="form__group">
-            <label for="dropoff">📍 Drop-off Location</label>
-            <input type="text" id="dropoff" placeholder="Enter destination" required>
-          </div>
-          <div class="form__group">
-            <label for="date">📅 Date</label>
-            <input type="date" id="date" required>
-          </div>
-          <div class="form__group">
-            <label for="time">🕐 Time</label>
-            <input type="time" id="time" required>
-          </div>
-          <div class="form__group">
-            <label for="vehicle">🚗 Vehicle Type</label>
-            <select id="vehicle" required>
-              <option value="">Select vehicle</option>
-              <option value="standard">Standard</option>
-              <option value="premium">Premium</option>
-              <option value="suv">SUV</option>
-              <option value="luxury">Luxury</option>
-            </select>
-          </div>
-          <div class="form__group">
-            <label for="passengers">👤 Passengers</label>
-            <select id="passengers" required>
-              <option value="1">1 Passenger</option>
-              <option value="2">2 Passengers</option>
-              <option value="3">3 Passengers</option>
-              <option value="4">4 Passengers</option>
-              <option value="5">5+ Passengers</option>
-            </select>
-          </div>
-        </div>
-        <button type="submit" class="btn btn--solid btn--large booking__submit">
-          Find My Ride →
-        </button>
-      </form>
-    </div>
-  </section>
+      <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar__bar"></span>
+        <span class="navbar__bar"></span>
+        <span class="navbar__bar"></span>
+      </button>
 
-  <!-- ============================================================ -->
-  <!-- WHY CHOOSE VERA SECTION -->
-  <!-- ============================================================ -->
-  <section class="features" id="about">
-    <div class="features__inner">
-      <div class="features__header">
-        <span class="section__tag">Why VERA</span>
-        <h2 class="section__title">Built for <span class="hero__highlight">your comfort</span></h2>
-        <p class="section__subtitle">We're redefining what it means to ride in style and safety.</p>
+      <div class="navbar__nav" id="navMenu">
+        <ul class="navbar__links">
+          <li><a href="index.html" class="navbar__link is-active">Home</a></li>
+          <li><a href="driverDashboard.html" class="navbar__link">Dashboard</a></li>
+          <li><a href="bookRide.html" class="navbar__link">Book Ride</a></li>
+          <li><a href="faq.html" class="navbar__link">FAQ</a></li>
+          <li><a href="safety.html" class="navbar__link">Safety</a></li>
+        </ul>
       </div>
-      
-      <div class="features__grid">
-        <div class="feature__card">
-          <div class="feature__icon">⚡</div>
-          <h3 class="feature__title">Lightning Fast</h3>
-          <p class="feature__description">Get matched with a driver in under 30 seconds. No more waiting around.</p>
-        </div>
-        <div class="feature__card">
-          <div class="feature__icon">🛡️</div>
-          <h3 class="feature__title">Safety First</h3>
-          <p class="feature__description">Every driver is vetted, every ride is tracked, and your safety is our priority.</p>
-        </div>
-        <div class="feature__card">
-          <div class="feature__icon">💰</div>
-          <h3 class="feature__title">Transparent Pricing</h3>
-          <p class="feature__description">Know exactly what you'll pay before you book. No hidden fees or surprises.</p>
-        </div>
-        <div class="feature__card">
-          <div class="feature__icon">🌍</div>
-          <h3 class="feature__title">24/7 Availability</h3>
-          <p class="feature__description">Day or night, weekday or weekend — we're always here to get you where you need to go.</p>
-        </div>
-      </div>
+      <a href="driverProfile.html" class="navbar__profile" aria-label="Profile" title="Profile">
+        <svg class="navbar__profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 21a8 8 0 0 1 16 0"></path>
+        </svg>
+      </a>
     </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- SAFETY FEATURES SECTION -->
-  <!-- ============================================================ -->
-  <section class="safety" id="safety">
-    <div class="safety__inner">
-      <div class="safety__header">
-        <span class="section__tag">Safety First</span>
-        <h2 class="section__title">Your safety is <br><span class="hero__highlight">our guarantee</span></h2>
-        <p class="section__subtitle">Every VERA ride comes with comprehensive safety features.</p>
-      </div>
-      
-      <div class="safety__grid">
-        <div class="safety__item">
-          <div class="safety__icon">✅</div>
-          <div>
-            <h4 class="safety__item-title">Verified Drivers</h4>
-            <p class="safety__item-description">All drivers undergo thorough background checks and vehicle inspections.</p>
-          </div>
-        </div>
-        <div class="safety__item">
-          <div class="safety__icon">📍</div>
-          <div>
-            <h4 class="safety__item-title">Real-Time Tracking</h4>
-            <p class="safety__item-description">Share your ride status with friends and family for extra peace of mind.</p>
-          </div>
-        </div>
-        <div class="safety__item">
-          <div class="safety__icon">🆘</div>
-          <div>
-            <h4 class="safety__item-title">24/7 Support</h4>
-            <p class="safety__item-description">Our support team is always available to assist you with any concerns.</p>
-          </div>
-        </div>
-        <div class="safety__item">
-          <div class="safety__icon">🔒</div>
-          <div>
-            <h4 class="safety__item-title">Secure Payments</h4>
-            <p class="safety__item-description">All transactions are encrypted and protected with industry-standard security.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- HOW IT WORKS SECTION -->
-  <!-- ============================================================ -->
-  <section class="how-it-works" id="how-it-works">
-    <div class="how-it-works__inner">
-      <div class="how-it-works__header">
-        <span class="section__tag">Simple Process</span>
-        <h2 class="section__title">Get started in <span class="hero__highlight">3 easy steps</span></h2>
-        <p class="section__subtitle">From booking to arrival — it's as simple as 1, 2, 3.</p>
-      </div>
-      
-      <div class="how-it-works__steps">
-        <div class="step">
-          <div class="step__number">01</div>
-          <div class="step__icon">📱</div>
-          <h3 class="step__title">Book Your Ride</h3>
-          <p class="step__description">Enter your pickup location, destination, and preferred vehicle type.</p>
-        </div>
-        <div class="step__arrow">→</div>
-        <div class="step">
-          <div class="step__number">02</div>
-          <div class="step__icon">🚗</div>
-          <h3 class="step__title">Get Matched</h3>
-          <p class="step__description">We'll find the perfect driver for you within seconds.</p>
-        </div>
-        <div class="step__arrow">→</div>
-        <div class="step">
-          <div class="step__number">03</div>
-          <div class="step__icon">🏠</div>
-          <h3 class="step__title">Ride & Arrive</h3>
-          <p class="step__description">Track your driver in real-time and arrive safely at your destination.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- TESTIMONIALS SECTION -->
-  <!-- ============================================================ -->
-  <section class="testimonials">
-    <div class="testimonials__inner">
-      <div class="testimonials__header">
-        <span class="section__tag">Testimonials</span>
-        <h2 class="section__title">What our <span class="hero__highlight">riders say</span></h2>
-        <p class="section__subtitle">Real stories from real people who ride with VERA.</p>
-      </div>
-      
-      <div class="testimonials__grid">
-        <div class="testimonial__card">
-          <div class="testimonial__stars">★★★★★</div>
-          <p class="testimonial__text">"VERA has completely changed how I commute. The drivers are professional, the cars are spotless, and I always feel safe."</p>
-          <div class="testimonial__author">
-            <div class="testimonial__avatar">JD</div>
-            <div>
-              <div class="testimonial__name">James Daniel</div>
-              <div class="testimonial__role">Regular Rider</div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial__card">
-          <div class="testimonial__stars">★★★★★</div>
-          <p class="testimonial__text">"I travel frequently for work, and VERA makes it so easy to get to the airport on time. Never going back to traditional taxis."</p>
-          <div class="testimonial__author">
-            <div class="testimonial__avatar">SM</div>
-            <div>
-              <div class="testimonial__name">Sarah Mitchell</div>
-              <div class="testimonial__role">Business Traveler</div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial__card">
-          <div class="testimonial__stars">★★★★★</div>
-          <p class="testimonial__text">"As a student, I appreciate the affordable rates and the safety features. My parents feel better knowing I use VERA."</p>
-          <div class="testimonial__author">
-            <div class="testimonial__avatar">AR</div>
-            <div>
-              <div class="testimonial__name">Alex Rivera</div>
-              <div class="testimonial__role">Student</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- FAQ PREVIEW SECTION -->
-  <!-- ============================================================ -->
-  <section class="faq" id="faq">
-    <div class="faq__inner">
-      <div class="faq__header">
-        <span class="section__tag">FAQ</span>
-        <h2 class="section__title">Got questions? <br><span class="hero__highlight">We've got answers.</span></h2>
-        <p class="section__subtitle">Everything you need to know about riding with VERA.</p>
-      </div>
-      
-      <div class="faq__list">
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>How do I book a ride?</span>
-            <span class="faq__toggle">+</span>
-          </button>
-          <div class="faq__answer">
-            <p>Simply enter your pickup and drop-off locations, select your vehicle type, choose a time, and click "Find My Ride." You'll be matched with a driver in seconds.</p>
-          </div>
-        </div>
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>How much does a VERA ride cost?</span>
-            <span class="faq__toggle">+</span>
-          </button>
-          <div class="faq__answer">
-            <p>Fares are calculated based on distance, time, and vehicle type. You'll see the exact price before you confirm your booking — no hidden fees.</p>
-          </div>
-        </div>
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>Is VERA safe?</span>
-            <span class="faq__toggle">+</span>
-          </button>
-          <div class="faq__answer">
-            <p>Absolutely. All drivers are vetted, every ride is tracked in real-time, and you can share your trip status with trusted contacts for added peace of mind.</p>
-          </div>
-        </div>
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>How do I cancel my ride?</span>
-            <span class="faq__toggle">+</span>
-          </button>
-          <div class="faq__answer">
-            <p>You can cancel your ride through the VERA app or website up to 5 minutes before your scheduled pickup time for a full refund.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- FOOTER / CONTACT SECTION -->
-  <!-- ============================================================ -->
+  </nav>
+  
+  <div class="navbar__overlay" id="navOverlay"></div>
+  <!-- CONTACT / CTA SECTION -->
   <section class="contact" id="contact">
     <div class="contact__inner">
       <div class="contact__content">
-        <h2 class="contact__title">Ready to ride with VERA?</h2>
-        <p class="contact__subtitle">Join thousands of satisfied riders and experience the future of transportation.</p>
-        <a href="#book-ride" class="btn btn--solid btn--large">Get Started Now →</a>
+        <a href="bookRide.html" class="btn btn--solid btn--large">Get Started Now →</a>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================ -->
-  <!-- SCRIPTS -->
-  <!-- ============================================================ -->
-  <script src="../navbar-loader.js"></script>
+  <main class="driver-entry">
+    <div class="driver-entry__layout">
+      <section class="driver-entry__content" aria-labelledby="driver-entry-title">
+        <p class="driver-entry__eyebrow">VERA driver access</p>
+        <h1 class="driver-entry__title" id="driver-entry-title">Become a driver.</h1>
+        <p class="driver-entry__copy">Create your driver profile to get started. Sign in or continue through the onboarding process when you are ready.</p>
+        <a class="driver-entry__link" href="DriverSetUp.html">Become a driver</a>
+      </section>
+      <aside class="driver-entry__aside" aria-label="Driver workspace">
+        <p class="driver-entry__aside-label">A clearer way<br>to get moving.</p>
+      </aside>
+    </div>
+  </main>
+
+  <section class="sos-panel" aria-labelledby="sos-title">
+    <div class="sos-panel__copy">
+      <p class="sos-panel__eyebrow">Need immediate help?</p>
+      <h2 id="sos-title">Your safety comes first.</h2>
+      <p>If you feel unsafe during a ride, call emergency services first, then alert VERA support.</p>
+    </div>
+    <button class="sos-panel__button" id="emergencyBtn" type="button">
+      <i class="fas fa-phone" aria-hidden="true"></i> Emergency SOS
+    </button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer homepage-footer">
+    <div class="footer__brand">
+      <span class="footer__brand-name">VERA</span>
+      <span class="footer__copyright">© 2026</span>
+    </div>
+    <div class="footer__links">
+      <a href="privactPolicy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="safety.html">Safety</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
   <script src="navbar.js"></script>
-  <script src="../homepage.js"></script>
+  <script src="safety.js"></script>
+  <script src="chatbot-access.js"></script>
 </body>
 </html>

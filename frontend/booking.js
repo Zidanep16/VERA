@@ -1,147 +1,58 @@
 // === booking.js ===
-(function() {
+(function () {
   "use strict";
 
-  // DOM refs
-  const acceptBtn = document.getElementById('acceptBtn');
-  const declineBtn = document.getElementById('declineBtn');
-  const feedback = document.getElementById('actionFeedback');
-  const driverAvatar = document.getElementById('driverAvatar');
-  const etaBadge = document.querySelector('.eta-badge');
+  const form = document.getElementById("bookingForm");
+  if (!form) return;
+  const pickup = document.getElementById("pickup");
+  const destination = document.getElementById("destination");
+  const pickupSummary = document.getElementById("pickupSummary");
+  const destinationSummary = document.getElementById("destinationSummary");
+  const priceAmount = document.getElementById("priceAmount");
+  const etaBadge = document.getElementById("etaBadge");
+  const feedback = document.getElementById("actionFeedback");
+  const acceptBtn = document.getElementById("acceptBtn");
 
-  // state
-  let bookingStatus = 'idle'; // idle | accepted | declined
-
-  // Helper: set feedback message
-  function setFeedback(message, type = 'info') {
+  function selectedRide() { return form.querySelector('input[name="rideType"]:checked'); }
+  function setFeedback(message, type) {
     feedback.textContent = message;
-    feedback.style.opacity = '0.7';
-    setTimeout(() => { feedback.style.opacity = '1'; }, 20);
-
-    if (type === 'success') {
-      feedback.style.color = '#15803d';
-    } else if (type === 'error') {
-      feedback.style.color = '#b91c1c';
-    } else {
-      feedback.style.color = '#475569';
-    }
-
-    // auto-clear after 5s if idle
-    if (type === 'success' || type === 'error') {
-      setTimeout(() => {
-        if (bookingStatus === 'idle') {
-          feedback.textContent = '';
-        }
-      }, 5000);
-    }
+    feedback.style.color = type === "error" ? "#b91c1c" : type === "success" ? "#15803d" : "#475569";
   }
-
-  // Accept ride
-  function acceptRide() {
-    if (bookingStatus === 'accepted') {
-      setFeedback('Ride already accepted ✓', 'info');
+  function updateEstimate() {
+    const ride = selectedRide();
+    pickupSummary.textContent = pickup.value.trim() || "Not entered";
+    destinationSummary.textContent = destination.value.trim() || "Not entered";
+    if (!ride) {
+      priceAmount.innerHTML = "R 0<small>.00</small>";
+      etaBadge.textContent = "Select a ride";
+      acceptBtn.disabled = true;
       return;
     }
-    if (bookingStatus === 'declined') {
-      setFeedback('This ride was declined. Refresh to try again.', 'error');
-      return;
-    }
-
-    bookingStatus = 'accepted';
-    acceptBtn.textContent = '✓ Accepted';
-    acceptBtn.style.background = '#22c55e';
-    acceptBtn.style.borderColor = '#16a34a';
-    acceptBtn.style.color = 'white';
-    declineBtn.disabled = true;
-
-    driverAvatar.style.background = '#22c55e';
-    driverAvatar.textContent = '✓';
-
-    if (etaBadge) {
-      etaBadge.textContent = '⏱️ ETA 4 min';
-      etaBadge.style.background = '#bbf7d0';
-      etaBadge.style.color = '#14532d';
-    }
-
-    setFeedback('✅ Booking confirmed! Driver is on the way.', 'success');
-  }
-
-  // Decline ride
-  function declineRide() {
-    if (bookingStatus === 'declined') {
-      setFeedback('Ride already declined.', 'info');
-      return;
-    }
-    if (bookingStatus === 'accepted') {
-      setFeedback('Ride already accepted. Cannot decline.', 'error');
-      return;
-    }
-
-    bookingStatus = 'declined';
-    declineBtn.textContent = '✕ Declined';
-    declineBtn.style.background = '#ef4444';
-    declineBtn.style.borderColor = '#dc2626';
-    declineBtn.style.color = 'white';
-    acceptBtn.disabled = true;
-
-    driverAvatar.style.background = '#b91c1c';
-    driverAvatar.textContent = '✕';
-
-    if (etaBadge) {
-      etaBadge.textContent = '⏱️ Cancelled';
-      etaBadge.style.background = '#fee2e2';
-      etaBadge.style.color = '#991b1b';
-    }
-
-    setFeedback('❌ Ride declined. You can accept other rides.', 'error');
-  }
-
-  // Reset card state (double-click on card)
-  function resetCard() {
-    if (bookingStatus === 'idle') return;
-
-    bookingStatus = 'idle';
-    acceptBtn.textContent = '✓ Accept ride';
-    acceptBtn.style.background = '#000';
-    acceptBtn.style.borderColor = '#000';
-    acceptBtn.style.color = 'white';
+    const routeSize = Math.max(pickup.value.trim().length, destination.value.trim().length);
+    const distanceCharge = Math.min(25, Math.max(0, Math.round((routeSize - 12) / 3)));
+    const fare = Number(ride.dataset.price) + distanceCharge;
+    priceAmount.innerHTML = `R ${fare}<small>.00</small>`;
+    etaBadge.textContent = `ETA ${ride.dataset.eta || 5} min`;
     acceptBtn.disabled = false;
-
-    declineBtn.textContent = '✕ Decline';
-    declineBtn.style.background = '#ffffff';
-    declineBtn.style.borderColor = '#d1d9e6';
-    declineBtn.style.color = '#1e293b';
-    declineBtn.disabled = false;
-
-    driverAvatar.style.background = 'radial-gradient(circle at 30% 30%, #334155, #0f172a)';
-    driverAvatar.textContent = 'JD';
-
-    if (etaBadge) {
-      etaBadge.textContent = '⏱️ ETA 6 min';
-      etaBadge.style.background = '#dbeafe';
-      etaBadge.style.color = '#1e3a8a';
-    }
-
-    feedback.textContent = '';
-    feedback.style.color = '#475569';
-    setFeedback('🔄 Card reset. Ready for booking.', 'info');
   }
-
-  // Event listeners
-  acceptBtn.addEventListener('click', acceptRide);
-  declineBtn.addEventListener('click', declineRide);
-
-  // Double-click on card resets state (convenience for demo)
-  document.getElementById('bookingCard').addEventListener('dblclick', function(e) {
-    if (e.target.closest('button')) return;
-    resetCard();
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const ride = selectedRide();
+    if (!pickup.value.trim() || !destination.value.trim() || !ride) {
+      setFeedback("Please enter both locations and choose a ride.", "error");
+      return;
+    }
+    const booking = { id: `VERA-${Date.now().toString(36).toUpperCase()}`, pickup: pickup.value.trim(), destination: destination.value.trim(), rideType: ride.value, fare: priceAmount.textContent.trim(), status: "confirmed", createdAt: new Date().toISOString() };
+    const bookings = JSON.parse(localStorage.getItem("veraBookings") || "[]");
+    bookings.unshift(booking);
+    localStorage.setItem("veraBookings", JSON.stringify(bookings));
+    setFeedback(`Booking ${booking.id} confirmed. Your ride is requested.`, "success");
+    acceptBtn.textContent = "Booking confirmed";
+    acceptBtn.disabled = true;
+    form.querySelectorAll("input").forEach((input) => { input.disabled = true; });
   });
-
-  // Initial message
-  setFeedback('Tap “Accept ride” to book', 'info');
-
-  // Expose reset for console debugging
-  window.__resetBooking = resetCard;
-
-  console.log('✅ booking.js loaded · Uber driver card ready');
+  pickup.addEventListener("input", updateEstimate);
+  destination.addEventListener("input", updateEstimate);
+  form.querySelectorAll('input[name="rideType"]').forEach((ride) => ride.addEventListener("change", updateEstimate));
+  updateEstimate();
 })();
