@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vera · book ride</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="booking.css">
+    <link rel="stylesheet" href="footer.css">
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar__inner">
+            <a href="index.html" class="navbar__logo">
+                <span class="navbar__logo-img" style="font-weight:700; font-size:1.6rem; color:var(--violet);">VERA</span>
+            </a>
+            
+            <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar__bar"></span>
+                <span class="navbar__bar"></span>
+                <span class="navbar__bar"></span>
+            </button>
+
+            <div class="navbar__nav" id="navMenu">
+                <ul class="navbar__links">
+                    <li><a href="index.html" class="navbar__link">Home</a></li>
+                    <li><a href="driverDashboard.html" class="navbar__link">Dashboard</a></li>
+                    <li><a href="bookRide.html" class="navbar__link is-active">Book Ride</a></li>
+                    <li><a href="faq.html" class="navbar__link">FAQ</a></li>
+                    <li><a href="safety.html" class="navbar__link">Safety</a></li>
+                </ul>
+            </div>
+            <a href="driverProfile.html" class="navbar__profile" aria-label="Profile" title="Profile">
+                <svg class="navbar__profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21a8 8 0 0 1 16 0"></path>
+                </svg>
+            </a>
+        </div>
+    </nav>
+    <div class="navbar__overlay" id="navOverlay"></div>
+
+    <div style="padding-top: 76px; min-height: 100vh; display: flex; justify-content: center; align-items: center; background: #f5f7fa; padding: 1.5rem; padding-top: 100px;">
+        <!-- booking card -->
+        <div class="booking-card" id="bookingCard">
+            <!-- header -->
+            <div class="card-header"><h2>🚖 Book a ride</h2><div class="driver-badge">Live estimate</div></div>
+
+            <form id="bookingForm" novalidate>
+                <div class="location-fields"><label for="pickup">Pickup location</label><input id="pickup" name="pickup" type="text" placeholder="Where should we pick you up?" required><label for="destination">Destination</label><input id="destination" name="destination" type="text" placeholder="Where are you going?" required></div>
+                <fieldset class="ride-options"><legend>Choose your ride</legend><label class="ride-option"><input type="radio" name="rideType" value="vera" data-price="35" data-rate="12" data-eta="4" required><span><strong>VERA</strong><small>Affordable everyday ride</small></span><b>From R35</b></label><label class="ride-option"><input type="radio" name="rideType" value="comfort" data-price="55" data-rate="18"><span><strong>VERA Comfort</strong><small>More room, newer cars</small></span><b>From R55</b></label><label class="ride-option"><input type="radio" name="rideType" value="xl" data-price="75" data-rate="24"><span><strong>VERA XL</strong><small>Up to 6 passengers</small></span><b>From R75</b></label></fieldset>
+
+            <!-- trip details -->
+            <div class="trip-details" id="rideDetails" aria-live="polite">
+                <div class="trip-row">
+                    <div class="trip-icon">📍</div>
+                    <div class="trip-content">
+                        <div class="trip-label">Pickup</div>
+                        <div class="trip-address" id="pickupSummary">Not entered</div>
+                    </div>
+                </div>
+                <hr class="trip-divider" />
+                <div class="trip-row">
+                    <div class="trip-icon">🏁</div>
+                    <div class="trip-content">
+                        <div class="trip-label">Drop-off</div>
+                        <div class="trip-address" id="destinationSummary">Not entered</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- footer -->
+            <div class="booking-footer">
+                <div class="meta-row">
+                    <span class="eta-badge" id="etaBadge">Select a ride</span><span class="stop-badge">Direct trip</span>
+                </div>
+                <div class="price-row">
+                    <span class="price-label">Estimated fare</span>
+                    <span class="price-amount" id="priceAmount">R 0<small>.00</small></span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="acceptBtn" type="submit">Confirm booking</button>
+                </div>
+                <div class="feedback-message" id="actionFeedback" role="status">Enter your trip details to continue</div>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="max-width:1280px; margin:0 auto; padding: 2rem var(--side-pad); border-top: 1px solid var(--line);">
+        <div class="footer__brand">
+            <span style="font-weight:700; color:var(--violet);">VERA</span>
+            <span style="color:var(--text-muted); margin-left:0.5rem;">© 2026</span>
+        </div>
+        <div class="footer__links">
+            <a href="privactPolicy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="safety.html">Safety</a>
+            <a href="faq.html">FAQ</a>
+        </div>
+    </footer>
+
+    <script src="navbar.js"></script>
+    <script src="booking.js"></script>
+    <script src="chatbot-access.js"></script>
+</body>
+</html>

@@ -9,7 +9,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var toggle   = document.getElementById('navToggle');  // the hamburger button
   var menu     = document.getElementById('navMenu');    // the nav panel that slides in/out on mobile
   var overlay  = document.getElementById('navOverlay'); // the dark backdrop shown behind the open menu
-  var links    = menu.querySelectorAll('.navbar__link'); // all nav <a> links, used for close-on-click + active state
+  var links    = menu ? menu.querySelectorAll('.navbar__link') : []; // all nav <a> links, used for close-on-click + active state
+
+  // If any required element is missing, abort gracefully (prevents errors
+  // when the script loads before the navbar HTML has been injected).
+  if (!navbar || !toggle || !menu || !overlay) return;
 
   // ---------------------------------------------------------------
   // Mobile menu open/close

@@ -1,0 +1,795 @@
+{
+  "info": {
+    "_postman_id": "1ac8b83d-cf9a-417d-b407-4fee277ff115",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58033381"
+  },
+  "item": [
+    {
+      "name": "Get data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "postman-echo.com/get",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "postman-echo.com/post",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"admin@test.com\",\r\n    \"password\": \"Admin123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Current User – Me",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Shriyanka Test\",\r\n  \"email\": \"test@example.com\",\r\n  \"password\": \"Test1234!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Driver Profile",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MkBleGFtcGxlLmNvbSIsInJvbGUiOiJEUklWRVIiLCJpYXQiOjE3ODg4Mzk1MjYsImV4cCI6MTc4ODg0MzEyNn0.mBpPRreaLBzWiJeA64SCFs20UVNiiJSt1MkPNFOPcXc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Shriyanka Test\",\r\n  \"email\": \"test@example.com\",\r\n  \"password\": \"Test1234!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/drivers/02f56705-8253-4f1f-ba6d-c2b11a55cee1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "drivers",
+            "02f56705-8253-4f1f-ba6d-c2b11a55cee1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Driver Status – Online",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MkBleGFtcGxlLmNvbSIsInJvbGUiOiJEUklWRVIiLCJpYXQiOjE3ODg4Mzk1MjYsImV4cCI6MTc4ODg0MzEyNn0.mBpPRreaLBzWiJeA64SCFs20UVNiiJSt1MkPNFOPcXc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Shriyanka Test\",\r\n  \"email\": \"test@example.com\",\r\n  \"password\": \"Test1234!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/drivers/02f56705-8253-4f1f-ba6d-c2b11a55cee1/status?status=ONLINE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "drivers",
+            "02f56705-8253-4f1f-ba6d-c2b11a55cee1",
+            "status"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "ONLINE",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Driver Location",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MkBleGFtcGxlLmNvbSIsInJvbGUiOiJEUklWRVIiLCJpYXQiOjE3ODg4Mzk1MjYsImV4cCI6MTc4ODg0MzEyNn0.mBpPRreaLBzWiJeA64SCFs20UVNiiJSt1MkPNFOPcXc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Shriyanka Test\",\r\n  \"email\": \"test@example.com\",\r\n  \"password\": \"Test1234!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/drivers/02f56705-8253-4f1f-ba6d-c2b11a55cee1/status?status=ONLINE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "drivers",
+            "02f56705-8253-4f1f-ba6d-c2b11a55cee1",
+            "status"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "ONLINE",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Driver Location",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "yJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MkBleGFtcGxlLmNvbSIsInJvbGUiOiJEUklWRVIiLCJpYXQiOjE3ODg5MDc1MjMsImV4cCI6MTc4ODkxMTEyM30._rI9LgR-H5MDmYc1O48KGg14Vwsiq1q2gqatrh9JTUI",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Shriyanka Test\",\r\n  \"email\": \"test@example.com\",\r\n  \"password\": \"Test1234!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/drivers/02f56705-8253-4f1f-ba6d-c2b11a55cee1/location?latitude=-29.7216&longitude=31.0649",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "drivers",
+            "02f56705-8253-4f1f-ba6d-c2b11a55cee1",
+            "location"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "-29.7216",
+              "type": "text"
+            },
+            {
+              "key": "longitude",
+              "value": "31.0649",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register-Success",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Shriyanka Test\",\r\n  \"email\": \"test2@example.com\",\r\n  \"phone\": \"0821234567\",\r\n  \"password\": \"Test1234!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register – Duplicate Phone Test",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Phone Test User\",\r\n  \"email\": \"different@example.com\",\r\n  \"phone\": \"0821234567\",\r\n  \"password\": \"Test1234!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register – Validation Test",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"\",\r\n  \"email\": \"wrong-email\",\r\n  \"phone\": \"\",\r\n  \"password\": \"123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Request Ride - Passenger",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwYXNzZW5nZXJAdGVzdC5jb20iLCJyb2xlIjoiUEFTU0VOR0VSIiwiaWF0IjoxNzg4OTIxOTU4LCJleHAiOjE3ODg5MjU1NTh9.1xWhedtq2v0bNbJRV-QduHyvlrjq7vRCOvZ9oJ1cC18",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"passengerId\": \"0faae499-f92e-4f1a-9f65-4325fcc3755a\",\r\n  \"pickupAddress\": \"Umhlanga, Durban\",\r\n  \"pickupLatitude\": -29.7271,\r\n  \"pickupLongitude\": 31.0670,\r\n  \"dropoffAddress\": \"Gateway Theatre of Shopping\",\r\n  \"dropoffLatitude\": -29.7258,\r\n  \"dropoffLongitude\": 31.0606,\r\n  \"rideType\": \"NOW\",\r\n  \"estimatedPrice\": 85.00,\r\n  \"distanceKm\": 3.5,\r\n  \"durationMinutes\": 10\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/rides",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "rides"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Accept Ride - Driver",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkcml2ZXJAdGVzdC5jb20iLCJyb2xlIjoiRFJJVkVSIiwiaWF0IjoxNzg4OTIyODE4LCJleHAiOjE3ODg5MjY0MTh9.HwbUx3znoVjASzBaajKzJGo4CdhXF2YlhZg62V9eQ0Q",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/rides/8712c3fe-21f9-4da1-a85c-47f0ea84e669/accept?driverId=009ef708-abfb-11f1-9318-bc0358960a54",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "rides",
+            "8712c3fe-21f9-4da1-a85c-47f0ea84e669",
+            "accept"
+          ],
+          "query": [
+            {
+              "key": "driverId",
+              "value": "009ef708-abfb-11f1-9318-bc0358960a54"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Start Ride - Driver",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkcml2ZXJAdGVzdC5jb20iLCJyb2xlIjoiRFJJVkVSIiwiaWF0IjoxNzg4OTIyODE4LCJleHAiOjE3ODg5MjY0MTh9.HwbUx3znoVjASzBaajKzJGo4CdhXF2YlhZg62V9eQ0Q",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/rides/8712c3fe-21f9-4da1-a85c-47f0ea84e669/start",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "rides",
+            "8712c3fe-21f9-4da1-a85c-47f0ea84e669",
+            "start"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Complete Ride - Driver",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkcml2ZXJAdGVzdC5jb20iLCJyb2xlIjoiRFJJVkVSIiwiaWF0IjoxNzg4OTIyODE4LCJleHAiOjE3ODg5MjY0MTh9.HwbUx3znoVjASzBaajKzJGo4CdhXF2YlhZg62V9eQ0Q",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/rides/8712c3fe-21f9-4da1-a85c-47f0ea84e669/complete?finalPrice=85.00",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "rides",
+            "8712c3fe-21f9-4da1-a85c-47f0ea84e669",
+            "complete"
+          ],
+          "query": [
+            {
+              "key": "finalPrice",
+              "value": "85.00"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "payment",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwYXNzZW5nZXJAdGVzdC5jb20iLCJyb2xlIjoiUEFTU0VOR0VSIiwiaWF0IjoxNzg4OTI0ODQ3LCJleHAiOjE3ODg5Mjg0NDd9.mgBFGJrCYhJFr3SgAW3JK54UwV54kv19cKiU1yqVeDQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"rideId\": \"8712c3fe-21f9-4da1-a85c-47f0ea84e669\",\r\n    \"passengerId\": \"0faae499-f92e-4f1a-9f65-4325fcc3755a\",\r\n    \"amount\": 85.00,\r\n    \"paymentMethod\": \"CARD\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/payments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "payments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Rate Driver - Passenger",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwYXNzZW5nZXJAdGVzdC5jb20iLCJyb2xlIjoiUEFTU0VOR0VSIiwiaWF0IjoxNzg4OTI0ODQ3LCJleHAiOjE3ODg5Mjg0NDd9.mgBFGJrCYhJFr3SgAW3JK54UwV54kv19cKiU1yqVeDQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"rideId\": \"8712c3fe-21f9-4da1-a85c-47f0ea84e669\",\r\n    \"givenById\": \"0faae499-f92e-4f1a-9f65-4325fcc3755a\",\r\n    \"givenToId\": \"3d422c34-9b55-47e7-8398-fb4dc83a7a6e\",\r\n    \"stars\": 5,\r\n    \"feedback\": \"Great driver and a smooth ride.\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/ratings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "ratings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create SOS Alert - Passenger",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwYXNzZW5nZXJAdGVzdC5jb20iLCJyb2xlIjoiUEFTU0VOR0VSIiwiaWF0IjoxNzg4OTI0ODQ3LCJleHAiOjE3ODg5Mjg0NDd9.mgBFGJrCYhJFr3SgAW3JK54UwV54kv19cKiU1yqVeDQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"userId\": \"0faae499-f92e-4f1a-9f65-4325fcc3755a\",\r\n    \"rideId\": null,\r\n    \"latitude\": -29.7271,\r\n    \"longitude\": 31.0670,\r\n    \"notes\": \"Emergency assistance required.\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/sos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "sos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View Unresolved SOS Alerts - Admin",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4ODkyNzY1MCwiZXhwIjoxNzg4OTMxMjUwfQ.3_ERD3HbE7KqNLH73j3jlmZqmak3vWd8HAU0NISWho4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/sos?resolved=false",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "sos"
+          ],
+          "query": [
+            {
+              "key": "resolved",
+              "value": "false"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Resolve SOS Alert - Admin",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4ODkyNzY1MCwiZXhwIjoxNzg4OTMxMjUwfQ.3_ERD3HbE7KqNLH73j3jlmZqmak3vWd8HAU0NISWho4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/sos/5723ea99-6259-4237-8ae0-2c53734b41f1/resolve",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "sos",
+            "5723ea99-6259-4237-8ae0-2c53734b41f1",
+            "resolve"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vera · FAQ</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="faq.css">
+    
+</head>
+<body>
+<nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo" aria-label="VERA home">
+            <span class="navbar__logo-img navbar__logo-img--text">VERA</span>
+        </a>
+        <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar__bar"></span>
+            <span class="navbar__bar"></span>
+            <span class="navbar__bar"></span>
+        </button>
+        <div class="navbar__nav" id="navMenu">
+            <ul class="navbar__links">
+                <li><a href="index.html" class="navbar__link">Home</a></li>
+                <li><a href="driverDashboard.html" class="navbar__link">Dashboard</a></li>
+                <li><a href="bookRide.html" class="navbar__link">Book Ride</a></li>
+                <li><a href="faq.html" class="navbar__link is-active" aria-current="page">FAQ</a></li>
+                <li><a href="safety.html" class="navbar__link">Safety</a></li>
+            </ul>
+        </div>
+        <a href="driverProfile.html" class="navbar__profile" aria-label="Profile" title="Profile">
+            <svg class="navbar__profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+        </a>
+    </div>
+</nav>
+<div class="navbar__overlay" id="navOverlay"></div>
+<div class="app-container">
+
+    <!-- header -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-car-side"></i></div>
+            <div class="logo-text">Vera <span>·</span></div>
+            <span style="font-weight: 300; color: #5b4670; font-size: 1rem; margin-left: -0.2rem;">help centre</span>
+        </div>
+    </div>
+
+    <!-- categories -->
+    <div class="faq-categories">
+        <div class="category-card" data-category="general">
+            <div class="icon"><i class="fas fa-info-circle"></i></div>
+            <h4>general</h4>
+            <p>about Vera, safety, and community</p>
+            <span class="count">6 articles</span>
+        </div>
+        <div class="category-card" data-category="driver">
+            <div class="icon"><i class="fas fa-user-check"></i></div>
+            <h4>drivers</h4>
+            <p>verification, earnings, and support</p>
+            <span class="count">5 articles</span>
+        </div>
+        <div class="category-card" data-category="passenger">
+            <div class="icon"><i class="fas fa-venus"></i></div>
+            <h4>passengers</h4>
+            <p>booking, safety, and payments</p>
+            <span class="count">4 articles</span>
+        </div>
+        <div class="category-card" data-category="payments">
+            <div class="icon"><i class="fas fa-coins"></i></div>
+            <h4>payments</h4>
+            <p>fares, withdrawals, and bonuses</p>
+            <span class="count">4 articles</span>
+        </div>
+    </div>
+
+    <!-- FAQ accordion -->
+    <div class="faq-section" id="faqSection">
+        <h2><i class="fas fa-venus" style="color: #9f7bcb;"></i> most asked questions</h2>
+
+        <!-- Item 1 -->
+        <div class="faq-item" data-category="general">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span><i class="fas fa-shield-alt" style="color: #9f7bcb; width: 1.4rem;"></i> What is Vera and how does it work?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="faq-answer">
+                Vera is a ride-sharing platform built exclusively for women. Only female drivers and female passengers are allowed on the platform. 
+                Our mission is to create a safe, comfortable, and empowering transportation experience. 
+                Simply download the app, verify your identity, and start booking rides with trusted female drivers.
+            </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="faq-item" data-category="driver">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span><i class="fas fa-check-circle" style="color: #9f7bcb; width: 1.4rem;"></i> How do I become a Vera driver?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="faq-answer">
+                To become a Vera driver, you must:
+                <ul>
+                    <li>Be a woman (cis or trans) — identity verification required</li>
+                    <li>Have a valid driver's license and clean driving record</li>
+                    <li>Own a vehicle in good condition (inspection required)</li>
+                    <li>Pass a background check and safety screening</li>
+                    <li>Complete our onboarding training</li>
+                </ul>
+                <p style="margin-top: 0.3rem;">Once approved, you can start accepting rides immediately.</p>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="faq-item" data-category="passenger">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span><i class="fas fa-venus" style="color: #9f7bcb; width: 1.4rem;"></i> Is Vera really only for women?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="faq-answer">
+                Yes! Vera is a women-only community. Both drivers and passengers must identify as women. 
+                We verify all users through a secure ID verification process. 
+                This ensures that every ride is a safe, supportive, and comfortable experience for everyone on the platform.
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="faq-item" data-category="payments">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span><i class="fas fa-coins" style="color: #9f7bcb; width: 1.4rem;"></i> How do I get paid as a driver?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="faq-answer">
+                Drivers are paid weekly via bank transfer. Your earnings include:
+                <ul>
+                    <li>Base fare per trip</li>
+                    <li>Distance and time-based fees</li>
+                    <li>Tips from passengers (100% go to you)</li>
+                    <li>Weekly bonuses for high ratings and completion rates</li>
+                </ul>
+                <p style="margin-top: 0.3rem;">Withdrawals can be made anytime with a minimum of R 500.</p>
+            </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="faq-item" data-category="driver">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span><i class="fas fa-shield-alt" style="color: #9f7bcb; width: 1.4rem;"></i> What safety measures does Vera have?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="faq-answer">
+                Vera takes safety seriously. We have:
+                <ul>
+                    <li>Full identity and background verification for all users</li>
+                    <li>Live trip tracking with shareable status</li>
+                    <li>Emergency SOS button in the app</li>
+                    <li>24/7 support team</li>
+                    <li>Driver and passenger rating system</li>
+                    <li>In-app chat without sharing personal numbers</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="faq-item" data-category="payments">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span><i class="fas fa-gift" style="color: #9f7bcb; width: 1.4rem;"></i> How do bonuses work?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="faq-answer">
+                Drivers earn bonuses based on performance:
+                <ul>
+                    <li><strong>Weekly bonus:</strong> Complete 50+ trips with 4.8+ rating</li>
+                    <li><strong>Peak hour bonus:</strong> Extra R 10-20 per trip during busy times</li>
+                    <li><strong>Referral bonus:</strong> R 200 when a driver you refer completes 10 trips</li>
+                    <li><strong>Loyalty bonus:</strong> Additional R 100 for every 100 trips completed</li>
+                </ul>
+                <p style="margin-top: 0.3rem;">Bonuses are paid out weekly with your regular earnings.</p>
+            </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="faq-item" data-category="passenger">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span><i class="fas fa-credit-card" style="color: #9f7bcb; width: 1.4rem;"></i> What payment methods are accepted?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="faq-answer">
+                Passengers can pay using:
+                <ul>
+                    <li>Credit/debit cards (Visa, Mastercard, Amex)</li>
+                    <li>Mobile money (PayFast, SnapScan)</li>
+                    <li>Vera wallet — top up and ride</li>
+                    <li>Cash (available in select areas)</li>
+                </ul>
+                <p style="margin-top: 0.3rem;">All transactions are secure and encrypted.</p>
+            </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="faq-item" data-category="general">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span><i class="fas fa-phone" style="color: #9f7bcb; width: 1.4rem;"></i> How do I contact Vera support?</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="faq-answer">
+                You can reach Vera support through:
+                <ul>
+                    <li><strong>In-app chat:</strong> Available 24/7, response time under 5 minutes</li>
+                    <li><strong>Email:</strong> support@vera.co.za</li>
+                    <li><strong>Phone:</strong> +27 800 123 456 (Mon-Fri, 8am-8pm)</li>
+                    <li><strong>Emergency:</strong> Use the SOS button in the app for immediate assistance</li>
+                </ul>
+                <p style="margin-top: 0.3rem;">We're here to help with any questions or concerns!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer-note">
+        <span><strong>VERA</strong> · Here when you need us</span>
+        <span class="footer-links">
+            <a href="privactPolicy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="safety.html">Safety</a>
+        </span>
+        <span class="safe"><i class="fas fa-shield-alt"></i> Women-first support</span>
+    </footer>
+
+</div>
+<script src="auth-guard.js"></script>
+<script src="navbar.js"></script>
+<script src="faq.js"></script>
+<script src="chatbot-access.js"></script>
+</body>
+</html>

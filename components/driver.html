@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vera · driver file</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f4f0fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        /* main container – glassmorphism */
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            padding: 2rem 2rem 2.5rem;
+            box-shadow: 0 20px 40px rgba(120, 80, 150, 0.15),
+                        0 6px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            background: #9f7bcb;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 12px rgba(159, 123, 203, 0.25);
+        }
+
+        .logo-text {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #2b1a3a;
+        }
+        .logo-text span {
+            color: #9f7bcb;
+            font-weight: 700;
+        }
+
+        .header-badge {
+            background: #e7ddf5;
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #3f2a5a;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid #d5c3ea;
+        }
+        .header-badge i {
+            color: #7b5ca8;
+        }
+
+        /* reusable driver file component */
+        .driver-file {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(90, 60, 120, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            max-width: 700px;
+            margin: 0 auto;
+            transition: all 0.2s ease;
+        }
+
+        .driver-file:hover {
+            box-shadow: 0 12px 32px rgba(120, 80, 170, 0.08);
+        }
+
+        /* driver header */
+        .driver-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .driver-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9f7bcb, #7b5ca8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 6px 16px rgba(159, 123, 203, 0.25);
+            flex-shrink: 0;
+        }
+
+        .driver-name-section {
+            flex: 1;
+        }
+
+        .driver-name-section h2 {
+            font-size: 1.5rem;
+            color: #1e112b;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .driver-name-section .verified-badge {
+            background: #d5e6d5;
+            color: #1d5a2b;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .driver-name-section .role-tag {
+            background: #f0e8fa;
+            color: #6e4b8f;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .driver-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .driver-meta span {
+            font-size: 0.85rem;
+            color: #6e5a7e;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .driver-meta i {
+            color: #9f7bcb;
+            width: 1rem;
+        }
+
+        /* driver stats grid */
+        .driver-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+            background: #faf8fc;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #f0ebf5;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e112b;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.75rem;
+            color: #7b6b8c;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* driver info grid */
+        .driver-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem 2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        @media (max-width: 500px) {
+            .driver-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f5f0f9;
+        }
+
+        .info-item .label {
+            color: #6e5a7e;
+            font-size: 0.85rem;
+        }
+
+        .info-item .value {
+            color: #1e112b;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .info-item .value i {
+            color: #9f7bcb;
+            margin-right: 0.3rem;
+        }
+
+        /* action buttons */
+        .driver-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .driver-actions .btn {
+            padding: 0.7rem 1.6rem;
+            border-radius: 1.2rem;
+            border: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+            justify-content: center;
+            min-width: 120px;
+        }
+
+        .btn-primary {
+            background: #9f7bcb;
+            color: white;
+            box-shadow: 0 4px 12px rgba(159, 123, 203, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #8b68b8;
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #3f2a56;
+            border: 1px solid #d5c3ea;
+        }
+
+        .btn-outline:hover {
+            background: #f6f1fd;
+            border-color: #9f7bcb;
+        }
+
+        .btn-success {
+            background: #2a7a4a;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #1e6a3a;
+            transform: scale(0.98);
+        }
+
+        /* compact variant */
+        .driver-file.compact {
+            padding: 1.2rem 1.5rem;
+            max-width: 500px;
+        }
+
+        .driver-file.compact .driver-header {
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .driver-file.compact .driver-avatar {
+            width: 56px;
+            height: 56px;
+            font-size: 1.8rem;
+        }
+
+        .driver-file.compact .driver-name-section h2 {
+            font-size: 1.2rem;
+        }
+
+        .driver-file.compact .driver-stats {
+            padding: 0.8rem 1rem;
+            gap: 0.5rem;
+        }
+
+        .driver-file.compact .driver-info-grid {
+            gap: 0.3rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .driver-file.compact .driver-actions .btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            min-width: 80px;
+        }
+
+        /* demo section – showing reusability */
+        .demo-section {
+            margin-top: 2.5rem;
+            border-top: 1px solid #e7def2;
+            padding-top: 2rem;
+        }
+
+        .demo-section h3 {
+            color: #271a36;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .demo-section h3 i {
+            color: #9f7bcb;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* footer */
+        .footer-note {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #6a5a7a;
+            border-top: 1px solid #e7def2;
+            padding-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            color: #b494d6;
+            margin: 0 0.2rem;
+        }
+
+        .footer-note .safe {
+            background: #f0e8fa;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 550px) {
+            .app-container {
+                padding: 1.5rem 1rem;
+            }
+            .driver-file {
+                padding: 1.5rem;
+            }
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- header -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-car-side"></i></div>
+            <div class="logo-text">Vera <span>·</span></div>
+            <span style="font-weight: 300; color: #5b4670; font-size: 1rem; margin-left: -0.2rem;">driver file</span>
+        </div>
+        <div class="header-badge">
+            <i class="fas fa-user-circle"></i> Sarah K. <span style="font-weight: 300; margin: 0 0.2rem;">|</span> <i class="fas fa-venus"></i> female driver
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- REUSABLE DRIVER FILE COMPONENT – full version                  -->
+    <!-- ============================================================ -->
+    <div class="driver-file" id="driverFile">
+        <!-- driver header -->
+        <div class="driver-header">
+            <div class="driver-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="driver-name-section">
+                <h2>
+                    Sarah Koster
+                    <span class="verified-badge"><i class="fas fa-check-circle"></i> verified</span>
+                    <span class="role-tag"><i class="fas fa-venus"></i> female driver</span>
+                </h2>
+                <div class="driver-meta">
+                    <span><i class="fas fa-car"></i> Toyota Corolla · 2022</span>
+                    <span><i class="fas fa-id-card"></i> DVR-7842-ZA</span>
+                    <span><i class="fas fa-calendar-alt"></i> since 2024</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- stats -->
+        <div class="driver-stats">
+            <div class="stat-item">
+                <div class="stat-number">4.92</div>
+                <div class="stat-label"><i class="fas fa-star" style="color: #b494d6;"></i> rating</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1,284</div>
+                <div class="stat-label"><i class="fas fa-route"></i> trips</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label"><i class="fas fa-clock"></i> on-time</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">R 42.8k</div>
+                <div class="stat-label"><i class="fas fa-coins"></i> lifetime</div>
+            </div>
+        </div>
+
+        <!-- info grid -->
+        <div class="driver-info-grid">
+            <div class="info-item">
+                <span class="label"><i class="fas fa-phone"></i> phone</span>
+                <span class="value">+27 82 455 7890</span>
+            </div>
+            <div class="info-item">
+                <span class="label"><i class="fas fa-envelope"></i> email</span>
+                <span class="value">sarah.k@vera.co.za</span>
+            </div>
+            <div class="info-item">
+                <span class="label"><i class="fas fa-map-pin"></i> base</span>
+                <span class="value">Cape Town, ZA</span>
+            </div>
+            <div class="info-item">
+                <span class="label"><i class="fas fa-language"></i> languages</span>
+                <span class="value">English, Afrikaans</span>
+            </div>
+            <div class="info-item">
+                <span class="label"><i class="fas fa-shield-alt"></i> safety</span>
+                <span class="value"><i class="fas fa-check-circle" style="color: #2a7a4a;"></i> background verified</span>
+            </div>
+            <div class="info-item">
+                <span class="label"><i class="fas fa-venus"></i> community</span>
+                <span class="value">female-only member</span>
+            </div>
+        </div>
+
+        <!-- actions -->
+        <div class="driver-actions">
+            <button class="btn btn-primary" id="viewProfileBtn"><i class="fas fa-user"></i> view profile</button>
+            <button class="btn btn-outline" id="contactBtn"><i class="fas fa-comment"></i> contact</button>
+            <button class="btn btn-success" id="assignRideBtn"><i class="fas fa-car"></i> assign ride</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DEMO: REUSABILITY – compact variant & different data           -->
+    <!-- ============================================================ -->
+    <div class="demo-section">
+        <h3><i class="fas fa-sync-alt"></i> reusable · same component, different data</h3>
+        <div class="demo-grid">
+
+            <!-- compact driver file #2 -->
+            <div class="driver-file compact">
+                <div class="driver-header">
+                    <div class="driver-avatar" style="background: linear-gradient(135deg, #b494d6, #8b6daf);">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="driver-name-section">
+                        <h2 style="font-size: 1.1rem;">
+                            Emma Williams
+                            <span class="verified-badge"><i class="fas fa-check-circle"></i> verified</span>
+                        </h2>
+                        <div class="driver-meta" style="gap: 0.8rem;">
+                            <span><i class="fas fa-car"></i> VW Polo</span>
+                            <span><i class="fas fa-venus"></i> female</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="driver-stats" style="padding: 0.6rem 1rem;">
+                    <div class="stat-item">
+                        <div class="stat-number" style="font-size: 1.1rem;">4.85</div>
+                        <div class="stat-label" style="font-size: 0.65rem;">rating</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="font-size: 1.1rem;">856</div>
+                        <div class="stat-label" style="font-size: 0.65rem;">trips</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="font-size: 1.1rem;">R 28.4k</div>
+                        <div class="stat-label" style="font-size: 0.65rem;">earned</div>
+                    </div>
+                </div>
+                <div class="driver-info-grid" style="grid-template-columns: 1fr 1fr; gap: 0.2rem 1rem; margin-bottom: 0.8rem;">
+                    <div class="info-item" style="padding: 0.3rem 0; font-size: 0.8rem;">
+                        <span class="label">phone</span>
+                        <span class="value">+27 72 344 5678</span>
+                    </div>
+                    <div class="info-item" style="padding: 0.3rem 0; font-size: 0.8rem;">
+                        <span class="label">base</span>
+                        <span class="value">Durban</span>
+                    </div>
+                </div>
+                <div class="driver-actions">
+                    <button class="btn btn-primary" style="padding: 0.4rem 1rem; font-size: 0.8rem; flex: 0 1 auto;"><i class="fas fa-user"></i> profile</button>
+                    <button class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.8rem; flex: 0 1 auto;"><i class="fas fa-comment"></i> message</button>
+                </div>
+            </div>
+
+            <!-- compact driver file #3 -->
+            <div class="driver-file compact">
+                <div class="driver-header">
+                    <div class="driver-avatar" style="background: linear-gradient(135deg, #d4bef0, #b494d6);">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="driver-name-section">
+                        <h2 style="font-size: 1.1rem;">
+                            Mia Thompson
+                            <span class="verified-badge"><i class="fas fa-check-circle"></i> verified</span>
+                        </h2>
+                        <div class="driver-meta" style="gap: 0.8rem;">
+                            <span><i class="fas fa-car"></i> BMW i3</span>
+                            <span><i class="fas fa-venus"></i> female</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="driver-stats" style="padding: 0.6rem 1rem;">
+                    <div class="stat-item">
+                        <div class="stat-number" style="font-size: 1.1rem;">4.98</div>
+                        <div class="stat-label" style="font-size: 0.65rem;">rating</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="font-size: 1.1rem;">2,104</div>
+                        <div class="stat-label" style="font-size: 0.65rem;">trips</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="font-size: 1.1rem;">R 67.2k</div>
+                        <div class="stat-label" style="font-size: 0.65rem;">earned</div>
+                    </div>
+                </div>
+                <div class="driver-info-grid" style="grid-template-columns: 1fr 1fr; gap: 0.2rem 1rem; margin-bottom: 0.8rem;">
+                    <div class="info-item" style="padding: 0.3rem 0; font-size: 0.8rem;">
+                        <span class="label">phone</span>
+                        <span class="value">+27 62 988 1234</span>
+                    </div>
+                    <div class="info-item" style="padding: 0.3rem 0; font-size: 0.8rem;">
+                        <span class="label">base</span>
+                        <span class="value">Johannesburg</span>
+                    </div>
+                </div>
+                <div class="driver-actions">
+                    <button class="btn btn-primary" style="padding: 0.4rem 1rem; font-size: 0.8rem; flex: 0 1 auto;"><i class="fas fa-user"></i> profile</button>
+                    <button class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.8rem; flex: 0 1 auto;"><i class="fas fa-comment"></i> message</button>
+                </div>
+            </div>
+
+        </div>
+        <p style="font-size: 0.8rem; color: #7b6b8c; margin-top: 1rem; text-align: center;">
+            <i class="fas fa-code"></i> the <strong>.driver-file</strong> component is fully reusable — just copy the HTML and adjust the data
+        </p>
+    </div>
+
+    <!-- footer -->
+    <div class="footer-note">
+        <span><i class="fas fa-shield-alt"></i> Vera safety · female only community</span>
+        <span class="safe"><i class="fas fa-venus"></i> 100% female drivers & passengers</span>
+        <span><i class="far fa-calendar-alt"></i> 24 Jul 2026</span>
+    </div>
+
+</div>
+
+<!-- interactive JS -->
+<script>
+    (function() {
+        // ============================================================
+        // interactive demo for the driver file actions
+        // ============================================================
+
+        // main driver file buttons
+        const viewBtn = document.getElementById('viewProfileBtn');
+        const contactBtn = document.getElementById('contactBtn');
+        const assignBtn = document.getElementById('assignRideBtn');
+
+        if (viewBtn) {
+            viewBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('👤 Viewing Sarah\'s full profile...', true);
+            });
+        }
+
+        if (contactBtn) {
+            contactBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('💬 Opening chat with Sarah Koster...', false);
+            });
+        }
+
+        if (assignBtn) {
+            assignBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('🚗 Ride assigned to Sarah Koster · female driver confirmed', true);
+            });
+        }
+
+        // compact driver cards – delegate clicks
+        document.querySelectorAll('.driver-file.compact .btn-primary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const parent = this.closest('.driver-file');
+                const name = parent?.querySelector('.driver-name-section h2')?.textContent?.trim() || 'driver';
+                showNotification(`👤 Viewing ${name}'s profile...`, true);
+            });
+        });
+
+        document.querySelectorAll('.driver-file.compact .btn-outline').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const parent = this.closest('.driver-file');
+                const name = parent?.querySelector('.driver-name-section h2')?.textContent?.trim() || 'driver';
+                showNotification(`💬 Messaging ${name}...`, false);
+            });
+        });
+
+        // toast notification system
+        function showNotification(message, isSuccess) {
+            const oldToast = document.querySelector('.vera-toast');
+            if (oldToast) oldToast.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'vera-toast';
+            toast.style.position = 'fixed';
+            toast.style.bottom = '2rem';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.background = isSuccess ? '#2b1a3a' : '#4d3568';
+            toast.style.color = '#f4effa';
+            toast.style.padding = '0.9rem 2rem';
+            toast.style.borderRadius = '60px';
+            toast.style.fontWeight = '500';
+            toast.style.boxShadow = '0 12px 32px rgba(40,20,60,0.25)';
+            toast.style.backdropFilter = 'blur(4px)';
+            toast.style.border = '1px solid rgba(255,255,255,0.15)';
+            toast.style.zIndex = '999';
+            toast.style.fontSize = '0.95rem';
+            toast.style.letterSpacing = '0.3px';
+            toast.style.display = 'flex';
+            toast.style.alignItems = 'center';
+            toast.style.gap = '0.8rem';
+            toast.style.maxWidth = '90%';
+            toast.style.textAlign = 'center';
+            toast.innerHTML = `<i class="fas ${isSuccess ? 'fa-check-circle' : 'fa-info-circle'}" style="color: #d4bef0;"></i> ${message}`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // welcome
+        setTimeout(() => {
+            showNotification('📋 Driver file component — reusable & modular', false);
+        }, 500);
+    })();
+</script>
+
+</body>
+</html>

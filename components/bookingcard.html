@@ -1,89 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-  <title>Vera · Booking Card</title>
-  <!-- external CSS -->
-  <link rel="stylesheet" href="../frontend/booking.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERA · Book Ride</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="../frontend/navbar.css">
+    <link rel="stylesheet" href="../frontend/booking.css">
+    <link rel="stylesheet" href="../frontend/footer.css">
 </head>
 <body>
-  <div class="booking-card" id="bookingCard">
-    <!-- header -->
-    <div class="card-header">
-      <h2>
-        Ride
-        <span>Vera</span>
-      </h2>
-      <div class="driver-badge">
-        <span>Driver ID</span>
-        <span class="badge-id"></span>
-      </div>
-    </div>
 
-    <!-- driver profile -->
-    <div class="driver-profile">
-      <div class="driver-avatar" id="driverAvatar">JD</div>
-      <div class="driver-meta">
-        <div class="driver-name">
-          <!-- Driver name left blank -->
-          <span class="driver-name-placeholder"></span>
-          <span class="verified">✓ verified</span>
+    <!-- ============================================================ -->
+    <!-- NAVBAR                                                       -->
+    <!-- ============================================================ -->
+    <header class="navbar" id="navbar">
+        <div class="navbar__inner">
+            <a href="../frontend/index.html" class="navbar__logo" aria-label="VERA home">
+                <span class="navbar__logo-img navbar__logo-img--text">VERA</span>
+            </a>
+
+            <nav class="navbar__nav" id="navMenu" aria-label="Primary">
+                <ul class="navbar__links">
+                    <li><a href="../frontend/index.html" class="navbar__link" data-page="home">Home</a></li>
+                    <li><a href="driverDashboard.html" class="navbar__link" data-page="dashboard">Dashboard</a></li>
+                    <li><a href="bookRide.html" class="navbar__link is-active" data-page="book-ride">Book Ride</a></li>
+                    <li><a href="safety.html" class="navbar__link" data-page="safety">Safety</a></li>
+                    <li><a href="../frontend/faq.html" class="navbar__link" data-page="faq">FAQ</a></li>
+                    <li><a href="terms.html" class="navbar__link" data-page="terms">Terms</a></li>
+                </ul>
+                
+            </div>
+
+            <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+                <span class="navbar__bar"></span>
+                <span class="navbar__bar"></span>
+                <span class="navbar__bar"></span>
+            </button>
         </div>
-        <div class="driver-vehicle">
-          <!-- Vehicle info left blank -->
-          <span class="vehicle-placeholder"></span>
-          <i></i>
+    </header>
+    <div class="navbar__overlay" id="navOverlay"></div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE CONTENT                                                 -->
+    <!-- ============================================================ -->
+    <main style="padding-top: 76px; min-height: 100vh; display: flex; justify-content: center; align-items: center; background: #f5f7fa; padding: 1.5rem; padding-top: 100px;">
+
+        <!-- Booking Card -->
+        <div class="booking-card" id="bookingCard">
+            <!-- header -->
+            <div class="card-header">
+                <h2>🚖 Book a ride</h2>
+                <div class="driver-badge">Live estimate</div>
+            </div>
+
+            <form id="bookingForm" novalidate>
+                <div class="location-fields">
+                    <label for="pickup">Pickup location</label>
+                    <input id="pickup" name="pickup" type="text" placeholder="Where should we pick you up?" autocomplete="street-address" required>
+                    <label for="destination">Destination</label>
+                    <input id="destination" name="destination" type="text" placeholder="Where are you going?" autocomplete="street-address" required>
+                </div>
+
+                <fieldset class="ride-options">
+                    <legend>Choose your ride</legend>
+                    <label class="ride-option">
+                        <input type="radio" name="rideType" value="vera" data-price="35" data-rate="12" data-eta="4" required>
+                        <span><strong>VERA</strong><small>Affordable everyday ride</small></span><b>From R35</b>
+                    </label>
+                    <label class="ride-option">
+                        <input type="radio" name="rideType" value="comfort" data-price="55" data-rate="18">
+                        <span><strong>VERA Comfort</strong><small>More room, newer cars</small></span><b>From R55</b>
+                    </label>
+                    <label class="ride-option">
+                        <input type="radio" name="rideType" value="xl" data-price="75" data-rate="24">
+                        <span><strong>VERA XL</strong><small>Up to 6 passengers</small></span><b>From R75</b>
+                    </label>
+                </fieldset>
+
+                <div class="trip-details" id="rideDetails" aria-live="polite">
+                    <div class="trip-row"><div class="trip-icon">📍</div><div class="trip-content"><div class="trip-label">Pickup</div><div class="trip-address" id="pickupSummary">Not entered</div></div></div>
+                    <hr class="trip-divider">
+                    <div class="trip-row"><div class="trip-icon">🏁</div><div class="trip-content"><div class="trip-label">Drop-off</div><div class="trip-address" id="destinationSummary">Not entered</div></div></div>
+                </div>
+
+                <div class="booking-footer">
+                    <div class="meta-row"><span class="eta-badge" id="etaBadge">Select a ride</span><span class="stop-badge">Direct trip</span></div>
+                    <div class="price-row"><span class="price-label">Estimated fare</span><span class="price-amount" id="priceAmount">R 0<small>.00</small></span></div>
+                    <div class="action-buttons"><button class="btn btn-primary" id="acceptBtn" type="submit">Confirm booking</button></div>
+                    <div class="feedback-message" id="actionFeedback" role="status">Enter your trip details to continue</div>
+                </div>
+            </form>
         </div>
-      </div>
-    </div>
+    </main>
 
-    <!-- trip details -->
-    <div class="trip-details">
-      <div class="trip-row">
-        <div class="trip-icon">📍</div>
-        <div class="trip-content">
-          <div class="trip-label">PICKUP</div>
-          <div class="trip-address"><span class="address-placeholder"></span></div>
-          <div class="trip-time">Now</div>
+    <!-- ============================================================ -->
+    <!-- FOOTER                                                       -->
+    <!-- ============================================================ -->
+    <footer class="footer" style="max-width:1280px; margin:0 auto; padding: 2rem var(--side-pad); border-top: 1px solid var(--line);">
+        <div class="footer__brand">
+            <span class="navbar__logo-img navbar__logo-img--text">VERA</span>
+            <span style="color:var(--text-muted); margin-left:0.5rem;">© 2026</span>
         </div>
-      </div>
-      <hr class="trip-divider" />
-      <div class="trip-row">
-        <div class="trip-icon">🏁</div>
-        <div class="trip-content">
-          <div class="trip-label">DROP OFF</div>
-          <div class="trip-address"><span class="address-placeholder"></span></div>
-          <div class="trip-time">Est.  · mi</div>
+        <div class="footer__links">
+            <a href="privacyPolicy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="safety.html">Safety</a>
+            <a href="../frontend/faq.html">FAQ</a>
         </div>
-      </div>
-    </div>
+    </footer>
 
-    <!-- price + booking actions -->
-    <div class="booking-footer">
-      <div class="price-row">
-        <span class="price-label">Trip fare</span>
-        <div class="price-amount">
-          <!-- Earnings left blank -->
-          <span class="earnings-placeholder"></span>
-          <small>RAND</small>
-        </div>
-      </div>
+    <!-- ============================================================ -->
+    <!-- SCRIPTS                                                      -->
+    <!-- ============================================================ -->
+    <script src="../frontend/navbar.js"></script>
+    <script src="../frontend/booking.js"></script>
 
-      <div class="meta-row">
-        <span class="eta-badge">ETA /span>
-        <span class="stop-badge">stops</span>
-      </div>
-
-      <div class="action-buttons">
-        <button class="btn btn-secondary" id="declineBtn">✕ Decline</button>
-        <button class="btn btn-primary" id="acceptBtn">✓ Accept ride</button>
-      </div>
-      <div id="actionFeedback" class="feedback-message"></div>
-    </div>
-  </div>
-
-  <!-- external JavaScript -->
-  <script src="../frontend/booking.js"></script>
 </body>
 </html>
