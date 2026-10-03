@@ -4,6 +4,7 @@ import com.example.user_management.dto.RideRequest;
 import com.example.user_management.entity.Ride;
 import com.example.user_management.entity.RideStatus;
 import com.example.user_management.service.RideService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -24,7 +25,7 @@ public class RideController {
     @PreAuthorize("hasRole('PASSENGER')")
     @PostMapping
     public ResponseEntity<Ride> requestRide(
-            @RequestBody RideRequest request) {
+            @RequestBody @Valid RideRequest request) {
 
         Ride ride = rideService.requestRide(
                 request.getPassengerId(),
@@ -96,6 +97,12 @@ public class RideController {
     }
 
     @PreAuthorize("hasRole('DRIVER')")
+    @PutMapping("/{rideId}/arriving")
+    public Ride driverArriving(@PathVariable String rideId) {
+        return rideService.driverArriving(rideId);
+    }
+
+    @PreAuthorize("hasRole('DRIVER')")
     @PutMapping("/{rideId}/start")
     public Ride startRide(@PathVariable String rideId) {
         return rideService.startRide(rideId);
@@ -115,4 +122,5 @@ public class RideController {
     public Ride cancelRide(@PathVariable String rideId) {
         return rideService.cancelRide(rideId);
     }
+
 }
