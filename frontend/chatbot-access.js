@@ -11,7 +11,7 @@
 
     var button = document.createElement('a');
     button.className = 'chatbot-floating-button';
-    button.href = '../components/chatbot.html';
+    button.href = 'chatbot.html';
     button.setAttribute('aria-label', 'Open VERA chatbot');
     button.innerHTML = '<i class="fas fa-comment-dots" aria-hidden="true"></i><span>Open Chatbot</span>';
     document.body.appendChild(button);

@@ -1,315 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>VERA · Driver Profile</title>
-    <!-- Font Awesome 6 (free) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <link rel="stylesheet" href="driver.css">
-    <script src="auth-guard.js"></script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Profile</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
+  <style>[hidden]{display:none!important}</style>
+  <script src="auth-guard.js"></script>
 </head>
 <body>
+  <div class="app-shell" data-app="VERA">
 
-<div class="profile-card">
-    <aside class="profile-sidebar">
-        <a class="back-link" href="index.html" aria-label="Back to home"><i class="fas fa-arrow-left"></i></a>
-        <div class="profile-header">
-            <div class="avatar-wrapper">
-                <button class="avatar" id="avatarPreviewBtn" type="button" aria-label="View profile picture">
-                    <i class="fas fa-user-circle" id="profileAvatarIcon"></i>
-                    <img id="profileAvatarImage" alt="Profile picture">
-                </button>
-                <span class="status-badge" id="statusBadge"><i class="fas fa-check" style="font-size: 0.5rem;"></i></span>
+    <!-- ============================================================
+         SCREEN: Profile (prototype's screen-profile), used by both
+         drivers and passengers. REAL data: name/email from
+         GET /api/users/me; vehicle, rating, approval, phone and licence
+         from GET /api/drivers/user/{id}; trips, distance, earnings and
+         ride history from GET /api/rides/driver/{id}; Online/Offline via
+         PUT /api/drivers/{id}/status (moved here from the driver home,
+         as in the prototype).
+         NOT AVAILABLE (no backend support): editing profile/vehicle,
+         profile photo, ID number, city, experience, online hours.
+         ============================================================ -->
+    <section aria-label="Profile" class="screen dashboard-screen active" id="screen-profile">
+      <header aria-label="Profile summary" class="driver-banner driver-home-banner">
+        <img alt="VERA cat logo" class="vera-header-logo" src="cat.png"/>
+        <button aria-label="Total earnings" class="banner-earnings driver-only" id="bannerEarningsBtn" type="button">
+          <span class="banner-earnings-title">
+            <span class="iconify banner-earnings-icon" data-icon="mdi:cash-multiple" aria-hidden="true"></span>
+            <span class="banner-earnings-text">Total earnings</span>
+          </span>
+          <span class="banner-earnings-amount" id="profileTotalEarnings">R0.00</span>
+        </button>
+        <div aria-live="polite" class="banner-welcome">
+          <span>Welcome back,</span>
+          <strong class="banner-driver-name" id="profileWelcomeName">...</strong>
+        </div>
+        <button aria-label="Your profile" class="banner-profile-link" type="button" disabled>
+          <span class="banner-profile-initials" id="bannerInitials">?</span>
+        </button>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="profile-card content-card">
+          <div class="profile-avatar-wrap">
+            <div class="avatar profile-avatar" id="profile-avatar">
+              <span class="profile-avatar-initials" id="profileInitials">?</span>
             </div>
-            <div class="name-title">
-                <h1><span id="profileName">VERA Driver</span></h1>
-                <p id="profileTag">Driver profile</p>
-            </div>
-        </div>
-        <p class="driver-tag"><i class="fas fa-star"></i> <span class="empty-placeholder">Class · seasons</span></p>
-        <nav class="profile-nav" aria-label="Profile sections">
-            <a class="is-active" href="#profile-overview"><i class="fas fa-user"></i> Profile</a>
-            <a href="#statsGrid"><i class="fas fa-chart-line"></i> Activity</a>
-            <a href="#vehicle-details"><i class="fas fa-car"></i> Vehicle</a>
-            <a href="#profileEditForm"><i class="fas fa-folder"></i> Documents</a>
-        </nav>
-        <button class="btn btn-primary sidebar-status" id="toggleStatusBtn"><i class="fas fa-circle" style="color: #70d39b; font-size: 0.7rem;"></i> Online</button>
-    </aside>
-
-    <main class="profile-content" id="profile-overview">
-        <div class="content-heading">
-            <div>
-                <p class="content-eyebrow">Driver workspace</p>
-                <h2>Profile overview</h2>
-            </div>
-            <button class="btn" id="editProfileBtn" type="button"><i class="fas fa-pen"></i> Edit profile</button>
+            <small class="profile-role-label" id="profileRoleLabel">VERA</small>
+          </div>
+          <div class="profile-fields">
+            <div class="profile-row"><strong>Full Name:</strong><span id="profile-fullname">...</span></div>
+            <div class="profile-row"><strong>E-mail:</strong><span id="profile-email">...</span></div>
+            <div class="profile-row driver-only" hidden><strong>Verification:</strong><span id="profile-verified">...</span></div>
+          </div>
+          <p class="muted">Editing your profile details and photo isn't available yet.</p>
         </div>
 
-        <div class="stats-grid" id="statsGrid">
-        <div class="stat-item">
-            <span class="stat-icon"><i class="fas fa-car-side"></i></span>
-            <div class="stat-value" id="trips">0</div>
-            <div class="stat-label">Trips</div>
-        </div>
-        <div class="stat-item">
-            <span class="stat-icon"><i class="fas fa-star"></i></span>
-            <div class="stat-value" id="rating">0.0</div>
-            <div class="stat-label">Rating</div>
-        </div>
-        <div class="stat-item">
-            <span class="stat-icon"><i class="fas fa-clock"></i></span>
-            <div class="stat-value" id="hours">--</div>
-            <div class="stat-label">Online hours</div>
-        </div>
-        <div class="stat-item">
-            <span class="stat-icon"><i class="fas fa-route"></i></span>
-            <div class="stat-value" id="distance">--</div>
-            <div class="stat-label">Total km</div>
-        </div>
-        </div>
+        <p class="muted" id="profileLoadError" hidden>Couldn't load your profile. Check that the backend is running, or log in again.</p>
 
-    <!-- BIO & VEHICLE: all blank for female Uber driver -->
-        <div class="info-panel">
-        <div class="bio">
-            <h3><i class="fas fa-pen-fancy"></i> About</h3>
-                <p><span id="profileBio">Signed up to drive with VERA.</span></p>
-        </div>
-        <div class="vehicle-details" id="vehicle-details">
-            <h3><i class="fas fa-car"></i> Vehicle</h3>
-            <div class="vehicle-item"><span>Model</span><span id="profileVehicle">—</span></div>
-            <div class="vehicle-item"><span>License</span><span id="profileLicense">—</span></div>
-            <div class="vehicle-item"><span>City</span><span id="profileCity">—</span></div>
-            <div class="vehicle-item"><span>Experience</span><span id="profileExperience">—</span></div>
-        </div>
-        </div>
+        <!-- DRIVER ONLY sections are shown by driverProfile.js once a real driver profile is found -->
+        <section class="content-card driver-only driver-profile-overview" hidden>
+          <h2><span class="iconify" data-icon="mdi:chart-box-outline"></span> Profile overview</h2>
+          <div class="profile-stats-grid">
+            <article><strong id="statTrips">0</strong><span>Trips</span></article>
+            <article><strong><span id="statRating">--</span> <span aria-hidden="true">&#9733;</span></strong><span>Rating</span></article>
+            <article><strong>--</strong><span>Online hours</span></article>
+            <article><strong id="statDistance">--</strong><span>Total distance</span></article>
+          </div>
+          <div class="profile-row"><strong>Approval:</strong><span id="profile-approval">...</span></div>
+          <div class="profile-row"><strong>Phone:</strong><span id="profile-phone">Not added</span></div>
+          <div class="profile-row"><strong>City:</strong><span>Not stored yet</span></div>
+          <div class="profile-row"><strong>Experience:</strong><span>Not stored yet</span></div>
+          <div class="profile-row"><strong>Driver's license:</strong><span id="profile-driver-license">Not added</span></div>
+        </section>
 
-        <form class="profile-edit" id="profileEditForm" hidden>
-        <div class="profile-edit__heading">
-            <div>
-                <p class="profile-edit__eyebrow">Your details</p>
-                <h2>Edit profile</h2>
-            </div>
-            <button class="profile-edit__close" id="cancelEditBtn" type="button" aria-label="Cancel editing">&times;</button>
-        </div>
-        <div class="profile-edit__grid">
-            <label class="profile-edit__photo">Profile picture<input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG, or WebP up to 5 MB</small></label>
-            <label class="profile-edit__photo-zoom">Adjust picture fit<input id="profilePhotoZoom" type="range" min="1" max="2.5" step="0.05" value="1"><small>Drag the slider to zoom and frame your picture</small></label>
-            <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
-            <label>City<input name="city" type="text" autocomplete="address-level2"></label>
-            <label>Driver's license number<input name="license" type="text"></label>
-            <label>Driving experience<select name="experience"><option value="">Choose experience</option><option>Less than 1 year</option><option>1-3 years</option><option>4-7 years</option><option>8+ years</option></select></label>
-            <label>Vehicle make and model<input name="vehicle" type="text" placeholder="e.g. Toyota Corolla"></label>
-            <label>License plate<input name="plate" type="text"></label>
-            <label class="profile-edit__full">About you<textarea name="bio" rows="3" placeholder="Tell riders a little about yourself"></textarea></label>
-        </div>
-        <div class="profile-edit__actions">
-            <button class="btn" id="cancelEditBtnBottom" type="button">Cancel</button>
-            <button class="btn btn-primary" type="submit"><i class="fas fa-check"></i> Save changes</button>
-        </div>
-        <p class="profile-edit__status" id="profileEditStatus" role="status" aria-live="polite"></p>
-        </form>
-    </main>
-</div>
+        <section class="content-card driver-only profile-ride-history" hidden>
+          <h2><span class="iconify" data-icon="mdi:history" aria-hidden="true"></span> Ride History</h2>
+          <div class="history-tabs profile-history-tabs">
+            <button class="history-tab selected" data-history-period="Daily" type="button">Daily</button>
+            <button class="history-tab" data-history-period="Weekly" type="button">Weekly</button>
+            <button class="history-tab" data-history-period="Monthly" type="button">Monthly</button>
+          </div>
+          <p class="muted history-hint" id="historyHint">Showing today's completed rides.</p>
+          <div class="history-dropdown" id="profile-history-dropdown" aria-live="polite"></div>
+        </section>
 
-<div class="photo-lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="Profile picture preview">
-    <button class="photo-lightbox__close" id="closePhotoPreview" type="button" aria-label="Close profile picture preview">&times;</button>
-    <img id="photoLightboxImage" alt="Enlarged profile picture">
-</div>
+        <!-- Driver status: REAL (moved here from driverDashboard, like the prototype).
+             Only Online/Offline - the backend enum has no "Away". -->
+        <section class="content-card driver-only" hidden>
+          <h2><span class="iconify" data-icon="mdi:car"></span> Driver Status</h2>
+          <div class="status-list">
+            <button class="status-option" id="statusOnlineBtn" type="button">
+              <span>Online</span><span class="status-mark" id="statusOnlineMark"></span>
+            </button>
+            <button class="status-option selected" id="statusOfflineBtn" type="button">
+              <span>Offline</span><span class="status-mark" id="statusOfflineMark">&checkmark;</span>
+            </button>
+          </div>
+          <p class="muted" id="current-status">Current status: Offline</p>
+          <p class="field-feedback" id="statusFeedback" aria-live="polite"></p>
+        </section>
 
-<script>
-    (function() {
-        "use strict";
+        <section class="content-card vehicle-card driver-only" hidden>
+          <div class="vehicle-illustration"><span class="iconify" data-icon="mdi:car-sports"></span></div>
+          <small>Vehicle</small>
+          <div class="profile-row"><strong>License Number:</strong><span id="profile-license">--</span></div>
+          <div class="profile-row"><strong>Vehicle Colour:</strong><span id="profile-colour">--</span></div>
+          <div class="profile-row"><strong>Vehicle Model:</strong><span id="profile-model">--</span></div>
+          <p class="muted">Editing vehicle details isn't available yet.</p>
+        </section>
 
-        // DOM elements
-        const tripsEl = document.getElementById('trips');
-        const ratingEl = document.getElementById('rating');
-        const hoursEl = document.getElementById('hours');
-        const distanceEl = document.getElementById('distance');
-        const toggleBtn = document.getElementById('toggleStatusBtn');
-        const statusBadge = document.getElementById('statusBadge');
-        const editBtn = document.getElementById('editProfileBtn');
-        const editForm = document.getElementById('profileEditForm');
-        const cancelEditBtn = document.getElementById('cancelEditBtn');
-        const cancelEditBtnBottom = document.getElementById('cancelEditBtnBottom');
-        const editStatus = document.getElementById('profileEditStatus');
-        const avatarIcon = document.getElementById('profileAvatarIcon');
-        const avatarImage = document.getElementById('profileAvatarImage');
-        const photoInput = document.getElementById('profilePhotoInput');
-        const photoZoom = document.getElementById('profilePhotoZoom');
-        const avatarPreviewBtn = document.getElementById('avatarPreviewBtn');
-        const photoLightbox = document.getElementById('photoLightbox');
-        const photoLightboxImage = document.getElementById('photoLightboxImage');
-        const closePhotoPreview = document.getElementById('closePhotoPreview');
+        <section class="content-card switch-driver-card passenger-only" hidden>
+          <div class="switch-driver-icon"><span class="iconify" data-icon="mdi:car-side"></span></div>
+          <h2>Become a VERA Driver</h2>
+          <p class="muted">Driving needs a driver account. Sign up as a driver, then complete your vehicle registration.</p>
+          <a class="btn btn-primary btn-wide" href="DriverSetUp.html">Vehicle registration</a>
+        </section>
 
-        let driverApplication = JSON.parse(localStorage.getItem('veraDriverApplication') || 'null') || {};
-        let pendingProfileImage = driverApplication.profileImage || '';
-        let pendingProfileZoom = Number(driverApplication.profileImageZoom) || 1;
+        <section class="content-card verification-shortcut">
+          <h2><span class="iconify" data-icon="mdi:shield-account-outline"></span> Identity verification</h2>
+          <p class="muted">Verify your identity to help keep the VERA community trusted and safe.</p>
+          <a class="btn btn-soft btn-wide" href="verification.html">Verify my identity</a>
+        </section>
+      </main>
+    </section>
 
-        function applyPhotoZoom() {
-            avatarImage.style.transform = `scale(${pendingProfileZoom})`;
-        }
+    <nav aria-label="Main navigation" class="bottom-nav" id="bottom-nav">
+      <a class="nav-item" id="navHome" href="driverDashboard.html">
+        <span class="iconify" data-icon="mdi:home"></span><span>Home</span>
+      </a>
+      <a class="nav-item" href="menu.html">
+        <span class="iconify" data-icon="mdi:menu"></span><span>Menu</span>
+      </a>
+      <a class="nav-item" href="safety.html">
+        <span class="iconify" data-icon="mdi:shield-check-outline"></span><span>Safety</span>
+      </a>
+      <button class="nav-item active" type="button" disabled>
+        <span class="iconify" data-icon="mdi:account"></span><span>Profile</span>
+      </button>
+      <button class="nav-item" id="logoutNavBtn" type="button">
+        <span class="iconify" data-icon="mdi:logout"></span><span>Log Out</span>
+      </button>
+    </nav>
+  </div>
 
-        function renderProfile() {
-            document.getElementById('profileTag').textContent = driverApplication.city ? 'Active driver' : 'Driver profile';
-            document.getElementById('profileBio').textContent = driverApplication.bio || (driverApplication.city ? 'Ready to drive with VERA in ' + driverApplication.city + '.' : 'Signed up to drive with VERA.');
-            document.getElementById('profileVehicle').textContent = driverApplication.vehicle || '—';
-            document.getElementById('profileLicense').textContent = driverApplication.license || '—';
-            document.getElementById('profileCity').textContent = driverApplication.city || '—';
-            document.getElementById('profileExperience').textContent = driverApplication.experience || '—';
-            avatarImage.hidden = !driverApplication.profileImage;
-            avatarIcon.hidden = Boolean(driverApplication.profileImage);
-            if (driverApplication.profileImage) avatarImage.src = driverApplication.profileImage;
-            pendingProfileZoom = Number(driverApplication.profileImageZoom) || 1;
-            applyPhotoZoom();
-        }
-
-        function openEditor() {
-            Object.keys(driverApplication).forEach(function (key) {
-                const field = editForm.elements.namedItem(key);
-                if (field) field.value = driverApplication[key];
-            });
-            editStatus.textContent = '';
-            pendingProfileImage = driverApplication.profileImage || '';
-            pendingProfileZoom = Number(driverApplication.profileImageZoom) || 1;
-            photoInput.value = '';
-            photoZoom.value = pendingProfileZoom;
-            editForm.hidden = false;
-            editBtn.hidden = true;
-            editForm.elements.phone.focus();
-        }
-
-        function closeEditor() {
-            pendingProfileImage = driverApplication.profileImage || '';
-            pendingProfileZoom = Number(driverApplication.profileImageZoom) || 1;
-            renderProfile();
-            editForm.hidden = true;
-            editBtn.hidden = false;
-        }
-
-        function openPhotoPreview() {
-            const imageSource = pendingProfileImage || driverApplication.profileImage;
-            if (!imageSource) return;
-            photoLightboxImage.src = imageSource;
-            photoLightbox.hidden = false;
-            closePhotoPreview.focus();
-        }
-
-        function closePhotoPreviewOverlay() {
-            photoLightbox.hidden = true;
-            avatarPreviewBtn.focus();
-        }
-
-        renderProfile();
-
-        editBtn.addEventListener('click', openEditor);
-        cancelEditBtn.addEventListener('click', closeEditor);
-        cancelEditBtnBottom.addEventListener('click', closeEditor);
-        avatarPreviewBtn.addEventListener('click', openPhotoPreview);
-        closePhotoPreview.addEventListener('click', closePhotoPreviewOverlay);
-        photoLightbox.addEventListener('click', function (event) {
-            if (event.target === photoLightbox) closePhotoPreviewOverlay();
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && !photoLightbox.hidden) closePhotoPreviewOverlay();
-        });
-
-        photoInput.addEventListener('change', function () {
-            const file = photoInput.files[0];
-            if (!file) return;
-            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
-                editStatus.textContent = 'Choose a JPG, PNG, or WebP image under 5 MB.';
-                editStatus.style.color = '#b73555';
-                photoInput.value = '';
-                return;
-            }
-            const reader = new FileReader();
-            reader.addEventListener('load', function () {
-                pendingProfileImage = reader.result;
-                avatarImage.src = pendingProfileImage;
-                avatarImage.hidden = false;
-                avatarIcon.hidden = true;
-                editStatus.textContent = 'New picture ready to save.';
-                editStatus.style.color = '#28704f';
-            });
-            reader.readAsDataURL(file);
-        });
-
-        photoZoom.addEventListener('input', function () {
-            pendingProfileZoom = Number(photoZoom.value);
-            applyPhotoZoom();
-        });
-
-        editForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-            const updates = Object.fromEntries(new FormData(editForm).entries());
-            delete updates.profilePhotoInput;
-            updates.profileImage = pendingProfileImage;
-            updates.profileImageZoom = pendingProfileZoom;
-            driverApplication = Object.assign({}, driverApplication, updates);
-            localStorage.setItem('veraDriverApplication', JSON.stringify(driverApplication));
-            renderProfile();
-            editStatus.textContent = 'Profile updated successfully.';
-            editStatus.style.color = '#28704f';
-            setTimeout(closeEditor, 700);
-        });
-
-        // helper: update stats display (blank-friendly for Uber)
-        function updateStats(trips, rating, hours, distance) {
-            tripsEl.textContent = trips;
-            ratingEl.textContent = rating.toFixed(1);
-
-            if (hours === 0) {
-                hoursEl.textContent = '--';
-            } else {
-                hoursEl.textContent = hours;
-            }
-
-            if (distance === 0) {
-                distanceEl.textContent = '--';
-            } else {
-                distanceEl.textContent = distance + ' km';
-            }
-        }
-
-        // Toggle driver status (online/offline) + badge color
-        function toggleStatus() {
-            const currentText = toggleBtn.innerHTML.trim();
-            const isOnline = currentText.includes('Online');
-
-            if (isOnline) {
-                toggleBtn.innerHTML = `<i class="fas fa-circle" style="color: #a0aec0; font-size: 0.7rem;"></i> Offline`;
-                statusBadge.style.background = '#94a3b8';
-                statusBadge.style.boxShadow = '0 0 0 2px rgba(148, 163, 184, 0.3)';
-                statusBadge.innerHTML = `<i class="fas fa-minus" style="font-size: 0.5rem; color:white;"></i>`;
-            } else {
-                toggleBtn.innerHTML = `<i class="fas fa-circle" style="color: #2ecc71; font-size: 0.7rem;"></i> Online`;
-                statusBadge.style.background = '#2ecc71';
-                statusBadge.style.boxShadow = '0 0 0 2px rgba(46, 204, 113, 0.3)';
-                statusBadge.innerHTML = `<i class="fas fa-check" style="font-size: 0.5rem; color:white;"></i>`;
-            }
-        }
-
-        // Event listeners
-        toggleBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            toggleStatus();
-        });
-
-        // Initialize: everything blank (0, '--', placeholders)
-        window.addEventListener('load', function() {
-            // explicitly set blank state
-            updateStats(0, 0.0, 0, 0);
-
-            // ensure toggle button and badge are in sync (online by default)
-            toggleBtn.innerHTML = `<i class="fas fa-circle" style="color: #2ecc71; font-size: 0.7rem;"></i> Online`;
-            statusBadge.style.background = '#2ecc71';
-            statusBadge.style.boxShadow = '0 0 0 2px rgba(46, 204, 113, 0.3)';
-            statusBadge.innerHTML = `<i class="fas fa-check" style="font-size: 0.5rem; color:white;"></i>`;
-        });
-
-    })();
-</script>
-<script src="chatbot-access.js"></script>
+  <script src="config.js"></script>
+  <script src="driverProfile.js"></script>
 </body>
 </html>

@@ -1,9 +1,11 @@
+@import url("styles.css");
+
 :root {
-	--setup-ink: #20242b;
-	--setup-muted: #6f7075;
-	--setup-violet: #e85d75;
-	--setup-line: #eadfe2;
-	--setup-paper: #fff;
+	--setup-ink: #351c0b;
+	--setup-muted: #8e7259;
+	--setup-violet: #e78c92;
+	--setup-line: #e6d4b0;
+	--setup-paper: #fff9e8;
 }
 
 body {
@@ -70,6 +72,16 @@ body {
 .submit-button span { margin-left: 8px; font-size: 1.2rem; }
 .form-status { min-height: 23px; margin: 16px 0 0; color: #28704f; font-size: 0.88rem; line-height: 1.5; }
 .profile-link { display: inline-block; margin-top: 4px; color: var(--setup-violet); font-family: var(--font-display); font-size: 0.86rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+html body[data-page="driver-setup"] {
+	background: var(--deep-green) !important;
+}
+
+html body[data-page="driver-setup"] .setup-panel,
+html body[data-page="driver-setup"] .setup-panel * {
+	background-color: var(--brown) !important;
+	background-image: none !important;
+}
 
 @media (max-width: 760px) {
 	.setup-page { width: min(100% - 36px, 560px); padding: calc(var(--nav-height-mobile) + 38px) 0 42px; grid-template-columns: 1fr; gap: 34px; }

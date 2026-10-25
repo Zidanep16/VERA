@@ -1,5 +1,6 @@
 package com.example.user_management.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -27,7 +28,10 @@ public class Driver {
     private String licenseNumber;
 
     private String profilePictureUrl;
+    // Stored document references are never sent to clients.
+    @JsonIgnore
     private String licenseDocumentUrl;
+    @JsonIgnore
     private String idDocumentUrl;
 
     private Double currentLatitude;
@@ -118,6 +122,7 @@ public class Driver {
         this.profilePictureUrl = profilePictureUrl;
     }
 
+    @JsonIgnore
     public String getLicenseDocumentUrl() {
         return licenseDocumentUrl;
     }
@@ -126,6 +131,7 @@ public class Driver {
         this.licenseDocumentUrl = licenseDocumentUrl;
     }
 
+    @JsonIgnore
     public String getIdDocumentUrl() {
         return idDocumentUrl;
     }

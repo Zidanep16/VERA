@@ -2,10 +2,12 @@ package com.example.user_management.controller;
 
 import com.example.user_management.dto.SosAlertRequest;
 import com.example.user_management.entity.SosAlert;
+import com.example.user_management.security.CurrentUser;
 import com.example.user_management.service.SosAlertService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,17 +17,21 @@ import java.util.List;
 public class SosAlertController {
 
     private final SosAlertService sosAlertService;
+    private final CurrentUser currentUser;
 
-    public SosAlertController(SosAlertService sosAlertService) {
+    public SosAlertController(SosAlertService sosAlertService, CurrentUser currentUser) {
         this.sosAlertService = sosAlertService;
+        this.currentUser = currentUser;
     }
 
     @PreAuthorize("hasAnyRole('PASSENGER', 'DRIVER')")
     @PostMapping
     public ResponseEntity<SosAlert> createAlert(
+            Authentication authentication,
             @RequestBody SosAlertRequest request) {
 
         SosAlert alert = sosAlertService.createAlert(
+                currentUser.require(authentication),
                 request.getUserId(),
                 request.getRideId(),
                 request.getLatitude(),

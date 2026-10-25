@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Admin Review</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
+  <style>
+    [hidden]{display:none!important}
+    .admin-wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+    .admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .admin-card{background:#fff;border-radius:16px;padding:16px;margin-top:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    .admin-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+    .admin-photos figure{margin:0}
+    .admin-photos img{width:100%;max-height:300px;object-fit:contain;border-radius:10px;background:#f3ead6;cursor:zoom-in}
+    .admin-photos figcaption{font-size:.85rem;font-weight:700;margin-bottom:4px}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .admin-badge{display:inline-block;padding:2px 10px;border-radius:99px;background:#ffebc9;font-size:.8rem;font-weight:700}
+    @media(max-width:600px){.admin-photos{grid-template-columns:1fr}}
+  </style>
+  <script src="auth-guard.js"></script>
+</head>
+<body>
+  <!-- ADMIN REVIEW PAGE: lists users who uploaded an ID + selfie and are not yet
+       verified. The admin compares the two photos BY HAND and clicks Approve/Reject.
+       Real endpoints: GET /api/users/pending-verification, PUT /api/users/{id}/verify?approve=&reason=, GET /api/users/{id}/verification/{id-document|selfie} (photos need the admin token) -->
+  <main class="admin-wrap">
+    <div class="admin-top">
+      <h1>Verification review</h1>
+      <div class="admin-actions">
+        <button class="btn btn-secondary" id="refreshBtn" type="button">Refresh</button>
+        <button class="btn btn-secondary" id="adminLogout" type="button">Log out</button>
+      </div>
+    </div>
+    <p class="muted">Compare each person's selfie with their ID photo. Approve only if they match and the account holder is a woman. There is no automated face matching.</p>
+    <p class="form-feedback" id="adminMsg" aria-live="polite"></p>
+    <div id="pendingList"></div>
+    <h2 style="margin-top:32px">Open SOS alerts</h2>
+    <p class="form-feedback" id="sosMsg" aria-live="polite"></p>
+    <div id="sosList"></div>
+    <h2 style="margin-top:32px">Driver approval</h2>
+    <p class="muted">A driver must be approved here (in addition to being verified) before they can accept rides.</p>
+    <p class="form-feedback" id="driverMsg" aria-live="polite"></p>
+    <div id="driverList"></div>
+  </main>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

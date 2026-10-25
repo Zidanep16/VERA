@@ -2,6 +2,8 @@
 (function () {
   "use strict";
 
+  const API_BASE_URL = (window.VERA_CONFIG && window.VERA_CONFIG.API_BASE_URL) || 'http://localhost:8080';
+
   const form = document.getElementById("bookingForm");
   if (!form) return;
   const pickup = document.getElementById("pickup");
@@ -35,21 +37,92 @@
     etaBadge.textContent = `ETA ${ride.dataset.eta || 5} min`;
     acceptBtn.disabled = false;
   }
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const ride = selectedRide();
     if (!pickup.value.trim() || !destination.value.trim() || !ride) {
       setFeedback("Please enter both locations and choose a ride.", "error");
       return;
     }
-    const booking = { id: `VERA-${Date.now().toString(36).toUpperCase()}`, pickup: pickup.value.trim(), destination: destination.value.trim(), rideType: ride.value, fare: priceAmount.textContent.trim(), status: "confirmed", createdAt: new Date().toISOString() };
-    const bookings = JSON.parse(localStorage.getItem("veraBookings") || "[]");
-    bookings.unshift(booking);
-    localStorage.setItem("veraBookings", JSON.stringify(bookings));
-    setFeedback(`Booking ${booking.id} confirmed. Your ride is requested.`, "success");
-    acceptBtn.textContent = "Booking confirmed";
+
+    const token = localStorage.getItem("veraToken");
+    if (!token) {
+      setFeedback("Your session has expired. Please log in again.", "error");
+      window.location.href = "login.html";
+      return;
+    }
+
+    const fareNumber = Number(priceAmount.textContent.replace(/[^\d.]/g, "")) || 0;
+
     acceptBtn.disabled = true;
-    form.querySelectorAll("input").forEach((input) => { input.disabled = true; });
+    acceptBtn.textContent = "Booking...";
+
+    try {
+      const meResponse = await fetch(`${API_BASE_URL}/api/users/me`, {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+
+      if (!meResponse.ok) {
+        throw new Error("Your session has expired. Please log in again.");
+      }
+
+      const me = await meResponse.json();
+
+      // The backend now requires real lat/lng (Suresha's validation) - there's
+      // no geocoding service in this project to convert a typed address into
+      // coordinates, so we use the browser's real GPS position for pickup.
+      // Dropoff has no equivalent source, so it's set to the same coordinates
+      // as pickup for now - the dropoffAddress text is still accurate, only
+      // the dropoff pin's exact position is a known placeholder. Worth a
+      // team conversation if accurate dropoff coordinates matter later
+      // (would need a geocoding API, e.g. a free one like Nominatim).
+      const coords = await new Promise((resolve) => {
+        if (!navigator.geolocation) { resolve({ latitude: -29.8587, longitude: 31.0218 }); return; }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
+          () => resolve({ latitude: -29.8587, longitude: 31.0218 }), // Durban fallback if denied
+          { timeout: 4000 }
+        );
+      });
+
+      const rideResponse = await fetch(`${API_BASE_URL}/api/rides`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          passengerId: me.id,
+          pickupAddress: pickup.value.trim(),
+          pickupLatitude: coords.latitude,
+          pickupLongitude: coords.longitude,
+          dropoffAddress: destination.value.trim(),
+          dropoffLatitude: coords.latitude,
+          dropoffLongitude: coords.longitude,
+          rideType: "NOW",
+          estimatedPrice: fareNumber
+        })
+      });
+
+      const rideData = await rideResponse.json();
+
+      if (!rideResponse.ok) {
+        throw new Error(rideData.message || "Could not create your booking.");
+      }
+
+      setFeedback(`Booking confirmed (ride ${rideData.id}). Your ride is requested.`, "success");
+      acceptBtn.textContent = "Booking confirmed";
+      form.querySelectorAll("input").forEach((input) => { input.disabled = true; });
+
+      setTimeout(() => {
+        window.location.href = `trackRide.html?rideId=${rideData.id}`;
+      }, 1500);
+
+    } catch (err) {
+      setFeedback(err.message, "error");
+      acceptBtn.disabled = false;
+      acceptBtn.textContent = "Confirm booking";
+    }
   });
   pickup.addEventListener("input", updateEstimate);
   destination.addEventListener("input", updateEstimate);

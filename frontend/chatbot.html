@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Assistant</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
+  <style>
+    [hidden]{display:none!important}
+    .bot-message a{display:inline-block;margin-top:8px;font-weight:700;color:var(--brown);text-decoration:underline}
+  </style>
+  <script src="auth-guard.js"></script>
+</head>
+<body>
+  <div class="app-shell" data-app="VERA">
+
+    <!-- ============================================================
+         SCREEN: Chatbot (prototype's screen-chat). Same as the
+         prototype, the assistant is a LOCAL keyword matcher - there is
+         no AI/chat backend and nothing is sent anywhere. Its answers
+         describe what the app really does today (no invented features),
+         and each answer can link to the real page.
+         ============================================================ -->
+    <section aria-label="Chatbot" class="screen dashboard-screen active" id="screen-chat">
+      <header aria-label="Assistant header" class="driver-banner driver-home-banner">
+        <img alt="VERA cat logo" class="vera-header-logo" src="cat.png"/>
+        <button aria-label="Today's earnings" class="banner-earnings" id="bannerEarningsBtn" type="button" hidden>
+          <span class="banner-earnings-title">
+            <span class="iconify banner-earnings-icon" data-icon="mdi:cash-multiple" aria-hidden="true"></span>
+            <span class="banner-earnings-text">Today's earnings</span>
+          </span>
+          <span class="banner-earnings-amount" id="bannerToday">R0.00</span>
+        </button>
+        <div aria-live="polite" class="banner-welcome">
+          <span>Welcome back,</span>
+          <strong class="banner-driver-name" id="chatWelcomeName">...</strong>
+        </div>
+        <a aria-label="Open your profile" class="banner-profile-link" href="driverProfile.html">
+          <span class="banner-profile-initials" id="chatInitials">?</span>
+        </a>
+      </header>
+
+      <main class="dashboard-content chatbot-content">
+        <section class="chatbot-window">
+          <div class="bot-header">
+            <div class="bot-avatar"><span class="iconify" data-icon="fluent-color:bot-sparkle-16"></span></div>
+            <div><strong>VERA Assistant</strong><small>Automated support</small></div>
+            <span class="online-dot"></span>
+          </div>
+          <div class="chat-messages" id="chat-messages" aria-live="polite">
+            <div class="bot-message">Hi there! 👋 I am your automated assistant.</div>
+            <div class="bot-message">How may I assist today?</div>
+            <div class="bot-message large-message">
+              Frequently asked questions:
+              <br/>
+              <button class="faq-option" data-faq="How do I book a ride?" type="button">How do I book a ride?</button>
+              <button class="faq-option" data-faq="How do I accept a ride?" type="button">How do I accept a ride?</button>
+              <button class="faq-option" data-faq="How do I update my profile?" type="button">How do I update my profile?</button>
+              <button class="faq-option" data-faq="How can I contact support?" type="button">How can I contact support?</button>
+            </div>
+          </div>
+          <form class="chat-input-row" id="chat-form">
+            <input autocomplete="off" id="chat-input" maxlength="400" placeholder="How may I assist today?" aria-label="Message the VERA assistant"/>
+            <button aria-label="Send message" type="submit"><span class="iconify" data-icon="mdi:arrow-up"></span></button>
+          </form>
+        </section>
+        <p class="muted" style="text-align:center;margin-top:10px;">For immediate danger, contact local emergency services first. This assistant is automated and not monitored live.</p>
+      </main>
+    </section>
+
+    <nav aria-label="Main navigation" class="bottom-nav" id="bottom-nav">
+      <a class="nav-item" id="navHome" href="driverDashboard.html">
+        <span class="iconify" data-icon="mdi:home"></span><span>Home</span>
+      </a>
+      <a class="nav-item" href="menu.html">
+        <span class="iconify" data-icon="mdi:menu"></span><span>Menu</span>
+      </a>
+      <a class="nav-item" href="safety.html">
+        <span class="iconify" data-icon="mdi:shield-check-outline"></span><span>Safety</span>
+      </a>
+      <a class="nav-item" href="driverProfile.html">
+        <span class="iconify" data-icon="mdi:account"></span><span>Profile</span>
+      </a>
+      <button class="nav-item" id="logoutNavBtn" type="button">
+        <span class="iconify" data-icon="mdi:logout"></span><span>Log Out</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

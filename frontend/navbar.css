@@ -1,12 +1,14 @@
+@import url("styles.css");
+
 :root {
-  --ink: #20242b;
-  --violet: #e85d75;
-  --violet-dark: #c9475d;
-  --violet-light: #f08da0;
-  --lilac: #fff1f3;
-  --paper: #FFFFFF;
-  --line: #eadfe2;
-  --text-muted: #6f7075;
+  --ink: #351c0b;
+  --violet: #e78c92;
+  --violet-dark: #b33f58;
+  --violet-light: #f7b4ad;
+  --lilac: #ffebc9;
+  --paper: #fff9e8;
+  --line: #e6d4b0;
+  --text-muted: #8e7259;
 
   --nav-height: 76px;
   --nav-height-mobile: 66px;
@@ -47,7 +49,7 @@ textarea:focus-visible {
   right: 0;
   z-index: 1000;
   height: var(--nav-height);
-  background: var(--paper);
+  background: var(--brown) !important;
   border-bottom: 1px solid var(--line);
   transition: box-shadow 0.25s ease;
 }
@@ -87,6 +89,7 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 32px;
+  background-color: var(--brown) !important;
 }
 
 .navbar__links {
@@ -134,14 +137,14 @@ textarea:focus-visible {
   color: var(--violet);
 }
 
-.navbar__profile {
+.navbar .navbar__profile {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 42px;
   height: 42px;
-  background: var(--violet);
+  background: var(--pink) !important;
   color: var(--paper);
   transition: background 0.2s ease, transform 0.2s ease;
 }
@@ -183,7 +186,7 @@ textarea:focus-visible {
   width: 24px;
   height: 2.5px;
   border-radius: 2px;
-  background: var(--ink);
+  background: var(--cream) !important;
   transition: transform 0.28s ease, opacity 0.2s ease;
 }
 

@@ -1,338 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vera · earnings</title>
-
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background: #f4f0fa;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 1.5rem;
-        }
-
-        .dashboard {
-            max-width: 1300px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 2.5rem;
-            padding: 2rem 2rem 2.5rem;
-            box-shadow: 0 20px 40px rgba(120, 80, 150, 0.15),
-                        0 6px 12px rgba(0, 0, 0, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            transition: all 0.2s ease;
-        }
-
-        /* header */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 2.2rem;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .logo-icon {
-            background: #9f7bcb;
-            color: white;
-            width: 48px;
-            height: 48px;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            box-shadow: 0 6px 12px rgba(159, 123, 203, 0.25);
-        }
-
-        .logo-text {
-            font-size: 1.9rem;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-            color: #2b1a3a;
-        }
-
-        .logo-text span {
-            color: #9f7bcb;
-            font-weight: 700;
-        }
-
-        .driver-badge {
-            background: #e7ddf5;
-            padding: 0.5rem 1.4rem;
-            border-radius: 60px;
-            font-weight: 500;
-            color: #3f2a5a;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            border: 1px solid #d5c3ea;
-        }
-
-        .driver-badge i {
-            color: #7b5ca8;
-        }
-
-        /* navigation tabs */
-        .nav-tabs {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 2rem;
-            background: rgba(255, 255, 255, 0.5);
-            padding: 0.4rem;
-            border-radius: 60px;
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            width: fit-content;
-        }
-
-        .nav-tab {
-            padding: 0.6rem 1.6rem;
-            border-radius: 40px;
-            background: transparent;
-            border: none;
-            font-weight: 500;
-            color: #5b4670;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 0.9rem;
-        }
-
-        .nav-tab:hover {
-            background: rgba(159, 123, 203, 0.1);
-        }
-
-        .nav-tab.active {
-            background: #9f7bcb;
-            color: white;
-            box-shadow: 0 4px 12px rgba(159, 123, 203, 0.25);
-        }
-
-        .nav-tab i {
-            margin-right: 0.4rem;
-        }
-
-        /* earnings summary cards - all removed */
-        .earnings-summary {
-            display: none;
-        }
-
-        /* footer */
-        .footer-note {
-            margin-top: 1.8rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.8rem;
-            color: #6a5a7a;
-            border-top: 1px solid #e7def2;
-            padding-top: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-note i {
-            color: #b494d6;
-            margin: 0 0.2rem;
-        }
-
-        .footer-note .safe {
-            background: #f0e8fa;
-            padding: 0.2rem 1rem;
-            border-radius: 60px;
-            font-weight: 500;
-        }
-
-        /* Empty state message */
-        .empty-state {
-            text-align: center;
-            padding: 4rem 2rem;
-            color: #5b4670;
-        }
-
-        .empty-state i {
-            font-size: 4rem;
-            color: #c4b0d8;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .empty-state h2 {
-            font-weight: 600;
-            color: #271a36;
-            margin-bottom: 0.5rem;
-        }
-
-        .empty-state p {
-            color: #7b6b8c;
-            font-size: 1rem;
-        }
-
-        @media (max-width: 550px) {
-            .dashboard {
-                padding: 1.5rem 1rem;
-            }
-
-            .nav-tabs {
-                width: 100%;
-                overflow-x: auto;
-                justify-content: center;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="navbar.css">
-    <link rel="stylesheet" href="navbar.css">
-    <script src="auth-guard.js"></script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Earnings</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
+  <style>[hidden]{display:none!important}</style>
+  <script src="auth-guard.js"></script>
 </head>
 <body>
-    <div class="dashboard">
-        <!-- header -->
-        <div class="header">
-            <div class="logo-area">
-                <div class="logo-icon"><i class="fas fa-car-side"></i></div>
-                <div class="logo-text">Vera <span>·</span></div>
-                <span style="font-weight: 300; color: #5b4670; font-size: 1rem; margin-left: -0.2rem;">earnings</span>
-            </div>
+  <div class="app-shell" data-app="VERA">
 
-            <div class="driver-badge">
-                <i class="fas fa-user-circle"></i> Sarah K. <span style="font-weight: 300; margin: 0 0.2rem;">|</span> <i class="fas fa-venus"></i> female driver
-            </div>
+    <!-- ============================================================
+         SCREEN: Earnings & Payouts (prototype's screen-earnings).
+         REAL: every number is computed client-side from
+         GET /api/rides/driver/{id} (completed rides, finalPrice with
+         estimatedPrice fallback, grouped by completedAt) - same source
+         as the driver home and profile pages.
+         NOT AVAILABLE (no backend): payouts / bank details / withdrawals.
+         The prototype's fake bank account and "Request payout" button
+         are replaced with an honest note; there are no bonuses either.
+         ============================================================ -->
+    <section aria-label="Earnings and payouts" class="screen dashboard-screen active" id="screen-earnings">
+      <header aria-label="Earnings summary" class="driver-banner driver-home-banner">
+        <img alt="VERA cat logo" class="vera-header-logo" src="cat.png"/>
+        <button aria-label="Today's earnings" class="banner-earnings" type="button" disabled>
+          <span class="banner-earnings-title">
+            <span class="iconify banner-earnings-icon" data-icon="mdi:cash-multiple" aria-hidden="true"></span>
+            <span class="banner-earnings-text">Today's earnings</span>
+          </span>
+          <span class="banner-earnings-amount" id="bannerToday">R0.00</span>
+        </button>
+        <div aria-live="polite" class="banner-welcome">
+          <span>Welcome back,</span>
+          <strong class="banner-driver-name" id="earningsWelcomeName">...</strong>
         </div>
+        <a aria-label="Open your profile" class="banner-profile-link" href="driverProfile.html">
+          <span class="banner-profile-initials" id="earningsInitials">?</span>
+        </a>
+      </header>
 
-        <!-- navigation tabs -->
-        <div class="nav-tabs">
-            <button class="nav-tab active"><i class="fas fa-chart-line"></i> earnings</button>
-            <button class="nav-tab" id="dashboardTab"><i class="fas fa-tachometer-alt"></i> dashboard</button>
-            <button class="nav-tab"><i class="fas fa-history"></i> history</button>
-            <button class="nav-tab"><i class="fas fa-file-invoice"></i> statements</button>
-        </div>
+      <main class="dashboard-content">
+        <a class="text-button" href="driverDashboard.html">&larr; Back to Home</a>
 
-        <!-- Empty state - all earnings and transactions removed -->
-        <div class="empty-state">
-            <i class="fas fa-coins"></i>
-            <h2>No earnings data available</h2>
-            <p>Connect to your live income feed to view earnings</p>
-            <p style="font-size: 0.85rem; margin-top: 0.5rem; color: #9f7bcb;">
-                <i class="fas fa-circle" style="font-size: 0.5rem; color: #4ade80;"></i>
-                Waiting for data connection...
-            </p>
-        </div>
+        <p class="muted" id="earningsError" hidden></p>
 
-        <!-- footer -->
-        <div class="footer-note">
-            <span><i class="fas fa-shield-alt"></i> Vera safety · female only community</span>
-            <span class="safe"><i class="fas fa-venus"></i> 100% female drivers & passengers</span>
-            <span><i class="far fa-calendar-alt"></i> 24 Jul 2026</span>
-        </div>
-    </div>
+        <section class="content-card earnings-hero-card">
+          <p class="eyebrow">DRIVER DASHBOARD</p>
+          <h1>Earnings &amp; Payouts</h1>
+          <p class="muted">Your earnings from completed VERA rides.</p>
+          <span class="earnings-total-label">Total earnings (all completed rides)</span>
+          <strong class="earnings-total" id="totalEarnings">R 0.00</strong>
+          <span class="earnings-status-pill" id="totalRidesPill">0 completed rides</span>
+        </section>
 
-    <!-- interactive JS -->
-    <script>
-        (function() {
-            // navigation to dashboard
-            const dashboardTab = document.getElementById('dashboardTab');
-            if (dashboardTab) {
-                dashboardTab.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    window.location.href = 'driverDashboard.html';
-                    showNotification('↩️ Navigating to dashboard...', true);
-                });
-            }
+        <section class="earnings-period-grid">
+          <article class="content-card"><span>Today</span><strong id="earnToday">R 0.00</strong><small id="countToday">0 completed rides</small></article>
+          <article class="content-card"><span>Last 7 days</span><strong id="earnWeek">R 0.00</strong><small id="countWeek">0 completed rides</small></article>
+          <article class="content-card"><span>Last 31 days</span><strong id="earnMonth">R 0.00</strong><small id="countMonth">0 completed rides</small></article>
+        </section>
 
-            // tab switching (demo)
-            const tabs = document.querySelectorAll('.nav-tab');
-            tabs.forEach(tab => {
-                tab.addEventListener('click', function() {
-                    tabs.forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
+        <section class="content-card">
+          <h2><span class="iconify" data-icon="mdi:chart-bar"></span> Earnings activity</h2>
+          <div class="earnings-chart" id="earningsChart" aria-label="Earnings for the last 7 days"></div>
+          <p class="muted small-note">Your earnings per day over the last 7 days.</p>
+        </section>
 
-                    if (this.textContent.includes('dashboard')) {
-                        // handled above
-                    } else {
-                        showNotification(`📊 Showing ${this.textContent.trim()}`, false);
-                    }
-                });
-            });
+        <section class="content-card">
+          <h2><span class="iconify" data-icon="mdi:bank-outline"></span> Payout details</h2>
+          <p class="muted">Payouts aren't available yet &mdash; VERA doesn't have bank details or withdrawals set up. Your earnings above are calculated from your completed rides.</p>
+        </section>
 
-            // Toast notification helper
-            function showNotification(message, isSuccess) {
-                const oldToast = document.querySelector('.vera-toast');
-                if (oldToast) oldToast.remove();
+        <section class="content-card">
+          <h2><span class="iconify" data-icon="mdi:receipt-text-outline"></span> Recent earnings</h2>
+          <div id="recentEarnings"><p class="muted">Loading...</p></div>
+        </section>
+      </main>
+    </section>
 
-                const toast = document.createElement('div');
-                toast.className = 'vera-toast';
-                toast.style.position = 'fixed';
-                toast.style.bottom = '2rem';
-                toast.style.left = '50%';
-                toast.style.transform = 'translateX(-50%)';
-                toast.style.background = isSuccess ? '#2b1a3a' : '#4d3568';
-                toast.style.color = '#f4effa';
-                toast.style.padding = '0.9rem 2rem';
-                toast.style.borderRadius = '60px';
-                toast.style.fontWeight = '500';
-                toast.style.boxShadow = '0 12px 32px rgba(40,20,60,0.25)';
-                toast.style.backdropFilter = 'blur(4px)';
-                toast.style.border = '1px solid rgba(255,255,255,0.15)';
-                toast.style.zIndex = '999';
-                toast.style.fontSize = '0.95rem';
-                toast.style.letterSpacing = '0.3px';
-                toast.style.display = 'flex';
-                toast.style.alignItems = 'center';
-                toast.style.gap = '0.8rem';
-                toast.innerHTML = `<i class="fas ${isSuccess ? 'fa-check-circle' : 'fa-info-circle'}" style="color: #d4bef0;"></i> ${message}`;
-                document.body.appendChild(toast);
+    <nav aria-label="Main navigation" class="bottom-nav" id="bottom-nav">
+      <a class="nav-item" href="driverDashboard.html">
+        <span class="iconify" data-icon="mdi:home"></span><span>Home</span>
+      </a>
+      <button class="nav-item active" type="button" disabled>
+        <span class="iconify" data-icon="mdi:cash-multiple"></span><span>Earnings</span>
+      </button>
+      <a class="nav-item" href="menu.html">
+        <span class="iconify" data-icon="mdi:menu"></span><span>Menu</span>
+      </a>
+      <a class="nav-item" href="driverProfile.html">
+        <span class="iconify" data-icon="mdi:account"></span><span>Profile</span>
+      </a>
+      <button class="nav-item" id="logoutNavBtn" type="button">
+        <span class="iconify" data-icon="mdi:logout"></span><span>Log Out</span>
+      </button>
+    </nav>
+  </div>
 
-                setTimeout(() => {
-                    toast.style.opacity = '0';
-                    toast.style.transition = 'opacity 0.3s';
-                    setTimeout(() => toast.remove(), 400);
-                }, 2800);
-            }
-
-            // Welcome toast
-            setTimeout(() => {
-                showNotification('📡 Ready to connect to live income feed', true);
-            }, 500);
-        })();
-
-        // Add this function to fetch and display live earnings
-        async function connectLiveFeed() {
-            const response = await fetch('YOUR_API_ENDPOINT');
-            const data = await response.json();
-
-            // Update the empty state with real data
-            document.querySelector('.empty-state').innerHTML = `
-                <i class="fas fa-coins" style="color: #4ade80;"></i>
-                <h2>Total Earnings</h2>
-                <p style="font-size: 2rem; font-weight: 700; color: #1e112b;">R ${data.total}</p>
-                <p style="font-size: 0.85rem; color: #7b6b8c;">Last updated: ${new Date().toLocaleTimeString()}</p>
-            `;
-        }
-
-        // Call this when you want to fetch data
-        connectLiveFeed();
-    </script>
-    <script src="chatbot-access.js"></script>
+  <script src="config.js"></script>
+  <script src="earnings.js"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@ import com.example.user_management.dto.RegisterRequest;
 import com.example.user_management.dto.UserResponse;
 import com.example.user_management.entity.User;
 import com.example.user_management.entity.UserRole;
+import com.example.user_management.entity.VerificationStatus;
 import com.example.user_management.exception.EmailAlreadyExistsException;
 import com.example.user_management.exception.InvalidCredentialsException;
 import com.example.user_management.exception.PhoneAlreadyExistsException;
@@ -55,10 +56,21 @@ public class AuthService {
 
         user.setHashedPassword(encryptedPassword);
 
-        user.setRole(UserRole.PASSENGER);
+        // Default to PASSENGER. Allow DRIVER so a driver can actually sign up.
+        // ADMIN can never be self-assigned through registration.
+        UserRole requestedRole = UserRole.PASSENGER;
+        if (request.getRole() != null) {
+            String roleValue = request.getRole().trim().toUpperCase();
+            if (roleValue.equals("DRIVER")) {
+                requestedRole = UserRole.DRIVER;
+            }
+        }
+
+        user.setRole(requestedRole);
         user.setActive(true);
         user.setVerified(false);
         user.setFemaleVerified(false);
+        user.setVerificationStatus(VerificationStatus.NOT_SUBMITTED);
 
         userRepository.save(user);
 
@@ -96,32 +108,17 @@ public class AuthService {
     }
 
     public UserResponse getUserByEmail(String email) {
-
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() ->
-                        new InvalidCredentialsException(
-                                "User not found"
-                        )
+                        new InvalidCredentialsException("User not found")
                 );
-
-        return new UserResponse(
-                user.getId(),
-                user.getFullName(),
-                user.getEmail(),
-                user.getRole().name()
-        );
+        return UserResponse.from(user);
     }
 
     public List<UserResponse> getAllUsers() {
-
         return userRepository.findAll()
                 .stream()
-                .map(user -> new UserResponse(
-                        user.getId(),
-                        user.getFullName(),
-                        user.getEmail(),
-                        user.getRole().name()
-                ))
+                .map(UserResponse::from)
                 .toList();
     }
 }

@@ -4,10 +4,12 @@
 -- Note: all id columns are varchar(255) with no default value,
 -- so every row below supplies an explicit id.
 
-USE vera_db;
+USE vera;
 
 -- ── 1. USERS ─────────────────────────────────────────────────
--- Passwords are BCrypt hashed version of "password123"
+-- Passwords are BCrypt hashed version of "password123".
+-- !! LOCAL TESTING ONLY. These accounts (including admin@vera.test) all share a
+-- !! publicly known password - never load this file into a shared or online database.
 
 INSERT INTO users (id, email, phone, full_name, hashed_password, role, is_active, is_verified, is_female_verified, created_at, updated_at) VALUES
 ('user-passenger1', 'passenger1@vera.test', '+27821000001', 'Aisha Ali',       '$2a$10$N6fi5tIWcF0eFSxRnTj82eJMa4bveW83j.2.gxjsBcseEEYiufyOO', 'PASSENGER', true, true, true,  NOW(), NOW()),
@@ -17,6 +19,10 @@ INSERT INTO users (id, email, phone, full_name, hashed_password, role, is_active
 ('user-driver2',    'driver2@vera.test',    '+27821000005', 'Zanele Khumalo',  '$2a$10$N6fi5tIWcF0eFSxRnTj82eJMa4bveW83j.2.gxjsBcseEEYiufyOO', 'DRIVER',    true, true, true,  NOW(), NOW()),
 ('user-driver3',    'driver3@vera.test',    '+27821000006', 'Ann Smith',       '$2a$10$N6fi5tIWcF0eFSxRnTj82eJMa4bveW83j.2.gxjsBcseEEYiufyOO', 'DRIVER',    true, true, true,  NOW(), NOW()),
 ('user-admin',      'admin@vera.test',      '+27821000007', 'Vera Admin',      '$2a$10$N6fi5tIWcF0eFSxRnTj82eJMa4bveW83j.2.gxjsBcseEEYiufyOO', 'ADMIN',     true, true, true,  NOW(), NOW());
+
+-- Keep the verification workflow column consistent with the flags above
+-- (VERIFIED only when BOTH is_verified and is_female_verified are 1).
+UPDATE users SET verification_status = 'VERIFIED' WHERE is_verified = 1 AND is_female_verified = 1;
 
 -- ── 2. DRIVERS ───────────────────────────────────────────────
 

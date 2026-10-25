@@ -1,886 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>Vera · Login & Sign Up</title>
-  <!-- Font Awesome 6 (free) for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
-      padding: 1.5rem;
-    }
-
-    .card {
-      max-width: 440px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border-radius: 48px;
-      padding: 2.5rem 2rem 2rem;
-      box-shadow: 0 20px 40px rgba(0, 10, 20, 0.12), 0 8px 24px rgba(0, 0, 0, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      transition: transform 0.2s ease;
-    }
-
-    .card:hover {
-      transform: scale(1.005);
-    }
-
-    /* ----- Logo ----- */
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 2rem;
-    }
-
-    .logo-icon {
-      font-size: 2.2rem;
-      color: #1f2a44;
-      background: #d0e0f0;
-      width: 52px;
-      height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 18px;
-      box-shadow: 0 6px 12px rgba(0, 20, 40, 0.08);
-    }
-
-    .logo-text {
-      font-weight: 700;
-      font-size: 1.9rem;
-      letter-spacing: -0.5px;
-      color: #0b1a2b;
-    }
-
-    .logo-text span {
-      color: #2f6b8f;
-      font-weight: 300;
-    }
-
-    /* ----- Tabs ----- */
-    .auth-tabs {
-      display: flex;
-      gap: 0.5rem;
-      background: rgba(0, 0, 0, 0.03);
-      padding: 0.4rem;
-      border-radius: 60px;
-      margin-bottom: 2rem;
-      border: 1px solid rgba(190, 210, 225, 0.3);
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 0.7rem 1rem;
-      border: none;
-      border-radius: 60px;
-      background: transparent;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #5b778c;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .tab-btn i {
-      font-size: 0.9rem;
-      opacity: 0.7;
-    }
-
-    .tab-btn.active {
-      background: #1b3a4f;
-      color: white;
-      box-shadow: 0 4px 12px rgba(27, 58, 79, 0.25);
-    }
-
-    .tab-btn.active i {
-      opacity: 1;
-    }
-
-    .tab-btn:hover:not(.active) {
-      background: rgba(27, 58, 79, 0.05);
-    }
-
-    /* ----- Forms Container ----- */
-    .forms-container {
-      position: relative;
-      min-height: 400px;
-    }
-
-    .auth-form {
-      display: none;
-      animation: fadeSlideIn 0.3s ease forwards;
-    }
-
-    .auth-form.active {
-      display: block;
-    }
-
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* ----- Form Fields ----- */
-    .field-group {
-      margin-bottom: 1.1rem;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #1f3a4b;
-      letter-spacing: 0.3px;
-      margin-bottom: 5px;
-      text-transform: uppercase;
-      opacity: 0.7;
-    }
-
-    .input-wrap {
-      display: flex;
-      align-items: center;
-      background: white;
-      border-radius: 60px;
-      padding: 0.1rem 0.1rem 0.1rem 1.5rem;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02), inset 0 1px 3px rgba(0,0,0,0.03);
-      border: 1px solid #e2edf5;
-      transition: all 0.2s;
-    }
-
-    .input-wrap:focus-within {
-      border-color: #3b7ca5;
-      box-shadow: 0 0 0 4px rgba(59, 124, 165, 0.15);
-    }
-
-    .input-wrap i {
-      color: #7a94a8;
-      font-size: 1rem;
-      margin-right: 10px;
-      opacity: 0.7;
-      min-width: 18px;
-    }
-
-    .input-wrap input {
-      width: 100%;
-      padding: 0.9rem 1.2rem 0.9rem 0.2rem;
-      border: none;
-      background: transparent;
-      font-size: 1rem;
-      font-weight: 450;
-      color: #0f2636;
-      outline: none;
-    }
-
-    .input-wrap input::placeholder {
-      color: #b0c8d8;
-      font-weight: 350;
-      letter-spacing: 0.2px;
-    }
-
-    /* Password wrapper */
-    .password-wrapper {
-      position: relative;
-      width: 100%;
-    }
-
-    .password-wrapper input {
-      padding-right: 3rem;
-    }
-
-    .toggle-password {
-      position: absolute;
-      right: 0.2rem;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 0.5rem 0.8rem;
-      opacity: 0.5;
-      transition: opacity 0.2s;
-      color: #3b7ca5;
-    }
-
-    .toggle-password:hover {
-      opacity: 1;
-    }
-
-    .password-hint {
-      font-size: 0.7rem;
-      color: #8ba6b9;
-      margin-top: 0.2rem;
-      display: block;
-    }
-
-    /* Checkbox */
-    .checkbox-group {
-      margin: 1rem 0 0.5rem;
-    }
-
-    .checkbox-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.7rem;
-      font-size: 0.85rem;
-      color: #2d5775;
-      cursor: pointer;
-      line-height: 1.4;
-    }
-
-    .checkbox-label input[type="checkbox"] {
-      display: none;
-    }
-
-    .checkbox-custom {
-      min-width: 20px;
-      width: 20px;
-      height: 20px;
-      border: 2px solid #cbd5e1;
-      border-radius: 6px;
-      flex-shrink: 0;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-      margin-top: 1px;
-    }
-
-    .checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
-      background: #1b3a4f;
-      border-color: #1b3a4f;
-    }
-
-    .checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after {
-      content: "✓";
-      color: white;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .checkbox-label input[type="checkbox"]:focus + .checkbox-custom {
-      box-shadow: 0 0 0 3px rgba(27, 58, 79, 0.15);
-    }
-
-    .terms-link {
-      color: #1b3a4f;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .terms-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Forgot password */
-    .forgot-password {
-      text-align: right;
-      margin-top: -0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .forgot-password a {
-      font-size: 0.8rem;
-      color: #5b778c;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .forgot-password a:hover {
-      color: #1b3a4f;
-      text-decoration: underline;
-    }
-
-    /* Buttons */
-    .btn-primary {
-      width: 100%;
-      background: #1b3a4f;
-      border: none;
-      border-radius: 60px;
-      padding: 0.95rem 1.5rem;
-      font-weight: 600;
-      font-size: 1.1rem;
-      color: white;
-      margin: 1.2rem 0 0.75rem;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-      box-shadow: 0 8px 18px rgba(22, 55, 80, 0.20);
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-primary i {
-      font-size: 1rem;
-      opacity: 0.9;
-    }
-
-    .btn-primary:hover {
-      background: #0f2c3f;
-      transform: scale(0.98);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.96);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-
-    /* Feedback */
-    .form-feedback {
-      text-align: center;
-      font-size: 0.85rem;
-      color: #475569;
-      margin-top: 1rem;
-      min-height: 1.5rem;
-      transition: opacity 0.15s;
-      padding: 0.5rem;
-      border-radius: 1rem;
-    }
-
-    .form-feedback.success {
-      color: #15803d;
-      background: #f0fdf4;
-    }
-
-    .form-feedback.error {
-      color: #b91c1c;
-      background: #fef2f2;
-    }
-
-    .form-feedback.info {
-      color: #1e3a8a;
-      background: #eff6ff;
-    }
-
-    /* Footer */
-    .footer {
-      margin-top: 1.8rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid rgba(190, 210, 225, 0.3);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: #5b778c;
-    }
-
-    .footer a {
-      color: #1f4a66;
-      text-decoration: none;
-      font-weight: 500;
-      margin: 0 6px;
-      transition: color 0.2s;
-    }
-
-    .footer a:hover {
-      color: #0e2c40;
-      text-decoration: underline;
-    }
-
-    .footer i {
-      margin-right: 4px;
-      opacity: 0.6;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .footer-links span {
-      opacity: 0.3;
-    }
-
-    /* Responsive */
-    @media (max-width: 480px) {
-      .card {
-        padding: 2rem 1.2rem 1.5rem;
-        border-radius: 32px;
-      }
-      .logo-text {
-        font-size: 1.6rem;
-      }
-      .tab-btn {
-        font-size: 0.85rem;
-        padding: 0.6rem 0.8rem;
-      }
-      .tab-btn i {
-        font-size: 0.8rem;
-      }
-      .input-wrap {
-        padding-left: 1rem;
-      }
-      .input-wrap input {
-        padding: 0.75rem 0.8rem 0.75rem 0.2rem;
-        font-size: 0.95rem;
-      }
-    }
-
-    /* Shared VERA authentication finish */
-    body { background: #faf7f6; color: #20242b; font-family: 'Inter', 'Segoe UI', sans-serif; }
-    .card { max-width: 480px; border: 1px solid #eadfe2; border-radius: 8px; box-shadow: 0 24px 64px rgba(32, 36, 43, 0.1); }
-    .logo-icon { color: #c9475d; background: #fff0f2; border-radius: 8px; box-shadow: none; }
-    .logo-text { color: #20242b; }
-    .logo-text span { color: #e85d75; }
-    .auth-tabs { border-radius: 6px; background: #fff7f8; border-color: #ffe1e5; }
-    .tab-btn.active { background: #20242b; color: #fff; box-shadow: none; }
-    .input-wrap { border-color: #eadfe2; border-radius: 4px; }
-    .input-wrap:focus-within { border-color: #e85d75; box-shadow: 0 0 0 3px rgba(232, 93, 117, 0.13); }
-    .submit-btn { background: #20242b; border-radius: 4px; }
-    .submit-btn:hover, .submit-btn:focus-visible { background: #c9475d; }
-  </style>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Login / Sign-up</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
+  <!-- NOTE: auth-guard.js is intentionally NOT included here - it would
+       immediately redirect away from this page since there's no token yet. -->
 </head>
 <body>
+  <div class="app-shell" data-app="VERA">
 
-<div class="card">
-  <!-- Logo -->
-  <div class="logo">
-    <div class="logo-icon">
-      <i class="fas fa-cube"></i>
-    </div>
-    <div class="logo-text">v<span>era</span></div>
-  </div>
-
-  <!-- Tabs -->
-  <div class="auth-tabs">
-    <button class="tab-btn active" data-tab="login">
-      <i class="fas fa-sign-in-alt"></i> Log In
-    </button>
-    <button class="tab-btn" data-tab="signup">
-      <i class="fas fa-user-plus"></i> Sign Up
-    </button>
-  </div>
-
-  <!-- Forms Container -->
-  <div class="forms-container">
-    
-    <!-- LOGIN FORM -->
-    <form id="login-form" class="auth-form active" novalidate>
-      <div class="field-group">
-        <span class="field-label"><i class="far fa-envelope" style="margin-right: 6px;"></i> Email or Phone</span>
-        <div class="input-wrap">
-          <i class="fas fa-user-circle"></i>
-          <input type="text" id="loginEmail" placeholder="Enter email or phone">
-        </div>
+    <!-- ============================================================
+         SCREEN 1: Role selection. Real backend only cares about role
+         at registration time (login doesn't need it - the JWT already
+         carries the role back from the server). The chosen role is
+         carried forward into the signup form via JS state (selectedRole).
+         ============================================================ -->
+    <section aria-label="Choose account type" class="screen auth-screen active" id="screen-role">
+      <div class="auth-logo">
+        <img alt="VERA cat mascot" src="cat.png"/>
+        <h1>VERA</h1>
       </div>
+      <h2 class="auth-title">Are you a passenger or a driver?</h2>
+      <p class="auth-subtitle">Choose your account type to continue.</p>
+      <div class="role-grid">
+        <article class="role-card role-driver">
+          <span class="iconify role-icon" data-icon="mdi:car"></span>
+          <h3>Driver</h3>
+          <button class="btn btn-primary" data-go="login" data-role="DRIVER" type="button">Login</button>
+          <button class="btn btn-primary" data-go="signup" data-role="DRIVER" type="button">Sign-up</button>
+        </article>
+        <article class="role-card role-passenger">
+          <span class="iconify role-icon" data-icon="mdi:account-heart"></span>
+          <h3>Passenger</h3>
+          <button class="btn btn-primary" data-go="login" data-role="PASSENGER" type="button">Login</button>
+          <button class="btn btn-primary" data-go="signup" data-role="PASSENGER" type="button">Sign-up</button>
+        </article>
+      </div>
+      <a class="text-button" href="index.html">&larr; Back to landing page</a>
+    </section>
 
-      <div class="field-group">
-        <span class="field-label"><i class="fas fa-lock" style="margin-right: 6px;"></i> Password</span>
-        <div class="input-wrap">
-          <i class="fas fa-key"></i>
-          <div class="password-wrapper">
-            <input type="password" id="loginPassword" placeholder="Enter your password">
-            <button type="button" class="toggle-password toggle-login-password" aria-label="Toggle password visibility">
-              <i class="fas fa-eye"></i>
-            </button>
+    <!-- ============================================================
+         SCREEN 2: Login - calls real POST /api/auth/login
+         ============================================================ -->
+    <section aria-label="Login" class="screen auth-screen" id="screen-login">
+      <div class="auth-logo">
+        <img alt="VERA cat mascot" src="cat.png"/>
+        <h1>VERA</h1>
+      </div>
+      <h2 class="auth-title">Welcome back,</h2>
+      <p class="auth-subtitle">Sign in to continue your journey.</p>
+      <form class="form-card" id="login-form">
+        <label for="login-email">Email</label>
+        <input id="login-email" placeholder="Enter your email" required type="email"/>
+        <label for="login-password">Password</label>
+        <input id="login-password" placeholder="Enter your password" required type="password"/>
+        <button class="forgot-link" data-go="reset" type="button">Forgot your password?</button>
+        <button class="btn btn-primary btn-wide" id="loginSubmitBtn" type="submit">Login</button>
+        <p class="field-feedback" id="loginFeedback" aria-live="polite"></p>
+        <p class="form-foot">
+          Don't already have an account?
+          <button class="inline-link" data-go="signup" type="button">Sign-up now.</button>
+        </p>
+      </form>
+      <button class="text-button" data-go="role" type="button">&larr; Change account type</button>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 3: Sign-up - calls real POST /api/auth/register, then
+         auto-login, then uploads the ID+selfie photos via the existing
+         POST /api/users/me/verification endpoint - combining registration
+         and identity verification into one step, matching this design.
+         ============================================================ -->
+    <section aria-label="Sign up" class="screen auth-screen" id="screen-signup">
+      <div class="auth-logo">
+        <img alt="VERA cat mascot" src="cat.png"/>
+        <h1>VERA</h1>
+      </div>
+      <h2 class="auth-title">Join the girl gang!</h2>
+      <p class="auth-subtitle">Create your VERA account.</p>
+      <form class="form-card" id="signup-form">
+        <label for="signup-name">Full name</label>
+        <input id="signup-name" placeholder="Enter your full name" required type="text"/>
+        <label for="signup-email">Email</label>
+        <input id="signup-email" placeholder="Enter your email" required type="email"/>
+        <label for="signup-password">Password</label>
+        <input id="signup-password" minlength="6" autocomplete="new-password" placeholder="Create a password (at least 6 characters)" required type="password"/>
+        <label for="signup-confirm-password">Confirm password</label>
+        <input id="signup-confirm-password" minlength="6" autocomplete="new-password" placeholder="Re-enter your password" required type="password" aria-describedby="password-match-message"/>
+        <small class="field-feedback" id="password-match-message" aria-live="polite">Enter your password again to confirm it.</small>
+
+        <div class="signup-upload-grid">
+          <div class="signup-upload-field">
+            <label class="upload-box signup-upload" for="signup-selfie">
+              <span class="iconify" data-icon="mdi:face-recognition" aria-hidden="true"></span>
+              <strong>Photo of yourself <span aria-hidden="true">*</span></strong>
+              <small>Upload a clear face photo</small>
+              <input id="signup-selfie" name="signup-selfie" type="file" accept="image/*" capture="user" required aria-describedby="signup-selfie-status"/>
+            </label>
+            <small class="file-name" id="signup-selfie-status" aria-live="polite">Required to create your account</small>
+            <img id="signup-selfie-preview" class="signup-image-preview" alt="Preview of your uploaded photo" hidden/>
+          </div>
+          <div class="signup-upload-field">
+            <label class="upload-box signup-upload" for="signup-id-photo">
+              <span class="iconify" data-icon="mdi:card-account-details-outline" aria-hidden="true"></span>
+              <strong>Photo of your ID <span aria-hidden="true">*</span></strong>
+              <small>Upload a clear ID document image</small>
+              <input id="signup-id-photo" name="signup-id-photo" type="file" accept="image/*" required aria-describedby="signup-id-status"/>
+            </label>
+            <small class="file-name" id="signup-id-status" aria-live="polite">Required to create your account</small>
+            <img id="signup-id-preview" class="signup-image-preview" alt="Preview of your uploaded ID image" hidden/>
           </div>
         </div>
-      </div>
 
-      <div class="forgot-password">
-        <a href="#" onclick="event.preventDefault(); alert('Password reset link sent to your email (demo)');">
-          <i class="fas fa-key"></i> Forgot password?
-        </a>
-      </div>
-
-      <button type="submit" class="btn-primary" id="loginBtn">
-        <i class="fas fa-arrow-right-to-bracket"></i> Log In
-      </button>
-      
-      <div id="loginFeedback" class="form-feedback info">
-        <i class="fas fa-info-circle"></i> Enter your credentials to log in
-      </div>
-    </form>
-
-    <!-- SIGNUP FORM -->
-    <form id="signup-form" class="auth-form" novalidate>
-      <div class="field-group">
-        <span class="field-label"><i class="fas fa-user" style="margin-right: 6px;"></i> Full Name</span>
-        <div class="input-wrap">
-          <i class="fas fa-user-circle"></i>
-          <input type="text" id="fullName" placeholder="Enter your full name" required>
-        </div>
-      </div>
-
-      <div class="field-group">
-        <span class="field-label"><i class="fas fa-envelope" style="margin-right: 6px;"></i> Email Address</span>
-        <div class="input-wrap">
-          <i class="fas fa-envelope"></i>
-          <input type="email" id="email" placeholder="Enter your email" required>
-        </div>
-      </div>
-
-      <div class="field-group">
-        <span class="field-label"><i class="fas fa-phone" style="margin-right: 6px;"></i> Phone Number</span>
-        <div class="input-wrap">
-          <i class="fas fa-phone"></i>
-          <input type="tel" id="phone" placeholder="Enter your phone number" required>
-        </div>
-      </div>
-
-      <div class="field-group">
-        <span class="field-label"><i class="fas fa-lock" style="margin-right: 6px;"></i> Password</span>
-        <div class="input-wrap">
-          <i class="fas fa-key"></i>
-          <div class="password-wrapper">
-            <input type="password" id="password" placeholder="Create a password" required minlength="8">
-            <button type="button" class="toggle-password toggle-signup-password" aria-label="Toggle password visibility">
-              <i class="fas fa-eye"></i>
-            </button>
-          </div>
-        </div>
-        <span class="password-hint">Use 8+ characters with uppercase, lowercase, a number, and a symbol.</span>
-      </div>
-
-      <div class="field-group">
-        <span class="field-label"><i class="fas fa-lock" style="margin-right: 6px;"></i> Confirm Password</span>
-        <div class="input-wrap">
-          <i class="fas fa-check-circle"></i>
-          <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
-        </div>
-      </div>
-
-      <div class="field-group checkbox-group">
-        <label class="checkbox-label">
-          <input type="checkbox" id="terms" required>
-          <span class="checkbox-custom"></span>
-          I agree to the <a href="terms.html" class="terms-link">Terms of Service</a> and <a href="privactPolicy.html" class="terms-link">Privacy Policy</a>
+        <label for="signup-phone">Phone number</label>
+        <input id="signup-phone" placeholder="e.g. 082 123 4567" required type="tel"/>
+        <label class="terms-check">
+          <input id="signup-terms" required type="checkbox"/>
+          I agree to the terms and conditions
         </label>
-      </div>
+        <button class="btn btn-primary btn-wide" id="signupSubmitBtn" type="submit">Sign-up</button>
+        <p class="field-feedback" id="signupFeedback" aria-live="polite"></p>
+        <p class="form-foot">
+          Already have an account?
+          <button class="inline-link" data-go="login" type="button">Login</button>
+        </p>
+      </form>
+      <button class="text-button" data-go="role" type="button">&larr; Change account type</button>
+    </section>
 
-      <button type="submit" class="btn-primary" id="signupBtn">
-        <i class="fas fa-user-plus"></i> Create Account
-      </button>
-      
-      <div id="signupFeedback" class="form-feedback info">
-        <i class="fas fa-info-circle"></i> Fill in the details to create your Vera account
+    <!-- ============================================================
+         SCREEN 4: Password reset - NOT wired to a real endpoint.
+         There is no password-reset API built yet, so this is honestly
+         left as a "not available yet" message rather than faking success.
+         ============================================================ -->
+    <section aria-label="Password reset" class="screen auth-screen" id="screen-reset">
+      <div class="auth-logo">
+        <img alt="VERA cat mascot" src="cat.png"/>
+        <h1>VERA</h1>
       </div>
-    </form>
+      <h2 class="auth-title">Reset password</h2>
+      <p class="auth-subtitle">Password reset isn't available yet - please contact an admin for now.</p>
+      <button class="text-button" data-go="login" type="button">&larr; Back to login</button>
+    </section>
+
   </div>
 
-  <!-- Footer -->
-  <div class="footer">
-    <div>
-      <i class="far fa-copyright"></i> 2026 vera
-    </div>
-    <div class="footer-links">
-      <a href="privactPolicy.html"><i class="fas fa-shield-alt"></i> Privacy</a>
-      <span>·</span>
-      <a href="terms.html"><i class="fas fa-file-contract"></i> Terms</a>
-    </div>
-  </div>
-</div>
-
-<script>
-  (function() {
-    "use strict";
-
-    // ====== TAB SWITCHING ======
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const forms = {
-      login: document.getElementById('login-form'),
-      signup: document.getElementById('signup-form')
-    };
-
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', function() {
-        // Remove active from all tabs
-        tabBtns.forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        
-        // Show corresponding form
-        const tab = this.dataset.tab;
-        Object.keys(forms).forEach(key => {
-          forms[key].classList.remove('active');
-        });
-        forms[tab].classList.add('active');
-        
-        // Clear feedback when switching
-        document.querySelectorAll('.form-feedback').forEach(f => {
-          f.className = 'form-feedback';
-          f.textContent = '';
-        });
-      });
-    });
-
-    // ====== PASSWORD TOGGLE ======
-    // Login toggle
-    const loginToggle = document.querySelector('.toggle-login-password');
-    const loginPassword = document.getElementById('loginPassword');
-    loginToggle.addEventListener('click', function() {
-      const isVisible = loginPassword.type === 'text';
-      loginPassword.type = isVisible ? 'password' : 'text';
-      this.innerHTML = isVisible ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
-    });
-
-    // Signup toggle
-    const signupToggle = document.querySelector('.toggle-signup-password');
-    const signupPassword = document.getElementById('password');
-    signupToggle.addEventListener('click', function() {
-      const isVisible = signupPassword.type === 'text';
-      signupPassword.type = isVisible ? 'password' : 'text';
-      this.innerHTML = isVisible ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
-    });
-
-    // ====== HELPER FUNCTIONS ======
-    function setFeedback(formId, message, type = 'info') {
-      const feedback = document.getElementById(formId);
-      feedback.textContent = message;
-      feedback.className = 'form-feedback';
-      if (type) {
-        feedback.classList.add(type);
-      }
-      if (type === 'success' || type === 'error') {
-        setTimeout(() => {
-          if (feedback.textContent === message) {
-            feedback.textContent = '';
-            feedback.className = 'form-feedback';
-          }
-        }, 5000);
-      }
-    }
-
-    function isValidEmail(emailStr) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailStr);
-    }
-
-    function isValidPhone(phoneStr) {
-      return phoneStr.replace(/[\s\-()]/g, '').length >= 10;
-    }
-
-    function getPasswordError(passwordStr) {
-      const commonPasswords = ['123', '123456', '12345678', 'password', 'password123', 'qwerty', 'letmein', 'admin'];
-
-      if (passwordStr.length < 8) {
-        return 'Password must be at least 8 characters';
-      }
-      if (commonPasswords.includes(passwordStr.toLowerCase())) {
-        return 'Please choose a less common password';
-      }
-      if (/^(.)\1+$/.test(passwordStr)) {
-        return 'Password cannot use the same character repeatedly';
-      }
-      if (!/[a-z]/.test(passwordStr) || !/[A-Z]/.test(passwordStr) ||
-          !/\d/.test(passwordStr) || !/[^A-Za-z\d]/.test(passwordStr)) {
-        return 'Use uppercase, lowercase, a number, and a symbol';
-      }
-      return '';
-    }
-
-    function validateField(input, isValid) {
-      const wrap = input.closest('.input-wrap');
-      if (isValid) {
-        wrap.style.borderColor = '#22c55e';
-        wrap.style.boxShadow = '0 0 0 4px rgba(34, 197, 94, 0.12)';
-      } else if (input.value.length > 0) {
-        wrap.style.borderColor = '#ef4444';
-        wrap.style.boxShadow = '0 0 0 4px rgba(239, 68, 68, 0.12)';
-      } else {
-        wrap.style.borderColor = '#e2edf5';
-        wrap.style.boxShadow = 'none';
-      }
-    }
-
-    // ====== LOGIN FORM ======
-    document.getElementById('login-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      const email = document.getElementById('loginEmail').value.trim();
-      const password = document.getElementById('loginPassword').value;
-      
-      if (!email) {
-        setFeedback('loginFeedback', '❌ Please enter your email or phone number', 'error');
-        return;
-      }
-      
-      if (password.length < 1) {
-        setFeedback('loginFeedback', '❌ Please enter your password', 'error');
-        return;
-      }
-
-      const savedUser = JSON.parse(localStorage.getItem('veraUser') || 'null');
-      if (!savedUser ||
-          (email.toLowerCase() !== savedUser.email.toLowerCase() && email !== savedUser.phone) ||
-          password !== savedUser.password) {
-        setFeedback('loginFeedback', '❌ No matching account found. Sign up first or check your details.', 'error');
-        return;
-      }
-      
-      const loginBtn = document.getElementById('loginBtn');
-      loginBtn.disabled = true;
-      loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
-      
-      setTimeout(() => {
-        localStorage.setItem('veraCurrentUser', JSON.stringify({
-          name: savedUser.name,
-          email: savedUser.email,
-          phone: savedUser.phone,
-          loggedInAt: new Date().toISOString()
-        }));
-        setFeedback('loginFeedback', '✅ Welcome back! You have been logged in successfully.', 'success');
-        loginBtn.disabled = false;
-        loginBtn.innerHTML = '<i class="fas fa-arrow-right-to-bracket"></i> Log In';
-        window.location.href = 'index.html';
-      }, 1500);
-    });
-
-    // ====== SIGNUP FORM ======
-    const signupForm = document.getElementById('signup-form');
-    const fullName = document.getElementById('fullName');
-    const email = document.getElementById('email');
-    const phone = document.getElementById('phone');
-    const password = document.getElementById('password');
-    const confirmPassword = document.getElementById('confirmPassword');
-    const terms = document.getElementById('terms');
-
-    // Real-time validation on blur
-    fullName.addEventListener('blur', function() {
-      validateField(this, this.value.trim().length >= 2);
-    });
-
-    email.addEventListener('blur', function() {
-      validateField(this, isValidEmail(this.value.trim()));
-    });
-
-    phone.addEventListener('blur', function() {
-      validateField(this, isValidPhone(this.value.trim()));
-    });
-
-    password.addEventListener('blur', function() {
-      validateField(this, !getPasswordError(this.value));
-    });
-
-    confirmPassword.addEventListener('blur', function() {
-      validateField(this, this.value === password.value && this.value.length >= 8);
-    });
-
-    signupForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const name = fullName.value.trim();
-      const emailVal = email.value.trim();
-      const phoneVal = phone.value.trim();
-      const pass = password.value;
-      const confirmPass = confirmPassword.value;
-      const termsChecked = terms.checked;
-
-      let errors = [];
-
-      if (name.length < 2) {
-        errors.push('Full name is required (min 2 characters)');
-        validateField(fullName, false);
-      } else {
-        validateField(fullName, true);
-      }
-
-      if (!isValidEmail(emailVal)) {
-        errors.push('Please enter a valid email address');
-        validateField(email, false);
-      } else {
-        validateField(email, true);
-      }
-
-      if (!isValidPhone(phoneVal)) {
-        errors.push('Please enter a valid phone number (min 10 digits)');
-        validateField(phone, false);
-      } else {
-        validateField(phone, true);
-      }
-
-      const passwordError = getPasswordError(pass);
-      if (passwordError) {
-        errors.push(passwordError);
-        validateField(password, false);
-      } else {
-        validateField(password, true);
-      }
-
-      if (confirmPass !== pass || confirmPass.length < 8) {
-        errors.push('Passwords do not match');
-        validateField(confirmPassword, false);
-      } else {
-        validateField(confirmPassword, true);
-      }
-
-      if (!termsChecked) {
-        errors.push('You must agree to the Terms of Service');
-      }
-
-      if (errors.length > 0) {
-        setFeedback('signupFeedback', '❌ ' + errors.join(' • '), 'error');
-        return;
-      }
-
-      const signupBtn = document.getElementById('signupBtn');
-      signupBtn.disabled = true;
-      signupBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
-
-      setTimeout(() => {
-        localStorage.setItem('veraUser', JSON.stringify({
-          name,
-          email: emailVal,
-          phone: phoneVal,
-          password: pass
-        }));
-        localStorage.setItem('veraCurrentUser', JSON.stringify({
-          name,
-          email: emailVal,
-          phone: phoneVal,
-          loggedInAt: new Date().toISOString()
-        }));
-        setFeedback('signupFeedback', '✅ Account created successfully! Welcome to Vera!', 'success');
-        signupBtn.disabled = false;
-        signupBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
-        
-        // Reset validation styles
-        document.querySelectorAll('#signup-form .input-wrap').forEach(el => {
-          el.style.borderColor = '#e2edf5';
-          el.style.boxShadow = 'none';
-        });
-        window.location.href = 'index.html';
-      }, 2000);
-    });
-
-    console.log('✅ Vera unified login/signup page loaded');
-  })();
-</script>
-
-  <script src="chatbot-access.js"></script>
+  <script src="config.js"></script>
+  <script src="login.js"></script>
 </body>
 </html>

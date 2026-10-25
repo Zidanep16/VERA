@@ -1,3 +1,5 @@
+@import url("styles.css");
+
  * {
             margin: 0;
             padding: 0;
@@ -544,12 +546,12 @@
 
         /* Profile workspace layout */
         :root {
-            --profile-ink: #20242b;
-            --profile-muted: #8d9198;
-            --profile-line: #ececee;
-            --profile-soft: #f8f8f7;
-            --profile-accent: #f35b71;
-            --profile-accent-soft: #fff0f2;
+            --profile-ink: #351c0b;
+            --profile-muted: #8e7259;
+            --profile-line: #e6d4b0;
+            --profile-soft: #fff9e8;
+            --profile-accent: #e78c92;
+            --profile-accent-soft: #ffebc9;
         }
 
         body {
@@ -808,4 +810,14 @@
             .stat-item:nth-child(-n+2) { border-bottom: 1px solid var(--profile-line); }
             .info-panel { grid-template-columns: 1fr; gap: 1.8rem; }
             .content-heading .btn { width: 100%; justify-content: center; }
+        }
+
+        html body {
+            background: var(--deep-green) !important;
+        }
+
+        html body .profile-card,
+        html body .profile-card * {
+            background-color: var(--brown) !important;
+            background-image: none !important;
         }

@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import url("responsive.css");
+
+:root {
+	--green: #e6e4a7;
+	--pink: #f7b4ad;
+	--cream: #ffebc9;
+	--brown: #6d3b17;
+	--white: #fff9e8;
+	--dark-green: #cbd580;
+	--deep-green: #351c0b;
+	--glass: rgba(255, 255, 255, 0.34);
+	--glass-border: rgba(255, 255, 255, 0.65);
+	--shadow: 0 12px 30px rgba(114, 67, 25, 0.14);
+}
+
+body {
+	background: var(--brown) !important;
+	color: var(--white) !important;
+}
+
+body * {
+	color: var(--white) !important;
+}
+
+nav,
+header,
+footer,
+main,
+section,
+article,
+aside,
+form,
+[class*="card"],
+[class*="dashboard"],
+[class*="panel"],
+[class*="container"],
+[class*="layout"],
+[class*="hero"],
+[class*="highlight"],
+[class*="details"],
+[class*="grid"],
+[class*="profile"],
+[class*="trip"],
+[class*="input-wrap"],
+[class*="stats"],
+[class*="feedback"],
+[class*="alert"],
+[class*="notice"],
+[class*="status"],
+[class*="tab"],
+[class*="badge"],
+[class*="item"],
+[class*="row"] {
+	background-color: var(--deep-green) !important;
+	background-image: none !important;
+	border-color: var(--glass-border) !important;
+	box-shadow: var(--shadow);
+}
+
+button,
+[class*="button"],
+[class*="btn"],
+input,
+select,
+textarea {
+	background-color: var(--brown) !important;
+	border-color: var(--green) !important;
+	color: var(--white) !important;
+}
+
+.logo-icon i {
+	color: var(--brown) !important;
+}
+
+::placeholder {
+	color: var(--cream) !important;
+	opacity: 0.8;
+}
+
+a:hover,
+a:focus-visible {
+	color: var(--pink) !important;
+}
+
+::selection {
+	background: var(--pink);
+	color: var(--brown) !important;
+}

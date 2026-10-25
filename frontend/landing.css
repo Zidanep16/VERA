@@ -1,0 +1,1088 @@
+/* VERA public landing page (index.html). Extracted from the UI prototype's landing page.
+   Self-contained: does not depend on prototype.css or navbar.css. */
+
+/* =========================
+   VERA COLOUR PALETTE
+   Green  #CAD182
+   Pink   #F7B1B0
+   Cream  #FEEAC7
+   Brown  #724319
+========================== */
+
+:root {
+    --green: #CAD182;
+    --pink: #F7B1B0;
+    --cream: #FEEAC7;
+    --brown: #724319;
+    --white: #fffdf8;
+    --dark-green: #7e8e39;
+    --glass: rgba(255, 255, 255, 0.34);
+    --glass-border: rgba(255, 255, 255, 0.65);
+    --shadow: 0 12px 30px rgba(114, 67, 25, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+/* =========================
+   NAVIGATION
+========================== */
+
+.navbar {
+    position: sticky;
+    top: 12px;
+    z-index: 1000;
+    width: min(94%, 1100px);
+    margin: 12px auto 0;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    /* Glass effect */
+    background: rgba(254, 234, 199, 0.62);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+    border-radius: 22px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo-image {
+    width: clamp(38px, 5vw, 58px);
+    height: clamp(38px, 5vw, 58px);
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    list-style: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.nav-links a {
+    padding: 7px 10px;
+    border-radius: 12px;
+    transition: 0.25s ease;
+}
+
+.nav-links a:hover {
+    background: var(--pink);
+    transform: translateY(-1px);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* =========================
+   BUTTONS
+========================== */
+
+.btn {
+    border: none;
+    border-radius: 999px;
+    padding: 11px 20px;
+    cursor: pointer;
+    font-weight: 900;
+    transition: 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(114, 67, 25, 0.18);
+}
+
+.btn-primary {
+    background: var(--brown);
+    color: var(--cream);
+}
+
+.btn-secondary {
+    background: var(--pink);
+    color: var(--brown);
+}
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.28);
+    color: var(--brown);
+    border: 2px solid rgba(114, 67, 25, 0.25);
+}
+
+/* =========================
+   HERO / CAROUSEL
+========================== */
+
+.hero {
+    width: min(94%, 1100px);
+    margin: 8px auto 0;
+    padding: 34px 24px 38px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: 1;
+    margin: 18px 0 10px;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--dark-green);
+}
+
+.hero-subtitle {
+    max-width: 620px;
+    margin: 0 auto 25px;
+    font-size: 1.05rem;
+}
+
+.carousel {
+    position: relative;
+    width: min(100%, 800px);
+    margin: 24px auto 28px;
+    overflow: hidden;
+    border-radius: 28px;
+
+    /* Glass divider around the carousel */
+    border: 5px solid rgba(255, 255, 255, 0.45);
+    box-shadow: var(--shadow);
+    background: var(--green);
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.55s ease;
+}
+
+.slide {
+    min-width: 100%;
+    position: relative;
+    aspect-ratio: 16 / 8;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.slide-overlay {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    text-align: left;
+    padding: 14px 17px;
+    border-radius: 18px;
+
+    /* Glass effect */
+    background: rgba(254, 234, 199, 0.70);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.slide-overlay h3 {
+    font-size: 1.15rem;
+    margin-bottom: 2px;
+}
+
+.slide-overlay p {
+    font-size: 0.86rem;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(254, 234, 199, 0.75);
+    color: var(--brown);
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: bold;
+    z-index: 5;
+    backdrop-filter: blur(8px);
+}
+
+.carousel-btn:hover {
+    background: var(--pink);
+}
+
+.prev {
+    left: 12px;
+}
+
+.next {
+    right: 12px;
+}
+
+.dots {
+    position: absolute;
+    left: 50%;
+    bottom: 13px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 7px;
+    z-index: 6;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+}
+
+.dot.active {
+    background: var(--brown);
+    transform: scale(1.25);
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* =========================
+   GLASS DIVIDERS
+========================== */
+
+.glass-divider {
+    width: min(94%, 1100px);
+    height: 2px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+}
+
+/* =========================
+   SECTIONS
+========================== */
+
+section {
+    width: min(94%, 1100px);
+    margin: 0 auto;
+    padding: 65px 20px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    max-width: 620px;
+    margin: auto;
+}
+
+/* =========================
+   ABOUT
+========================== */
+
+.about-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 28px;
+    border-radius: 30px;
+
+    /* Glass effect */
+    background: rgba(255, 255, 255, 0.30);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+}
+
+.about-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+.about-text p {
+    margin-bottom: 16px;
+}
+
+.mini-points {
+    display: grid;
+    gap: 9px;
+}
+
+.mini-point {
+    padding: 10px 13px;
+    border-radius: 15px;
+    background: rgba(202, 209, 130, 0.52);
+    font-weight: 700;
+}
+
+/* =========================
+   WHY VERA
+========================== */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.feature-card {
+    min-height: 190px;
+    padding: 22px 16px;
+    text-align: center;
+    border-radius: 24px;
+
+    /* Glass card */
+    background: rgba(255, 255, 255, 0.30);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    background: rgba(247, 177, 176, 0.40);
+}
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--pink);
+    font-size: 1.5rem;
+}
+
+.feature-card h3 {
+    margin-bottom: 7px;
+    font-size: 1rem;
+}
+
+.feature-card p {
+    font-size: 0.85rem;
+}
+
+/* =========================
+   HOW IT WORKS
+========================== */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.step {
+    text-align: center;
+    padding: 22px 12px;
+}
+
+.step-number {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--brown);
+    color: var(--cream);
+    font-weight: 900;
+}
+
+/* =========================
+   PASSENGER / DRIVER
+========================== */
+
+.role-grid {
+    width: min(900px, calc(100% - 32px));
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.role-card {
+    padding: 28px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.32);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+}
+
+.role-card.passenger {
+    background: rgba(247, 177, 176, 0.38);
+}
+
+.role-card.driver {
+    background: rgba(202, 209, 130, 0.42);
+}
+
+.role-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.role-card ul {
+    margin: 15px 0 20px 20px;
+}
+
+/* =========================
+   FOOTER
+========================== */
+
+footer {
+    margin-top: 20px;
+    padding: 45px 6% 25px;
+    background: var(--brown);
+    color: var(--cream);
+}
+
+.footer-inner {
+    width: min(1100px, 100%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+footer h3 {
+    margin-bottom: 10px;
+    color: var(--pink);
+}
+
+footer a {
+    display: block;
+    margin: 5px 0;
+    opacity: 0.9;
+}
+
+footer a:hover {
+    color: var(--green);
+}
+
+.copyright {
+    width: min(1100px, 100%);
+    margin: 30px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(254, 234, 199, 0.25);
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* =========================
+   MOBILE NAV
+========================== */
+}
+
+@media (max-width: 500px) {
+    .nav-actions .btn-outline {
+        display: none;
+    }
+
+    .hero {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    section {
+        padding: 48px 10px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .feature-card {
+        min-height: 175px;
+        padding: 18px 10px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .carousel-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .slide-overlay {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+    }
+}
+
+/* =========================
+   FLUID / RESPONSIVE LAYOUT
+   The page scales continuously with
+   the available screen width.
+========================== */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Large desktop screens */
+.hero,
+section,
+.glass-divider {
+    width: min(92vw, 1180px);
+}
+
+.hero {
+    padding: clamp(28px, 4vw, 60px) clamp(12px, 3vw, 32px) clamp(35px, 5vw, 65px);
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 4.8rem);
+}
+
+.hero-subtitle {
+    font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+}
+
+.carousel {
+    width: min(100%, 900px);
+    border-radius: clamp(18px, 3vw, 30px);
+}
+
+.slide {
+    aspect-ratio: 16 / 8;
+}
+
+section {
+    padding: clamp(42px, 6vw, 78px) clamp(10px, 3vw, 28px);
+}
+
+.section-heading {
+    margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.section-heading h2 {
+    font-size: clamp(1.55rem, 3.5vw, 2.7rem);
+}
+
+.section-heading p {
+    font-size: clamp(0.88rem, 1.4vw, 1rem);
+}
+
+.about-card {
+    gap: clamp(18px, 3vw, 34px);
+    padding: clamp(18px, 3vw, 32px);
+}
+
+.feature-grid {
+    gap: clamp(10px, 1.8vw, 18px);
+}
+
+.feature-card {
+    min-height: clamp(165px, 18vw, 205px);
+    padding: clamp(15px, 2vw, 24px) clamp(10px, 1.5vw, 18px);
+}
+
+.steps {
+    gap: clamp(8px, 1.5vw, 18px);
+}
+
+.step {
+    padding: clamp(15px, 2vw, 24px) 10px;
+}
+
+.role-grid {
+    width: min(900px, calc(100% - 32px));
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+    gap: clamp(12px, 2vw, 22px);
+}
+
+.role-card {
+    padding: clamp(20px, 3vw, 32px);
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-image {
+        max-height: 340px;
+    }
+}
+
+/* Phones */
+@media (max-width: 650px) {
+    html {
+        font-size: 15px;
+    }
+
+    .hero,
+    section,
+    .glass-divider {
+        width: min(94vw, 540px);
+    }
+
+    .hero {
+        margin-top: 0;
+        padding-top: 24px;
+    }
+
+    .hero h1 {
+        line-height: 1.05;
+        margin-top: 12px;
+    }
+
+    .hero-subtitle {
+        max-width: 480px;
+        margin-bottom: 18px;
+    }
+
+    .carousel {
+        margin-top: 18px;
+        border-width: 3px;
+    }
+
+    .slide {
+        aspect-ratio: 4 / 3;
+    }
+
+    .slide-overlay {
+        padding: 10px 12px;
+        border-radius: 14px;
+    }
+
+    .slide-overlay h3 {
+        font-size: 0.92rem;
+    }
+
+    .slide-overlay p {
+        font-size: 0.72rem;
+        line-height: 1.35;
+    }
+
+    .carousel-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1.25rem;
+    }
+
+    .prev {
+        left: 8px;
+    }
+
+    .next {
+        right: 8px;
+    }
+
+    .dots {
+        bottom: 8px;
+    }
+
+    .dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .hero-buttons {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .about-card,
+    .role-grid {
+    width: min(900px, calc(100% - 32px));
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .about-image {
+        max-height: 260px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-card {
+        min-height: 160px;
+        border-radius: 19px;
+    }
+
+    .feature-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 1.2rem;
+    }
+
+    .feature-card h3 {
+        font-size: 0.88rem;
+    }
+
+    .feature-card p {
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .step-number {
+        width: 44px;
+        height: 44px;
+        font-size: 0.82rem;
+    }
+
+    .step h3 {
+        font-size: 0.95rem;
+    }
+
+    .step p {
+        font-size: 0.78rem;
+    }
+
+    .role-card {
+        padding: 20px;
+        border-radius: 22px;
+    }
+
+    footer {
+        padding: 38px 5% 24px;
+    }
+
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+    html {
+        font-size: 14px;
+    }
+
+    .hero,
+    section {
+        width: 94vw;
+    }
+
+    .hero {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 10vw, 2.7rem);
+    }
+
+    .carousel {
+        border-radius: 17px;
+    }
+
+    .slide {
+        aspect-ratio: 1 / 1;
+    }
+
+    .slide-overlay {
+        left: 7px;
+        right: 7px;
+        bottom: 7px;
+    }
+
+    .feature-grid,
+    .steps {
+        gap: 8px;
+    }
+
+    .feature-card {
+        min-height: 150px;
+        padding: 13px 7px;
+    }
+
+    .feature-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 8px;
+    }
+
+    .feature-card h3 {
+        font-size: 0.8rem;
+    }
+
+    .feature-card p {
+        font-size: 0.68rem;
+    }
+
+    .step {
+        padding: 13px 5px;
+    }
+
+    .role-card {
+        padding: 17px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Very large screens */
+@media (min-width: 1400px) {
+    html {
+        font-size: 17px;
+    }
+
+    .hero,
+    section,
+    .glass-divider {
+        width: min(88vw, 1250px);
+    }
+
+    .carousel {
+        max-width: 1000px;
+    }
+}
+
+/* Landscape phones */
+@media (max-height: 520px) and (orientation: landscape) {
+    .hero {
+        padding-top: 20px;
+        padding-bottom: 28px;
+    }
+
+    .slide {
+        aspect-ratio: 16 / 6;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.8rem, 6vw, 3rem);
+    }
+
+    section {
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+
+/* Mobile navigation correction: show every navigation link and both action buttons. */
+@media (max-width: 650px) {
+  .navbar {
+    width: calc(100% - 16px);
+    margin: 8px auto 0;
+    padding: 10px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-radius: 16px;
+  }
+  .logo {
+    flex: 0 0 auto;
+    font-size: 1.18rem;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .logo-image {
+    width: 31px;
+    height: 31px;
+    font-size: 1rem;
+  }
+  .nav-actions {
+    display: flex !important;
+    flex: 0 0 auto;
+    gap: 5px;
+    margin-left: auto;
+  }
+  .nav-actions .btn-outline {
+    display: inline-flex !important;
+  }
+  .nav-actions .btn {
+    padding: 7px 9px;
+    font-size: .76rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .nav-links {
+    order: 3;
+    display: flex;
+    flex: 1 0 100%;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px;
+    font-size: .72rem;
+  }
+  .nav-links li { flex: 0 0 auto; }
+  .nav-links a {
+    display: block;
+    padding: 5px 4px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .navbar { padding: 8px 8px; gap: 6px; }
+  .logo { font-size: 1.05rem; gap: 4px; }
+  .logo-image { width: 32px; height: 32px; }
+  .nav-actions .btn { padding: 6px 7px; font-size: .7rem; }
+  .nav-links { font-size: .67rem; }
+  .nav-links a { padding: 4px 2px; }
+}
+
+
+/* =========================
+   ADDITIONS (real-site wiring)
+========================== */
+
+/* Links styled as buttons */
+a.btn { text-decoration: none; }
+
+/* Elements toggled by landing.js depending on login state */
+[hidden] { display: none !important; }
+
+/* If a slide image ever fails to load, show a tidy placeholder
+   instead of the browser's broken-image icon */
+.slide img.img-failed { visibility: hidden; }
+.slide.no-img { background: linear-gradient(135deg, var(--green), var(--cream)); }
+
+/* Small secondary link under a role card's main button */
+.role-alt {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.role-alt a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Footer note shown to logged-out visitors */
+.footer-note {
+  font-size: 0.92rem;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 3px;
+}

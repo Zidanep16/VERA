@@ -9,11 +9,51 @@ document.addEventListener('DOMContentLoaded', function () {
   var toggle   = document.getElementById('navToggle');  // the hamburger button
   var menu     = document.getElementById('navMenu');    // the nav panel that slides in/out on mobile
   var overlay  = document.getElementById('navOverlay'); // the dark backdrop shown behind the open menu
-  var links    = menu ? menu.querySelectorAll('.navbar__link') : []; // all nav <a> links, used for close-on-click + active state
 
   // If any required element is missing, abort gracefully (prevents errors
   // when the script loads before the navbar HTML has been injected).
   if (!navbar || !toggle || !menu || !overlay) return;
+
+  // ---------------------------------------------------------------
+  // Add "Verify Account" and "Log Out" links to every page's navbar
+  // automatically. Done here in JS (rather than editing every single
+  // HTML page) since each page currently has its own copy-pasted navbar
+  // markup instead of one shared component.
+  // ---------------------------------------------------------------
+  // Swap the plain-text "VERA" logo for the actual cat logo supplied in the
+  // UI team's prototype, on every page, without editing each page's HTML.
+  var logoEl = navbar.querySelector('.navbar__logo-img');
+  if (logoEl && logoEl.tagName !== 'IMG') {
+    var logoImg = document.createElement('img');
+    logoImg.src = 'cat.png';
+    logoImg.alt = 'VERA';
+    logoImg.style.height = '38px';
+    logoImg.style.width = 'auto';
+    logoImg.style.display = 'block';
+    logoEl.replaceWith(logoImg);
+  }
+
+  var linksList = menu.querySelector('.navbar__links');
+  if (linksList && !document.getElementById('logoutLink')) {
+    var verifyLi = document.createElement('li');
+    verifyLi.innerHTML = '<a href="verification.html" class="navbar__link">Verify Account</a>';
+    linksList.appendChild(verifyLi);
+
+    var logoutLi = document.createElement('li');
+    logoutLi.innerHTML = '<a href="#" class="navbar__link" id="logoutLink">Log Out</a>';
+    linksList.appendChild(logoutLi);
+
+    document.getElementById('logoutLink').addEventListener('click', function (e) {
+      e.preventDefault();
+      localStorage.removeItem('veraToken');
+      localStorage.removeItem('veraCurrentUser');
+      window.location.href = 'login.html';
+    });
+  }
+
+  // Captured AFTER the injection above, so the new Verify Account / Log Out
+  // links are included in close-on-click and active-state handling below.
+  var links = menu.querySelectorAll('.navbar__link');
 
   // ---------------------------------------------------------------
   // Mobile menu open/close
