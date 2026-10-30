@@ -1,17 +1,19 @@
+@import url("theme.css");
 /* Brand colours and reusable design tokens */
 :root {
-  --cream:#ffebc9;
-  --sage:#e6e4a7;
-  --sage-deep:#cbd580;
-  --peach:#f7cdb5;
-  --pink:#f7b4ad;
-  --pink-strong:#e78c92;
-  --brown:#6d3b17;
-  --dark:#351c0b;
-  --muted:#8e7259;
-  --white:#fff9e8;
+  /* Colours now come from theme.css (fallbacks keep this file working on its own). */
+  --cream:var(--vera-cream,#feeac7);
+  --sage:var(--vera-sage,#e7ebc0);
+  --sage-deep:var(--vera-sage-deep,#cad182);
+  --peach:var(--vera-peach,#f7cdb5);
+  --pink:var(--vera-pink,#f7b1b0);
+  --pink-strong:#e78c92;              /* backgrounds only - use --vera-rose for text */
+  --brown:var(--vera-brown,#724319);
+  --dark:var(--vera-ink,#351c0b);
+  --muted:var(--vera-muted,#6b4e37);  /* was #8e7259 (failed contrast) */
+  --white:var(--vera-on-dark,#fff9e8);
   --green:#19a866;
-  --red:#b33f58;
+  --red:var(--vera-danger,#b33f58);
   --shadow:0 5px 0 rgba(65,39,17,.13);
   --glass:rgba(255,249,232,.7)
 }
@@ -35,7 +37,7 @@ button {
   cursor:pointer
 }
 button:focus-visible,input:focus-visible {
-  outline:3px solid #a879e8;
+  outline:3px solid var(--vera-rose,#a33d52);
   outline-offset:3px
 }
 .app-shell {
@@ -219,7 +221,7 @@ button:focus-visible,input:focus-visible {
   line-height:1.55;
   margin:0 auto;
   max-width:720px;
-  color:#80562d;
+  color:var(--muted);
   font-size:clamp(1rem,2vw,1.25rem)
 }
 .about-art {
@@ -301,7 +303,7 @@ button:focus-visible,input:focus-visible {
   margin:10px 0
 }
 .auth-subtitle {
-  color:#8c6747;
+  color:var(--muted);
   text-align:center;
   margin:0 0 24px;
   line-height:1.5
@@ -366,7 +368,7 @@ button:focus-visible,input:focus-visible {
   min-height:52px
 }
 .form-card input::placeholder {
-  color:#b77e79
+  color:#8a5f52
 }
 .form-card .btn-wide {
   margin-top:12px;
@@ -427,7 +429,7 @@ button:focus-visible,input:focus-visible {
   justify-content:center;
   gap:6px;
   background:var(--peach);
-  color:var(--pink-strong)!important;
+  color:var(--vera-rose,#a33d52)!important;
   text-align:center;
   cursor:pointer
 }
@@ -504,7 +506,7 @@ button:focus-visible,input:focus-visible {
   aspect-ratio:800/455;
   max-height:455px;
   min-height:185px;
-  background-image:url('assets/driver-header.jpg');
+  background-image:url('assets/app-header.svg');
   background-size:100% 100%;
   background-position:center;
   background-repeat:no-repeat;
@@ -590,7 +592,7 @@ button:focus-visible,input:focus-visible {
   display:flex;
   align-items:center;
   gap:12px;
-  color:var(--pink-strong)
+  color:var(--vera-rose,#a33d52)
 }
 .request-heading .iconify {
   font-size:2rem
@@ -640,12 +642,12 @@ button:focus-visible,input:focus-visible {
 .map-preview {
   min-height:110px;
   border-radius:8px;
-  background:linear-gradient(135deg,#f2f2ec,#c8e8ed 48%,#7ec8d7);
+  background:linear-gradient(135deg,var(--sage),#f3e3c6 48%,var(--peach));
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  color:#6d9ca2
+  color:var(--brown)
 }
 .map-preview .iconify {
   font-size:2rem
@@ -662,11 +664,11 @@ button:focus-visible,input:focus-visible {
   flex:1
 }
 .btn-accept {
-  background:#3e8748;
+  background:var(--vera-success,#2f7a47);
   color:white
 }
 .btn-decline {
-  background:#a53f55;
+  background:var(--vera-danger,#b33f58);
   color:white
 }
 .success-banner {
@@ -693,7 +695,7 @@ button:focus-visible,input:focus-visible {
 .safety-intro {
   text-align:center;
   line-height:1.55;
-  color:#80562d
+  color:var(--muted)
 }
 .safety-feature {
   display:grid;
@@ -936,7 +938,7 @@ button:focus-visible,input:focus-visible {
 }
 .bot-header small {
   display:block;
-  color:#725234;
+  color:var(--muted);
   margin-top:3px
 }
 .online-dot {
@@ -1042,7 +1044,7 @@ button:focus-visible,input:focus-visible {
   flex:1;
   border:0;
   background:transparent;
-  color:#8e5632;
+  color:var(--brown);
   font-size:.72rem;
   font-weight:700;
   padding:7px 2px;
@@ -1334,10 +1336,10 @@ button:focus-visible,input:focus-visible {
 
 
 /* Additional passenger home and booking screens, styled to match the VERA palette. */
-.passenger-banner { background-image: url('assets/driver-header-clean.jpg'); background-size: 100% 100%; background-position: center; }
+.passenger-banner { background-image: url('assets/app-header.svg'); background-size: 100% 100%; background-position: center; }
 .passenger-welcome { background: rgba(255,249,232,.76); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.72); }
 .passenger-welcome h1, .booking-title { color: var(--brown); font-size: clamp(1.7rem,4vw,2.4rem); line-height: 1.15; margin: 6px 0 12px; }
-.eyebrow { letter-spacing: .13em; font-size: .78rem; font-weight: 800; color: var(--pink-strong); }
+.eyebrow { letter-spacing: .13em; font-size: .78rem; font-weight: 800; color: var(--vera-rose,#a33d52); }
 .trip-row { display:flex; align-items:center; gap:12px; padding:15px 0; border-bottom:1px solid rgba(109,59,23,.13); }
 .trip-row:last-child { border-bottom:0; }
 .trip-row > div { flex:1; min-width:0; }
@@ -1364,7 +1366,7 @@ button:focus-visible,input:focus-visible {
   height: auto;
   min-height: 0;
   max-height: 455px;
-  background-image: url('assets/driver-header-clean.jpg');
+  background-image: url('assets/app-header.svg');
   background-size: 100% 100%;
   background-position: center;
   overflow: hidden;
@@ -1818,7 +1820,7 @@ body.passenger-mode .banner-earnings-amount {
   min-height: clamp(230px, 37vw, 390px);
   padding: clamp(18px, 4vw, 36px);
   color: var(--dark);
-  background-image: url('assets/driver-header-clean.jpg');
+  background-image: url('assets/app-header.svg');
   background-size: cover;
   background-position: center;
   border-radius: 0 0 24px 24px;
@@ -1985,3 +1987,30 @@ body.passenger-mode #screen-menu .passenger-menu-content { padding-top: 26px; }
 /* Keep each role icon directly beside its banner label. */
 .screen .banner-earnings-title { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
 .screen .banner-earnings-icon { margin-right: 0; flex: 0 0 auto; }
+
+
+
+/* =========================================================
+   VERA THEME REFRESH (2026) - visual polish only.
+   Colours come from theme.css. Layout, content and JS hooks unchanged.
+========================================================= */
+
+/* Header banner: new illustration (assets/app-header.svg). The old
+   assets/driver-header*.jpg files were missing, which left the white
+   "Welcome back" text invisible on the cream page. */
+.screen .banner-welcome { text-shadow: 0 2px 10px rgba(60, 25, 14, .35); }
+
+/* Cards: a soft edge and shadow so they lift off the cream page */
+.content-card {
+  border: 1px solid rgba(114, 67, 25, .12);
+  box-shadow: var(--vera-shadow-sm, 0 4px 14px rgba(114, 67, 25, .10));
+}
+.passenger-welcome { background: var(--vera-surface, #fffdf8); }
+
+/* Buttons: readable text and a clear hover */
+.btn-primary:hover { filter: brightness(.92); }
+.btn-pink { color: var(--vera-brown-deep, #4a2812); }
+
+/* Show the cat logo in its true colours on the new banner
+   (the "screen" blend washed out its outline on a light background). */
+.screen .vera-header-logo { mix-blend-mode: normal; }

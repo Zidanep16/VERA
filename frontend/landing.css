@@ -1,3 +1,4 @@
+@import url("theme.css");
 /* VERA public landing page (index.html). Extracted from the UI prototype's landing page.
    Self-contained: does not depend on prototype.css or navbar.css. */
 
@@ -9,16 +10,17 @@
    Brown  #724319
 ========================== */
 
+/* Colours now come from theme.css (fallbacks keep this file working on its own). */
 :root {
-    --green: #CAD182;
-    --pink: #F7B1B0;
-    --cream: #FEEAC7;
-    --brown: #724319;
-    --white: #fffdf8;
-    --dark-green: #7e8e39;
-    --glass: rgba(255, 255, 255, 0.34);
-    --glass-border: rgba(255, 255, 255, 0.65);
-    --shadow: 0 12px 30px rgba(114, 67, 25, 0.14);
+    --green: var(--vera-green, #CAD182);
+    --pink: var(--vera-pink, #F7B1B0);
+    --cream: var(--vera-cream, #FEEAC7);
+    --brown: var(--vera-brown, #724319);
+    --white: var(--vera-surface, #fffdf8);
+    --dark-green: var(--vera-olive, #5F6A22);
+    --glass: rgba(255, 253, 248, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.75);
+    --shadow: var(--vera-shadow, 0 12px 30px rgba(114, 67, 25, 0.12));
 }
 
 * {
@@ -1086,3 +1088,140 @@ a:focus-visible, button:focus-visible {
   outline: 3px solid var(--brown);
   outline-offset: 3px;
 }
+
+
+/* =========================================================
+   VERA THEME REFRESH (2026) - visual polish only.
+   Same brand colours, more contrast and depth. Colours come
+   from theme.css. Layout, content and JS hooks are unchanged.
+========================================================= */
+
+body { color: var(--vera-brown-deep, #4A2812); }
+
+/* Navigation: lighter glass so it lifts off the cream page */
+.navbar {
+    background: rgba(255, 253, 248, 0.82);
+    border: 1px solid var(--vera-border);
+    box-shadow: var(--vera-shadow-sm);
+}
+.logo { color: var(--brown); }
+.nav-links a:hover { background: rgba(247, 177, 176, 0.45); color: var(--vera-brown-deep); }
+
+/* Buttons: consistent, readable, visible focus ring */
+.btn-primary { background: var(--brown); color: var(--vera-on-dark); }
+.btn-primary:hover { background: var(--vera-brown-deep); }
+.btn-secondary { background: var(--pink); color: var(--vera-brown-deep); }
+.btn-secondary:hover { background: #F49C9C; }
+.btn-outline { background: var(--vera-surface); border: 2px solid rgba(114, 67, 25, 0.28); color: var(--brown); }
+.btn:focus-visible, .carousel-btn:focus-visible, .dot:focus-visible, .nav-links a:focus-visible {
+    outline: none;
+    box-shadow: var(--vera-focus);
+}
+
+/* Hero */
+.hero > p:first-child strong { color: var(--vera-rose); letter-spacing: .14em; font-size: .85rem; }
+.hero h1 { color: var(--brown); }
+.hero h1 span { color: var(--vera-olive); }
+.hero-subtitle { color: var(--vera-muted); }
+
+/* Carousel: caption sits BELOW the picture so it never covers the illustration */
+.carousel {
+    background: var(--vera-surface);
+    border: 1px solid var(--vera-border);
+    box-shadow: var(--vera-shadow);
+}
+.slide { aspect-ratio: auto; display: flex; flex-direction: column; background: var(--vera-surface); }
+.slide img { aspect-ratio: 2 / 1; height: auto; flex: 0 0 auto; }
+.slide-overlay {
+    position: static;
+    padding: 16px 22px 34px;
+    border: 0;
+    border-radius: 0;
+    background: var(--vera-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.slide-overlay h3 { color: var(--brown); }
+.slide-overlay p { color: var(--vera-muted); }
+.carousel-btn {
+    top: 0;
+    transform: translateY(-50%);
+    margin-top: 25%;  /* % of carousel width = middle of the 2:1 picture */
+    background: rgba(255, 253, 248, 0.9);
+    border: 1px solid var(--vera-border);
+    box-shadow: var(--vera-shadow-sm);
+}
+.carousel-btn:hover { background: var(--pink); }
+.dots { bottom: 14px; }
+.dot { background: rgba(114, 67, 25, 0.22); }
+.dot.active { background: var(--brown); }
+
+@media (max-width: 650px) {
+    .slide img { aspect-ratio: 4 / 3; }
+    .carousel-btn { margin-top: 37.5%; }
+    .slide-overlay { padding: 12px 14px 28px; }
+    .dots { bottom: 10px; }
+}
+@media (max-width: 400px) {
+    .slide img { aspect-ratio: 1 / 1; }
+    .carousel-btn { margin-top: 50%; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+    .slide img { aspect-ratio: 16 / 6; }
+    .carousel-btn { margin-top: 18.75%; }
+}
+
+/* Dividers: a soft brown hairline instead of an invisible white one */
+.glass-divider { background: rgba(114, 67, 25, 0.10); box-shadow: none; height: 1px; }
+
+.section-heading h2 { color: var(--brown); letter-spacing: .01em; }
+.section-heading p { color: var(--vera-muted); }
+
+/* Cards: white surfaces on the cream page (was cream-on-cream) */
+.about-card, .feature-card {
+    background: var(--vera-surface);
+    border: 1px solid var(--vera-border);
+    box-shadow: var(--vera-shadow);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.about-image { aspect-ratio: 5 / 3; height: auto; object-fit: cover; background: var(--vera-surface-soft); }
+.about-text p { color: var(--vera-ink); }
+.mini-point {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--vera-sage);
+    color: var(--vera-brown-deep);
+}
+.feature-card:hover { background: #FFF1EE; border-color: rgba(247, 177, 176, 0.9); }
+.feature-card h3 { color: var(--brown); }
+.feature-card p { color: var(--vera-muted); }
+.feature-icon { background: rgba(247, 177, 176, 0.45); color: var(--vera-rose); }
+
+/* Line icons (replace emojis so they look the same on every device) */
+.vi { width: 1.15em; height: 1.15em; flex: 0 0 auto; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.18em; }
+.feature-icon .vi { width: 26px; height: 26px; }
+.mini-point .vi { color: var(--vera-olive); }
+.role-card h3 .vi { width: 1em; height: 1em; color: var(--vera-rose); margin-right: 4px; }
+.role-card.driver h3 .vi { color: var(--vera-olive); }
+
+/* How it works */
+.step h3 { color: var(--brown); }
+.step p { color: var(--vera-muted); }
+.step-number { background: var(--brown); color: var(--vera-on-dark); box-shadow: 0 0 0 6px rgba(247, 177, 176, 0.45); }
+
+/* Passenger / driver cards: clearer tints with readable text */
+.role-card { backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid var(--vera-border); }
+.role-card.passenger { background: #FCDCD6; }
+.role-card.driver { background: var(--vera-sage); }
+.role-card h3 { color: var(--brown); }
+.role-card p, .role-card li { color: var(--vera-brown-deep); }
+.role-alt a { color: var(--vera-rose); }
+
+/* Footer */
+footer { background: var(--vera-brown-deep); color: var(--vera-on-dark); }
+footer h3 { color: var(--pink); display: flex; align-items: center; gap: 8px; }
+.footer-logo { width: 42px; height: 42px; object-fit: contain; padding: 4px; border-radius: 50%; background: var(--vera-cream); }
+footer a:hover { color: var(--green); }
+.footer-note { color: rgba(255, 249, 232, 0.85); }
