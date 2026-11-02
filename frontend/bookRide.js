@@ -101,15 +101,79 @@
     return 2 * R * Math.asin(Math.sqrt(h));
   }
 
+  // Device location. PCs work out their position from Wi-Fi, which can take
+  // 10+ seconds, so allow 20 s and accept a position up to 2 minutes old.
+  // lastGpsError says why it failed: 'denied', 'unavailable' or 'timeout'.
+  let lastGpsError = null;
   function currentGps() {
     return new Promise((resolve) => {
-      if (!navigator.geolocation) { resolve(null); return; }
+      if (!navigator.geolocation) { lastGpsError = 'unavailable'; resolve(null); return; }
       navigator.geolocation.getCurrentPosition(
-        (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-        () => resolve(null),
-        { timeout: 4000 }
+        (pos) => { lastGpsError = null; resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }); },
+        (err) => {
+          lastGpsError = err && err.code === 1 ? 'denied' : err && err.code === 3 ? 'timeout' : 'unavailable';
+          resolve(null);
+        },
+        { enableHighAccuracy: false, timeout: 20000, maximumAge: 120000 }
       );
     });
+  }
+
+  function gpsErrorMessage() {
+    if (lastGpsError === 'denied') {
+      return 'Location access is blocked for this site. Allow it in your browser settings, or type your pickup address.';
+    }
+    if (lastGpsError === 'timeout') {
+      return "Your device took too long to find its location. Try again, or type your pickup address.";
+    }
+    return "Your device couldn't find its location (on a PC, check that Windows location services are on). Type your pickup address instead.";
+  }
+
+  // Turns a GPS point into a street address the driver can find
+  // (OpenStreetMap reverse lookup, no API key). Null if it can't.
+  async function reverseGeocode(point, attempt = 1) {
+    try {
+      const url = 'https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&addressdetails=1&accept-language=en'
+        + '&lat=' + point.lat + '&lon=' + point.lng;
+      const r = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      if (!r.ok) {
+        // OpenStreetMap allows about one request per second; wait and try once more
+        if (attempt === 1) { await new Promise((ok) => setTimeout(ok, 1500)); return reverseGeocode(point, 2); }
+        return null;
+      }
+      const data = await r.json();
+      const a = data.address || {};
+      const street = [a.house_number, a.road || a.pedestrian || a.footway].filter(Boolean).join(' ');
+      const area = a.suburb || a.neighbourhood || a.quarter || a.village || a.town || '';
+      const city = a.city || a.town || a.municipality || '';
+      const parts = [street, area, city].filter(Boolean)
+        .filter((p, i, all) => all.indexOf(p) === i);       // drop repeats such as town = area
+      if (parts.length) return parts.join(', ');
+      return data.display_name ? data.display_name.split(',').slice(0, 3).join(',').trim() : null;
+    } catch (e) { return null; }
+  }
+
+  // "Current location": find the device's position once, turn it into a street
+  // address and put that address in the pickup box, so the passenger (and later
+  // the driver) sees a real place. The exact GPS point is kept for the booking.
+  const CURRENT_LOCATION = /^(current location|my location)$/i;
+  let gpsPickup = null; // { text, lat, lng } - text = what is shown in the pickup box
+  async function resolveCurrentLocation() {
+    const feedback = document.getElementById('booking-feedback');
+    if (feedback) feedback.textContent = 'Finding your location...';
+    const point = await currentGps();
+    if (!point) {
+      gpsPickup = null;
+      if (feedback) feedback.textContent = gpsErrorMessage();
+      return null;
+    }
+    const address = await reverseGeocode(point);
+    if (address) pickupInput.value = address;
+    gpsPickup = { text: pickupInput.value.trim(), lat: point.lat, lng: point.lng };
+    if (feedback) {
+      feedback.textContent = address ? '' : "Location found, but we couldn't name the street. Your exact position will be sent to the driver.";
+    }
+    return gpsPickup;
   }
 
   // Looks up both addresses (cached while the text is unchanged).
@@ -120,11 +184,19 @@
     if (route && route.key === key) return route;
     if (!pickupText || !destText) return null;
 
-    // "Current location" uses the phone's GPS directly; anything else is looked up
-    // on OpenStreetMap, with GPS as a fallback if the address can't be found.
-    const wantsGps = /^(current location|my location)$/i.test(pickupText);
-    let pickup = wantsGps ? await currentGps() : await geocode(pickupText);
-    if (!pickup && !wantsGps) pickup = await currentGps();
+    // A pickup that came from "Current location" uses its saved GPS point;
+    // anything typed is looked up on OpenStreetMap.
+    let pickup = null;
+    if (gpsPickup && gpsPickup.text === pickupText) {
+      pickup = { lat: gpsPickup.lat, lng: gpsPickup.lng };
+    } else if (CURRENT_LOCATION.test(pickupText)) {
+      const fix = await resolveCurrentLocation();
+      if (fix) return ensureRoute();              // the box now holds the street address
+      route = null;                               // no position: nothing cached, so a retry asks again
+      return { key, pickup: null, dropoff: await geocode(destText), km: null, mins: null };
+    } else {
+      pickup = await geocode(pickupText);
+    }
     const dropoff = await geocode(destText);
     route = { key, pickup, dropoff, km: null, mins: null };
     if (pickup && dropoff) {
@@ -162,6 +234,8 @@
   // Typing updates the quick estimate; leaving a field (change) does the real lookup.
   [pickupInput, destinationInput, rideTypeSelect].forEach((el) => el.addEventListener('input', updateBookingEstimate));
   [pickupInput, destinationInput].forEach((el) => el.addEventListener('change', async () => {
+    // Choosing "Current location" looks the address up straight away, even before a destination
+    if (el === pickupInput && CURRENT_LOCATION.test(pickupInput.value.trim())) await resolveCurrentLocation();
     await ensureRoute();
     updateBookingEstimate();
   }));
@@ -209,7 +283,9 @@
       }
       // The pickup point must be real too. Never fall back to the drop-off location.
       if (!found.pickup) {
-        throw new Error("We couldn't find your pickup location. Enter a fuller pickup address or allow location access in your browser.");
+        throw new Error(CURRENT_LOCATION.test(pickupInput.value.trim())
+          ? gpsErrorMessage()
+          : "We couldn't find that pickup address. Try a fuller address (e.g. 'Umhlanga Ridge, Umhlanga'), or choose Current location.");
       }
       const pickupPoint = found.pickup;
       feedback.textContent = 'Confirming your booking...';
@@ -219,10 +295,9 @@
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({
           passengerId: me.id,
-          // For "Current location", save the GPS point so the driver sees where to go
-          pickupAddress: /^(current location|my location)$/i.test(estimate.pickup)
-            ? `Current location (${pickupPoint.lat.toFixed(5)}, ${pickupPoint.lng.toFixed(5)})`
-            : estimate.pickup,
+          // Street address from the pickup box ("Current location" has been replaced by the
+          // real address); the exact point is sent as pickupLatitude/pickupLongitude.
+          pickupAddress: estimate.pickup,
           pickupLatitude: pickupPoint.lat,
           pickupLongitude: pickupPoint.lng,
           dropoffAddress: estimate.destination,
