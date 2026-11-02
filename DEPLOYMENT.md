@@ -1,6 +1,6 @@
 # VERA - deployment settings (Railway backend + Vercel frontend)
 
-Status: configuration prepared, NOT yet deployed or tested. Do not treat any step as proven until you have tested it.
+Status: **deployed.** Frontend: https://vera-frontend-eta.vercel.app (Vercel, built from the `deploy-prep` branch). Backend API: https://vera-production-a7b1.up.railway.app (Railway), with a Railway MySQL database.
 
 ## Backend on Railway
 Service settings: Root Directory = `backend`. Java 21 (set in pom.xml).

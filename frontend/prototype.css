@@ -2014,3 +2014,13 @@ body.passenger-mode #screen-menu .passenger-menu-content { padding-top: 26px; }
 /* Show the cat logo in its true colours on the new banner
    (the "screen" blend washed out its outline on a light background). */
 .screen .vera-header-logo { mix-blend-mode: normal; }
+
+/* ===== Printable reports (earnings, receipts, admin) ===== */
+.vera-print-btn{display:inline-flex;align-items:center;gap:6px;margin:6px 0 10px;padding:8px 14px;border:1px solid var(--vera-brown,#724319);border-radius:999px;background:var(--vera-surface,#fffdf8);color:var(--vera-brown-deep,#4a2812);font:600 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.vera-print-btn:hover,.vera-print-btn:focus-visible{background:var(--vera-cream,#feeac7)}
+@media print{
+  .vera-print-btn,nav,.bottom-nav,.app-nav,.vera-navbar,.navbar,.chatbot-floating-button,.banner-profile,.logout-btn,button{display:none !important}
+  body,.screen,.dashboard-screen{background:#fff !important;color:#000 !important;box-shadow:none !important}
+  .content-card{border:1px solid #999 !important;box-shadow:none !important;break-inside:avoid}
+  a{color:#000 !important;text-decoration:none !important}
+}

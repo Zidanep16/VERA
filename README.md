@@ -3,10 +3,12 @@
 Female-focused ride-hailing website - final-year BSc IT project.
 Spring Boot + JWT + MySQL backend, plain HTML/CSS/JavaScript frontend (Leaflet / OpenStreetMap maps).
 
+**Live site:** https://vera-frontend-eta.vercel.app (frontend on Vercel, API and MySQL on Railway - see `DEPLOYMENT.md`).
+
 ```
 backend/    Spring Boot API         -> backend/README.md   (setup, secrets, rules, endpoints)
 frontend/   HTML/CSS/JS pages       -> open with VS Code Live Server on port 5500
-database/   MySQL schema + scripts  -> database/README.md  (which script to run, in what order)
+database/   MySQL schema + scripts  -> database/README.md  (which script to run, in what order; backup.bat / restore.bat)
 components/ legacy shared HTML fragments (not used by the current pages)
 ```
 

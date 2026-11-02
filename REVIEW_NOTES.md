@@ -66,8 +66,8 @@
 
 ## What has NOT been verified
 This revision was edited and checked by reading the code (brace/bracket balance and a Java syntax pass), but:
-* **`mvn test` has not been run** (no Maven Central access where this was prepared) - the new and existing unit tests are unrun.
-  Run `mvn test` in `backend/` (or `.\mvnw.cmd test` on Windows) and fix anything it reports.
+* **Unit tests:** the team ran the 38 unit tests in `backend/` before the move to Railway/Vercel and they passed
+  (`.\mvnw.cmd test` on Windows). Re-run them after any backend change.
 * **No real database test**: migration 002 and `sample_data.sql` have not been executed against MySQL. Test them on a
   copy of your database first (take a dump), then check the printed inconsistent-row report and the final `SELECT`.
 * **No browser test**: the frontend flows (admin page, booking, driver dashboard, tracking) were not run in a browser.

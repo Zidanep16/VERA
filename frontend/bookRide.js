@@ -120,8 +120,11 @@
     if (route && route.key === key) return route;
     if (!pickupText || !destText) return null;
 
-    let pickup = await geocode(pickupText);
-    if (!pickup) pickup = await currentGps();      // "Home"/"Work" etc. -> use real GPS
+    // "Current location" uses the phone's GPS directly; anything else is looked up
+    // on OpenStreetMap, with GPS as a fallback if the address can't be found.
+    const wantsGps = /^(current location|my location)$/i.test(pickupText);
+    let pickup = wantsGps ? await currentGps() : await geocode(pickupText);
+    if (!pickup && !wantsGps) pickup = await currentGps();
     const dropoff = await geocode(destText);
     route = { key, pickup, dropoff, km: null, mins: null };
     if (pickup && dropoff) {
@@ -216,7 +219,10 @@
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({
           passengerId: me.id,
-          pickupAddress: estimate.pickup,
+          // For "Current location", save the GPS point so the driver sees where to go
+          pickupAddress: /^(current location|my location)$/i.test(estimate.pickup)
+            ? `Current location (${pickupPoint.lat.toFixed(5)}, ${pickupPoint.lng.toFixed(5)})`
+            : estimate.pickup,
           pickupLatitude: pickupPoint.lat,
           pickupLongitude: pickupPoint.lng,
           dropoffAddress: estimate.destination,
