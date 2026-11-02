@@ -1225,3 +1225,7 @@ footer h3 { color: var(--pink); display: flex; align-items: center; gap: 8px; }
 .footer-logo { width: 42px; height: 42px; object-fit: contain; padding: 4px; border-radius: 50%; background: var(--vera-cream); }
 footer a:hover { color: var(--green); }
 .footer-note { color: rgba(255, 249, 232, 0.85); }
+
+/* ===== Photo slides (team-supplied photos) ===== */
+/* Square photo of a woman beside a car: keep her in frame on wide crops */
+.slide img.photo-low { object-position: 50% 78%; }
