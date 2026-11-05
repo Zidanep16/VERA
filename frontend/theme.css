@@ -1,0 +1,43 @@
+/* ============================================================
+   VERA shared theme - the ONE place for brand colours.
+   Load this BEFORE landing.css / prototype.css / navbar.css.
+
+   Brand colours (unchanged):  cream #FEEAC7 · pink #F7B1B0 · green #CAD182 · brown #724319
+   Added for contrast: deeper brown, rose and olive shades used for text and buttons.
+   Every text/background pair below meets WCAG AA (4.5:1) for normal text.
+   ============================================================ */
+:root {
+  /* Brand */
+  --vera-cream:        #FEEAC7;  /* page background */
+  --vera-pink:         #F7B1B0;  /* soft accents, secondary buttons (brown text 4.7:1) */
+  --vera-green:        #CAD182;  /* soft accents (brown text 5.1:1) */
+  --vera-brown:        #724319;  /* headings, primary buttons (on cream 7.0:1) */
+
+  /* Surfaces */
+  --vera-surface:      #FFFDF8;  /* cards that need to stand out from the cream page */
+  --vera-surface-soft: #FFF6E6;  /* quieter cards / alternating sections */
+  --vera-peach:        #F7CDB5;  /* passenger tint, inputs */
+  --vera-sage:         #E7EBC0;  /* driver tint, content cards */
+  --vera-sage-deep:    #CAD182;
+
+  /* Text */
+  --vera-ink:          #351C0B;  /* body text (on surface 15.6:1) */
+  --vera-brown-deep:   #4A2812;  /* strong text, outlines (on cream 11.1:1) */
+  --vera-muted:        #6B4E37;  /* secondary text (on soft surface 7.1:1) - was #8E7259 (3.8:1) */
+
+  /* Accents */
+  --vera-rose:         #A33D52;  /* accent text, eyebrows (on cream 5.3:1) - was #E78C92 (2.1:1) */
+  --vera-rose-btn:     #B4465C;  /* filled accent buttons with light text (5.0:1) */
+  --vera-olive:        #5F6A22;  /* green accent text (on cream 5.0:1) - was #7E8E39 (3.1:1) */
+  --vera-on-dark:      #FFF9E8;  /* text on brown / dark areas */
+
+  /* Status */
+  --vera-success:      #2F7A47;
+  --vera-danger:       #B33F58;
+
+  /* Effects */
+  --vera-border:       rgba(114, 67, 25, .14);
+  --vera-shadow:       0 12px 30px rgba(114, 67, 25, .12);
+  --vera-shadow-sm:    0 4px 14px rgba(114, 67, 25, .10);
+  --vera-focus:        0 0 0 3px rgba(180, 70, 92, .35);
+}

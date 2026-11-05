@@ -1,3 +1,5 @@
+@import url("styles.css");
+
 * {
             margin: 0;
             padding: 0;
@@ -428,12 +430,12 @@
 
         /* VERA FAQ visual alignment */
         :root {
-            --faq-ink: #20242b;
-            --faq-muted: #6f7075;
-            --faq-line: #eadfe2;
-            --faq-accent: #e85d75;
-            --faq-accent-dark: #c9475d;
-            --faq-soft: #fff7f8;
+            --faq-ink: #351c0b;
+            --faq-muted: #8e7259;
+            --faq-line: #e6d4b0;
+            --faq-accent: #e78c92;
+            --faq-accent-dark: #b33f58;
+            --faq-soft: #ffebc9;
         }
 
         body {
@@ -544,4 +546,14 @@
             body { padding: 0.6rem; }
             .app-container { margin: calc(var(--nav-height-mobile) + 0.6rem) auto 0.6rem; }
             .faq-categories { grid-template-columns: 1fr; }
+        }
+
+        html body {
+            background: var(--deep-green) !important;
+        }
+
+        html body .app-container,
+        html body .app-container * {
+            background-color: var(--brown) !important;
+            background-image: none !important;
         }

@@ -1,0 +1,48 @@
+# ---------- Secrets / local configuration (NEVER commit) ----------
+.env
+.env.*
+!*.example
+backend/src/main/resources/application-local.properties
+backend/src/main/resources/application-*.properties
+!backend/src/main/resources/application-local.properties.example
+**/application-local.properties
+# Any properties file that might hold real credentials
+application-dev.properties
+application-prod.properties
+
+# ---------- Uploaded identity documents (real people's ID photos + selfies) ----------
+backend/uploads/
+**/uploads/
+uploads/
+
+# ---------- Build output ----------
+backend/target/
+**/target/
+*.class
+*.jar
+*.war
+build/
+dist/
+node_modules/
+
+# ---------- IDE / editor files ----------
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.factorypath
+
+# ---------- Archives (old nested project copies, exports) ----------
+*.zip
+
+# ---------- Logs / OS files ----------
+*.log
+.DS_Store
+Thumbs.db
+
+# ---------- Database backups made by database/backup.bat (contain personal data) ----------
+database/backups/

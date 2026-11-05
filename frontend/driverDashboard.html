@@ -1,510 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vera · driver dashboard</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="navbar.css">
-    <link rel="stylesheet" href="footer.css">
-    <style>
-        /* Keep dashboard-specific styles inline or move to driver.css */
-        body {
-            background: #f4f0fa;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 1.5rem;
-        }
-
-        .dashboard {
-            max-width: 1300px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 2.5rem;
-            padding: 2rem 2rem 2.5rem;
-            box-shadow: 0 20px 40px rgba(120, 80, 150, 0.15), 0 6px 12px rgba(0, 0, 0, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            transition: all 0.2s ease;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 2.2rem;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .logo-icon {
-            background: #9f7bcb;
-            color: white;
-            width: 48px;
-            height: 48px;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            box-shadow: 0 6px 12px rgba(159, 123, 203, 0.25);
-        }
-
-        .logo-text {
-            font-size: 1.9rem;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-            color: #2b1a3a;
-        }
-        .logo-text span {
-            color: #9f7bcb;
-            font-weight: 700;
-        }
-
-        .driver-badge {
-            background: #e7ddf5;
-            padding: 0.5rem 1.4rem;
-            border-radius: 60px;
-            font-weight: 500;
-            color: #3f2a5a;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            border: 1px solid #d5c3ea;
-        }
-        .driver-badge i {
-            color: #7b5ca8;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1.2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 1.2rem 1.2rem 1rem;
-            border-radius: 1.8rem;
-            box-shadow: 0 8px 20px rgba(90, 60, 120, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            transition: 0.2s;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(120, 80, 170, 0.08);
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #7b6b8c;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .stat-value {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #1e112b;
-            margin-top: 0.3rem;
-        }
-
-        .stat-sub {
-            font-size: 0.85rem;
-            color: #6b5a7c;
-            margin-top: 0.15rem;
-        }
-
-        .main-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 1.8rem;
-            margin-bottom: 2.5rem;
-        }
-
-        @media (max-width: 800px) {
-            .main-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .ride-panel {
-            background: white;
-            border-radius: 2rem;
-            padding: 1.5rem 1.5rem 1.2rem;
-            box-shadow: 0 8px 20px rgba(90, 60, 120, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-        }
-
-        .panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.2rem;
-        }
-
-        .panel-header h3 {
-            font-weight: 600;
-            color: #271a36;
-            font-size: 1.2rem;
-        }
-
-        .panel-header i {
-            color: #9f7bcb;
-            background: #f0e8fa;
-            padding: 0.4rem 0.7rem;
-            border-radius: 30px;
-            font-size: 0.8rem;
-        }
-
-        .ride-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.9rem 0.2rem;
-            border-bottom: 1px solid #f0ebf5;
-        }
-
-        .ride-item:last-child {
-            border-bottom: none;
-        }
-
-        .ride-info {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .ride-name {
-            font-weight: 600;
-            color: #1a0f26;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .ride-name i {
-            color: #b494d6;
-            font-size: 0.9rem;
-        }
-
-        .ride-detail {
-            font-size: 0.8rem;
-            color: #6e5a7e;
-            display: flex;
-            gap: 0.8rem;
-            margin-top: 0.1rem;
-            flex-wrap: wrap;
-        }
-
-        .ride-status {
-            background: #e2d7ee;
-            padding: 0.25rem 0.9rem;
-            border-radius: 40px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: #3f2a56;
-            letter-spacing: 0.3px;
-        }
-
-        .status-active {
-            background: #d5e6d5;
-            color: #1d5a2b;
-        }
-
-        .status-completed {
-            background: #e6e0f0;
-            color: #4d3568;
-        }
-
-        .ride-time {
-            font-size: 0.7rem;
-            color: #88779b;
-        }
-
-        .actions-panel {
-            background: white;
-            border-radius: 2rem;
-            padding: 1.5rem 1.5rem 1.8rem;
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 8px 20px rgba(90, 60, 120, 0.04);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .actions-panel h3 {
-            font-weight: 600;
-            color: #271a36;
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-        }
-
-        .action-btn {
-            background: #f6f1fd;
-            border: none;
-            padding: 1rem 1rem;
-            border-radius: 1.5rem;
-            margin-bottom: 0.8rem;
-            font-weight: 500;
-            color: #2b1a3a;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            transition: 0.15s;
-            cursor: pointer;
-            border: 1px solid transparent;
-            font-size: 0.95rem;
-        }
-
-        .action-btn i {
-            width: 1.8rem;
-            color: #8b6daf;
-            font-size: 1.2rem;
-        }
-
-        .action-btn:hover {
-            background: #ede4fc;
-            border-color: #c7b1e3;
-            transform: scale(0.98);
-        }
-
-        .action-btn.primary {
-            background: #9f7bcb;
-            color: white;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(159, 123, 203, 0.25);
-        }
-
-        .action-btn.primary i {
-            color: white;
-        }
-
-        .action-btn.primary:hover {
-            background: #8b68b8;
-        }
-
-        .female-badge {
-            background: #f0e8fa;
-            border-radius: 40px;
-            padding: 0.2rem 0.9rem;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: #6e4b8f;
-            display: inline-block;
-            margin-left: 0.3rem;
-        }
-
-        .footer-note {
-            margin-top: 1.8rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.8rem;
-            color: #6a5a7a;
-            border-top: 1px solid #e7def2;
-            padding-top: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-note i {
-            color: #b494d6;
-            margin: 0 0.2rem;
-        }
-
-        .footer-note .safe {
-            background: #f0e8fa;
-            padding: 0.2rem 1rem;
-            border-radius: 60px;
-            font-weight: 500;
-        }
-
-        @media (max-width: 550px) {
-            .dashboard {
-                padding: 1.5rem 1rem;
-            }
-            .stat-value {
-                font-size: 1.6rem;
-            }
-        }
-    </style>
-    <script src="auth-guard.js"></script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Driver Home</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
+  <script src="auth-guard.js"></script>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar" id="navbar">
-        <div class="navbar__inner">
-            <a href="index.html" class="navbar__logo">
-                <span class="navbar__logo-img" style="font-weight:700; font-size:1.6rem; color:var(--violet);">VERA</span>
-            </a>
-            
-            <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar__bar"></span>
-                <span class="navbar__bar"></span>
-                <span class="navbar__bar"></span>
-            </button>
+  <div class="app-shell" data-app="VERA">
 
-            <div class="navbar__nav" id="navMenu">
-                <ul class="navbar__links">
-                    <li><a href="index.html" class="navbar__link">Home</a></li>
-                    <li><a href="driverDashboard.html" class="navbar__link is-active">Dashboard</a></li>
-                    <li><a href="bookRide.html" class="navbar__link">Book Ride</a></li>
-                    <li><a href="faq.html" class="navbar__link">FAQ</a></li>
-                    <li><a href="safety.html" class="navbar__link">Safety</a></li>
-                </ul>
-            </div>
-            <a href="driverProfile.html" class="navbar__profile" aria-label="Profile" title="Profile">
-                <svg class="navbar__profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <circle cx="12" cy="8" r="4"></circle>
-                    <path d="M4 21a8 8 0 0 1 16 0"></path>
-                </svg>
-            </a>
+    <section aria-label="Driver home" class="screen dashboard-screen active" id="screen-home">
+      <header aria-label="Dashboard summary" class="driver-banner driver-home-banner">
+        <img alt="VERA cat logo" class="vera-header-logo" src="cat.png"/>
+        <!-- Earnings is REAL here (not the prototype's fake R67.00) - it's
+             computed by summing finalPrice on this driver's completed rides
+             from GET /api/rides/driver/{id}, same data source as the Ride
+             History section below. -->
+        <button aria-label="Daily earnings" class="banner-earnings" id="bannerEarningsBtn" type="button">
+          <span class="banner-earnings-title">
+            <span class="iconify banner-earnings-icon" data-icon="mdi:cash-multiple" aria-hidden="true"></span>
+            <span class="banner-earnings-text">Today's earnings</span>
+          </span>
+          <span class="banner-earnings-amount" id="driverDailyEarnings">R0.00</span>
+        </button>
+        <div aria-live="polite" class="banner-welcome">
+          <span>Welcome back,</span>
+          <strong class="banner-driver-name" id="driverWelcomeName">...</strong>
         </div>
+        <a aria-label="Open your profile" class="banner-profile-link" href="driverProfile.html">
+          <span class="banner-profile-initials" id="driverInitials">?</span>
+        </a>
+      </header>
+
+      <main class="dashboard-content">
+
+        <!-- ============================================================
+             Driver Status - read-only here. The Online/Offline toggle now
+             lives on the Profile screen (driverProfile.html), matching the
+             prototype. GPS tracking still runs on this page while ONLINE.
+             ============================================================ -->
+        <section class="content-card driver-only">
+          <h2><span class="iconify" data-icon="mdi:car"></span> Driver Status</h2>
+          <p class="muted" id="current-status">Current status: ...</p>
+          <a class="btn btn-soft btn-wide" href="driverProfile.html">Change status in Profile</a>
+          <p class="muted" id="driverProfileWarning" hidden>No driver profile found yet - complete <a href="DriverSetUp.html">driver signup</a> first.</p>
+        </section>
+
+        <!-- ============================================================
+             Incoming ride request - NOT wired to real data. There is no
+             backend endpoint yet to list pending nearby rides for a
+             driver to accept (that's part of the ride-acceptance flow
+             that still needs to be built, see the handoff notes). Stays
+             hidden rather than showing a fake passenger request.
+             ============================================================ -->
+        <div class="request-card hidden" id="home-request">
+          <div class="request-heading">
+            <span class="iconify" data-icon="mdi:alert-circle"></span>
+            <h2>Incoming Ride Request!</h2>
+          </div>
+          <div class="request-actions">
+            <button class="btn btn-accept" id="accept-ride" type="button">&checkmark; Accept</button>
+            <button class="btn btn-decline" id="decline-ride" type="button">&times; Decline</button>
+          </div>
+        </div>
+        <button class="btn btn-secondary" id="checkRidesBtn" type="button">
+          <span class="iconify" data-icon="mdi:bell-ring-outline"></span> Check for ride requests
+        </button>
+        <!-- Filled by driverDashboard.js: pending requests + the active trip controls -->
+        <p class="muted" id="rideRequestsMsg" aria-live="polite"></p>
+        <div id="rideRequestsPanel"></div>
+
+        <!-- ============================================================
+             Ride History - REAL data from GET /api/rides/driver/{id},
+             grouped client-side by Daily/Weekly/Monthly based on each
+             ride's completedAt timestamp (replaces the prototype's five
+             fake demo rides).
+             ============================================================ -->
+        <section class="content-card">
+          <h2><span class="iconify" data-icon="mdi:car"></span> Ride History</h2>
+          <div class="history-tabs">
+            <button class="history-tab selected" data-history-period="Daily" type="button">Daily</button>
+            <button class="history-tab" data-history-period="Weekly" type="button">Weekly</button>
+            <button class="history-tab" data-history-period="Monthly" type="button">Monthly</button>
+          </div>
+          <p class="muted history-hint" id="historyHint">Showing today's completed rides.</p>
+          <div class="history-dropdown" id="history-dropdown" aria-live="polite"></div>
+        </section>
+      </main>
+    </section>
+
+    <nav aria-label="Main navigation" class="bottom-nav" id="bottom-nav">
+      <button class="nav-item active" type="button" disabled>
+        <span class="iconify" data-icon="mdi:home"></span><span>Home</span>
+      </button>
+      <a class="nav-item" href="menu.html">
+        <span class="iconify" data-icon="mdi:menu"></span><span>Menu</span>
+      </a>
+      <a class="nav-item" href="safety.html">
+        <span class="iconify" data-icon="mdi:shield-check-outline"></span><span>Safety</span>
+      </a>
+      <a class="nav-item" href="driverProfile.html">
+        <span class="iconify" data-icon="mdi:account"></span><span>Profile</span>
+      </a>
+      <button class="nav-item" id="logoutNavBtn" type="button">
+        <span class="iconify" data-icon="mdi:logout"></span><span>Log Out</span>
+      </button>
     </nav>
-    <div class="navbar__overlay" id="navOverlay"></div>
+  </div>
 
-    <div style="padding-top: 76px; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 1.5rem; padding-top: 100px;">
-        <div class="dashboard">
-            <!-- header -->
-            <div class="header">
-                <div class="logo-area">
-                    <div class="logo-icon"><i class="fas fa-car-side"></i></div>
-                    <div class="logo-text">Vera <span>·</span></div>
-                    <span style="font-weight: 300; color: #5b4670; font-size: 1rem; margin-left: -0.2rem;">driver</span>
-                </div>
-                <div class="driver-badge"></div>
-            </div>
-
-            <!-- main grid -->
-            <div class="main-grid">
-                <div class="ride-panel">
-                    <div class="panel-header">
-                        <h3><i class="fas fa-list-ul" style="color: #9f7bcb; margin-right: 0.4rem;"></i> active rides</h3>
-                        <i class="fas fa-rotate-right" style="background: transparent; padding: 0; color: #b494d6;"></i>
-                    </div>
-
-                </div>
-
-                <div class="actions-panel">
-                    <h3><i class="fas fa-bolt" style="color: #9f7bcb;"></i> quick actions</h3>
-                    <button class="action-btn" id="goOnlineBtn"><i class="fas fa-toggle-on"></i> Go online · <span style="font-weight: 300;">available</span></button>
-                    <button class="action-btn" id="newRideBtn"><i class="fas fa-plus-circle"></i> accept next ride</button>
-                    <button class="action-btn primary" id="breakBtn"><i class="fas fa-mug-hot"></i> take a break</button>
-                </div>
-            </div>
-
-            <!-- footer -->
-            <div class="footer-note">
-                <span><i class="fas fa-shield-alt"></i> Vera safety · female only community</span>
-                <span class="safe"><i class="fas fa-venus"></i> 100% female drivers & passengers</span>
-                <span><i class="far fa-calendar-alt"></i> 24 Jul 2026</span>
-            </div>
-        </div>
-    </div>
-
-    <script src="../assets/js/navbar.js"></script>
-    <script>
-        // Dashboard-specific JS
-        (function() {
-            const goOnlineBtn = document.getElementById('goOnlineBtn');
-            const newRideBtn = document.getElementById('newRideBtn');
-            const breakBtn = document.getElementById('breakBtn');
-
-            function updateStatus(button, isOnline) {
-                if (isOnline) {
-                    button.innerHTML = `<i class="fas fa-toggle-on"></i> Go online · <span style="font-weight: 300;">available</span>`;
-                    button.style.background = '#f6f1fd';
-                    button.style.color = '#2b1a3a';
-                } else {
-                    button.innerHTML = `<i class="fas fa-toggle-off"></i> Offline · <span style="font-weight: 300;">paused</span>`;
-                    button.style.background = '#f0e8fa';
-                    button.style.color = '#5b4670';
-                }
-            }
-
-            let online = true; 
-
-            goOnlineBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                online = !online;
-                updateStatus(goOnlineBtn, online);
-                const statusMsg = online ? ' You are now online — ready for female passengers' : '🔴 You are offline. Vera keeps you safe.';
-                showNotification(statusMsg, online);
-            });
-
-            newRideBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                const messages = [
-                    'New ride accepted! Passenger: Emma (female) · 3 min away',
-                    'Ride assigned: Sophia (female) · pickup at 24 Maple St',
-                    'You accepted a ride from Olivia (female) · ETA 5 min'
-                ];
-                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
-                showNotification(randomMsg, true);
-            });
-
-            breakBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                showNotification('☕ Break mode · you will not receive new ride requests', false);
-                if (online) {
-                    online = false;
-                    updateStatus(goOnlineBtn, false);
-                }
-            });
-
-            function showNotification(message, isSuccess) {
-                const oldToast = document.querySelector('.vera-toast');
-                if (oldToast) oldToast.remove();
-
-                const toast = document.createElement('div');
-                toast.className = 'vera-toast';
-                toast.style.position = 'fixed';
-                toast.style.bottom = '2rem';
-                toast.style.left = '50%';
-                toast.style.transform = 'translateX(-50%)';
-                toast.style.background = isSuccess ? '#2b1a3a' : '#4d3568';
-                toast.style.color = '#f4effa';
-                toast.style.padding = '0.9rem 2rem';
-                toast.style.borderRadius = '60px';
-                toast.style.fontWeight = '500';
-                toast.style.boxShadow = '0 12px 32px rgba(40,20,60,0.25)';
-                toast.style.backdropFilter = 'blur(4px)';
-                toast.style.border = '1px solid rgba(255,255,255,0.15)';
-                toast.style.zIndex = '999';
-                toast.style.fontSize = '0.95rem';
-                toast.style.letterSpacing = '0.3px';
-                toast.style.display = 'flex';
-                toast.style.alignItems = 'center';
-                toast.style.gap = '0.8rem';
-                toast.innerHTML = `<i class="fas ${isSuccess ? 'fa-check-circle' : 'fa-info-circle'}" style="color: #d4bef0;"></i> ${message}`;
-                document.body.appendChild(toast);
-
-                setTimeout(() => {
-                    toast.style.opacity = '0';
-                    toast.style.transition = 'opacity 0.3s';
-                    setTimeout(() => toast.remove(), 400);
-                }, 2800);
-            }
-
-            updateStatus(goOnlineBtn, true);
-
-            setTimeout(() => {
-                showNotification('👋 Welcome Sarah · Vera driver community', true);
-            }, 600);
-        })();
-    </script>
-    <script src="chatbot-access.js"></script>
+  <script src="config.js"></script>
+  <script src="driverDashboard.js"></script>
 </body>
 </html>

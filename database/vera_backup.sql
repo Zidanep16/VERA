@@ -1,3 +1,10 @@
+-- ############################################################################
+-- WARNING: this is the FULL schema for a NEW, EMPTY database named `vera`.
+-- It starts every table with DROP TABLE IF EXISTS, so importing it into a
+-- database that already contains your data WILL ERASE that data.
+-- Existing database? Do NOT import this file - use the migration_*.sql scripts
+-- instead (see database/README.md).
+-- ############################################################################
 -- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
 --
 -- Host: localhost    Database: vera_db
@@ -218,7 +225,11 @@ CREATE TABLE `sos_alerts` (
   `resolved` bit(1) NOT NULL,
   `ride_id` varchar(255) DEFAULT NULL,
   `user_id` varchar(255) NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `fk_sos_alerts_user` (`user_id`),
+  KEY `fk_sos_alerts_ride` (`ride_id`),
+  CONSTRAINT `fk_sos_alerts_ride` FOREIGN KEY (`ride_id`) REFERENCES `rides` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_sos_alerts_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -250,9 +261,18 @@ CREATE TABLE `users` (
   `phone` varchar(255) DEFAULT NULL,
   `role` enum('ADMIN','DRIVER','PASSENGER') DEFAULT NULL,
   `updated_at` datetime(6) DEFAULT NULL,
+  `id_document_url` varchar(255) DEFAULT NULL,
+  `selfie_url` varchar(255) DEFAULT NULL,
+  `verification_status` enum('NOT_SUBMITTED','PENDING','VERIFIED','REJECTED') NOT NULL DEFAULT 'NOT_SUBMITTED',
+  `verification_submitted_at` datetime(6) DEFAULT NULL,
+  `verification_reviewed_at` datetime(6) DEFAULT NULL,
+  `verification_reviewed_by` varchar(255) DEFAULT NULL,
+  `verification_rejection_reason` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `UK6dotkott2kjsp8vw4d0m25fb7` (`email`),
-  UNIQUE KEY `UKdu5v5sr43g5bfnji4vb8hg5s3` (`phone`)
+  UNIQUE KEY `UKdu5v5sr43g5bfnji4vb8hg5s3` (`phone`),
+  KEY `fk_users_verification_reviewed_by` (`verification_reviewed_by`),
+  CONSTRAINT `fk_users_verification_reviewed_by` FOREIGN KEY (`verification_reviewed_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 

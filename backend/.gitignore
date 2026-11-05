@@ -4,6 +4,10 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+### Local secrets + uploads (NEVER commit) ###
+src/main/resources/application-local.properties
+uploads/
+
 ### STS ###
 .apt_generated
 .classpath

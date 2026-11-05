@@ -38,6 +38,31 @@ public class User {
     @Column(nullable = false)
     private boolean isFemaleVerified = false;
 
+    // Set once the user uploads their documents via POST /api/users/me/verification.
+    // Null until then. An admin manually reviews these before flipping isVerified -
+    // there is no automated face-matching here, see VerificationController for why.
+    // Name of the stored photo file (inside the private upload folder). Never sent to
+    // clients as JSON - photos are only served through the authenticated
+    // /api/users/{id}/verification/... endpoints.
+    @JsonIgnore
+    private String idDocumentUrl;
+
+    @JsonIgnore
+    private String selfieUrl;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private VerificationStatus verificationStatus = VerificationStatus.NOT_SUBMITTED;
+
+    private LocalDateTime verificationSubmittedAt;
+
+    private LocalDateTime verificationReviewedAt;
+
+    // id of the ADMIN user who approved/rejected the submission
+    private String verificationReviewedBy;
+
+    private String verificationRejectionReason;
+
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
@@ -109,12 +134,81 @@ public class User {
         this.isVerified = verified;
     }
 
+    /**
+     * The ONE eligibility rule for using VERA as a rider or driver: an administrator
+     * must have verified the identity (isVerified) AND confirmed the women-only
+     * eligibility (isFemaleVerified). Every booking / go-online / accept-ride check
+     * calls this method so the two flags can never be checked inconsistently.
+     * (Deliberately not named getX/isX so it is not serialised into JSON responses.)
+     */
+    public boolean meetsVerificationRequirements() {
+        return isVerified && isFemaleVerified;
+    }
+
     public boolean isFemaleVerified() {
         return isFemaleVerified;
     }
 
     public void setFemaleVerified(boolean femaleVerified) {
         this.isFemaleVerified = femaleVerified;
+    }
+
+    @JsonIgnore
+    public String getIdDocumentUrl() {
+        return idDocumentUrl;
+    }
+
+    public void setIdDocumentUrl(String idDocumentUrl) {
+        this.idDocumentUrl = idDocumentUrl;
+    }
+
+    @JsonIgnore
+    public String getSelfieUrl() {
+        return selfieUrl;
+    }
+
+    public void setSelfieUrl(String selfieUrl) {
+        this.selfieUrl = selfieUrl;
+    }
+
+    public VerificationStatus getVerificationStatus() {
+        return verificationStatus;
+    }
+
+    public void setVerificationStatus(VerificationStatus verificationStatus) {
+        this.verificationStatus = verificationStatus;
+    }
+
+    public LocalDateTime getVerificationSubmittedAt() {
+        return verificationSubmittedAt;
+    }
+
+    public void setVerificationSubmittedAt(LocalDateTime verificationSubmittedAt) {
+        this.verificationSubmittedAt = verificationSubmittedAt;
+    }
+
+    public LocalDateTime getVerificationReviewedAt() {
+        return verificationReviewedAt;
+    }
+
+    public void setVerificationReviewedAt(LocalDateTime verificationReviewedAt) {
+        this.verificationReviewedAt = verificationReviewedAt;
+    }
+
+    public String getVerificationReviewedBy() {
+        return verificationReviewedBy;
+    }
+
+    public void setVerificationReviewedBy(String verificationReviewedBy) {
+        this.verificationReviewedBy = verificationReviewedBy;
+    }
+
+    public String getVerificationRejectionReason() {
+        return verificationRejectionReason;
+    }
+
+    public void setVerificationRejectionReason(String verificationRejectionReason) {
+        this.verificationRejectionReason = verificationRejectionReason;
     }
 
     public LocalDateTime getCreatedAt() {

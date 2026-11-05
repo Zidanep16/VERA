@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Track My Ride</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
+  <!-- Leaflet: real map, free OpenStreetMap tiles, no API key needed. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <style>
+    /* The prototype's fake animated map is pure CSS (.track-map-preview with
+       moving road/car divs). This swaps that div's contents for a real
+       Leaflet map while keeping the same card/border/shadow chrome around
+       it, so it still looks like the rest of this screen. */
+    #track-map { height: 320px; border-radius: 16px; overflow: hidden; }
+  </style>
+  <script src="auth-guard.js"></script>
+</head>
+<body>
+  <div class="app-shell" data-app="VERA">
+    <section aria-label="Track ride" class="screen dashboard-screen active" id="screen-track-ride">
+      <header aria-label="Dashboard summary" class="driver-banner driver-home-banner">
+        <img alt="VERA cat logo" class="vera-header-logo" src="cat.png"/>
+        <div aria-live="polite" class="banner-welcome">
+          <span>Welcome back,</span>
+          <strong class="banner-driver-name" id="trackWelcomeName">...</strong>
+        </div>
+      </header>
+      <main class="dashboard-content">
+        <a class="text-button" href="bookRide.html">&larr; Back to Home</a>
+        <section class="content-card track-ride-card">
+          <p class="eyebrow">VERA JOURNEY</p>
+          <h1>Track your ride</h1>
+          <div class="ride-status-banner">
+            <span class="status-pulse"></span>
+            <div><small>Ride status</small><strong id="ride-status-text">Loading...</strong></div>
+            <!-- No "DEMO" badge here on purpose - this is a real, live-updating map. -->
+          </div>
+
+          <!-- Real Leaflet map (not the prototype's CSS animation) -->
+          <div id="track-map"></div>
+          <p class="muted small-note" id="waitingMsg" style="display:none;">Waiting for a driver to be assigned and go online...</p>
+
+          <div class="track-route-details">
+            <div class="booking-summary-line">
+              <span class="iconify" data-icon="mdi:map-marker"></span>
+              <div><small>Pickup</small><strong id="track-pickup">...</strong></div>
+            </div>
+            <div class="booking-summary-line">
+              <span class="iconify" data-icon="mdi:flag-checkered"></span>
+              <div><small>Destination</small><strong id="track-destination">...</strong></div>
+            </div>
+          </div>
+
+          <!-- Shown once the ride is COMPLETED: simulated payment + driver rating -->
+          <div id="postRidePanel" hidden style="margin-top:16px">
+            <h2>Payment &amp; rating</h2>
+            <p class="muted" id="fareLine"></p>
+            <label for="payMethod">Pay with</label>
+            <select id="payMethod">
+              <option value="CASH">Cash</option>
+              <option value="CARD">Card</option>
+              <option value="EFT">EFT</option>
+              <option value="INSTANT_EFT">Instant EFT</option>
+            </select>
+            <button class="btn btn-primary" id="payBtn" type="button">Confirm payment</button>
+            <p class="muted small-note" id="payMsg" aria-live="polite"></p>
+            <label for="ratingStars">Rate your driver</label>
+            <select id="ratingStars">
+              <option value="5">5 - Excellent</option><option value="4">4 - Good</option>
+              <option value="3">3 - OK</option><option value="2">2 - Poor</option><option value="1">1 - Bad</option>
+            </select>
+            <input id="ratingFeedback" type="text" maxlength="200" placeholder="Optional feedback"/>
+            <button class="btn btn-secondary" id="rateBtn" type="button">Submit rating</button>
+            <p class="muted small-note" id="rateMsg" aria-live="polite"></p>
+          </div>
+          <p class="muted small-note" id="sosMsg" aria-live="polite"></p>
+
+          <div class="track-ride-actions">
+            <button class="btn btn-pink" id="track-sos" type="button">SOS</button>
+            <button class="btn btn-soft" id="track-share" type="button">Share ride status</button>
+            <button class="btn btn-pink" id="cancel-ride" type="button">Cancel ride</button>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="trackRide.js"></script>
+</body>
+</html>

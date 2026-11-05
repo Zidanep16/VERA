@@ -1,105 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VERA — Become a Driver</title>
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  
-  <!-- Styles -->
-  <link rel="stylesheet" href="navbar.css">
-  <link rel="stylesheet" href="homepage.css">
-  <script src="auth-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VERA - a women-focused e-hailing platform designed around safety, comfort and simple travel.">
+    <title>VERA | Safe Rides. Made for Women.</title>
+
+    <!-- Google Fonts is optional: if it can't load, landing.css falls back to the system font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="cat.png">
+    <link rel="stylesheet" href="landing.css">
+
+    <!-- Public page: auth-guard.js does NOT redirect index.html. It only exposes window.VeraSession. -->
+    <script src="auth-guard.js"></script>
 </head>
-<body data-page="home">
-  
-  <!-- Navbar -->
-  <nav class="navbar" id="navbar">
-    <div class="navbar__inner">
-      <a href="index.html" class="navbar__logo">
-        <span class="navbar__logo-img navbar__logo-img--text">VERA</span>
-      </a>
-      
-      <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar__bar"></span>
-        <span class="navbar__bar"></span>
-        <span class="navbar__bar"></span>
-      </button>
 
-      <div class="navbar__nav" id="navMenu">
-        <ul class="navbar__links">
-          <li><a href="index.html" class="navbar__link is-active">Home</a></li>
-          <li><a href="driverDashboard.html" class="navbar__link">Dashboard</a></li>
-          <li><a href="bookRide.html" class="navbar__link">Book Ride</a></li>
-          <li><a href="faq.html" class="navbar__link">FAQ</a></li>
-          <li><a href="safety.html" class="navbar__link">Safety</a></li>
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+    <header class="navbar">
+        <a href="#home" class="logo" aria-label="VERA home">
+            <img class="logo-image" src="cat.png" alt="VERA cat logo">
+            <span>VERA</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#why-vera">Safety</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
         </ul>
-      </div>
-      <a href="driverProfile.html" class="navbar__profile" aria-label="Profile" title="Profile">
-        <svg class="navbar__profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="8" r="4"></circle>
-          <path d="M4 21a8 8 0 0 1 16 0"></path>
-        </svg>
-      </a>
-    </div>
-  </nav>
-  
-  <div class="navbar__overlay" id="navOverlay"></div>
-  <!-- CONTACT / CTA SECTION -->
-  <section class="contact" id="contact">
-    <div class="contact__inner">
-      <div class="contact__content">
-        <a href="bookRide.html" class="btn btn--solid btn--large">Get Started Now →</a>
-      </div>
-    </div>
-  </section>
 
-  <main class="driver-entry">
-    <div class="driver-entry__layout">
-      <section class="driver-entry__content" aria-labelledby="driver-entry-title">
-        <p class="driver-entry__eyebrow">VERA driver access</p>
-        <h1 class="driver-entry__title" id="driver-entry-title">Become a driver.</h1>
-        <p class="driver-entry__copy">Create your driver profile to get started. Sign in or continue through the onboarding process when you are ready.</p>
-        <a class="driver-entry__link" href="DriverSetUp.html">Become a driver</a>
-      </section>
-      <aside class="driver-entry__aside" aria-label="Driver workspace">
-        <p class="driver-entry__aside-label">A clearer way<br>to get moving.</p>
-      </aside>
-    </div>
-  </main>
+        <!-- Logged-out visitors -->
+        <div class="nav-actions" data-auth="out">
+            <a class="btn btn-outline" href="login.html">Login</a>
+            <a class="btn btn-secondary" href="login.html">Sign-up</a>
+        </div>
 
-  <section class="sos-panel" aria-labelledby="sos-title">
-    <div class="sos-panel__copy">
-      <p class="sos-panel__eyebrow">Need immediate help?</p>
-      <h2 id="sos-title">Your safety comes first.</h2>
-      <p>If you feel unsafe during a ride, call emergency services first, then alert VERA support.</p>
-    </div>
-    <button class="sos-panel__button" id="emergencyBtn" type="button">
-      <i class="fas fa-phone" aria-hidden="true"></i> Emergency SOS
-    </button>
-  </section>
+        <!-- Logged-in users (landing.js shows this instead) -->
+        <div class="nav-actions" data-auth="in" hidden>
+            <a class="btn btn-outline" href="login.html" data-open-app>Open my VERA</a>
+            <button class="btn btn-secondary" type="button" id="landingLogout">Log out</button>
+        </div>
+    </header>
 
-  <!-- Footer -->
-  <footer class="footer homepage-footer">
-    <div class="footer__brand">
-      <span class="footer__brand-name">VERA</span>
-      <span class="footer__copyright">© 2026</span>
-    </div>
-    <div class="footer__links">
-      <a href="privactPolicy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="safety.html">Safety</a>
-      <a href="faq.html">FAQ</a>
-    </div>
-  </footer>
+    <main id="home">
 
-  <!-- Scripts -->
-  <script src="navbar.js"></script>
-  <script src="safety.js"></script>
-  <script src="chatbot-access.js"></script>
+        <!-- =========================
+             HERO + INTERACTIVE CAROUSEL
+        ========================== -->
+        <section class="hero">
+            <p><strong>WELCOME TO VERA</strong></p>
+
+            <h1>Safe rides.<br><span>Made for women.</span></h1>
+
+            <p class="hero-subtitle">
+                A women-focused e-hailing platform designed around
+                safety, comfort and simple everyday travel.
+            </p>
+
+            <div class="carousel" aria-label="VERA image carousel">
+                <div class="slides" id="slides">
+
+                    <div class="slide">
+                        <img src="assets/landing/photo-1-journeys.webp" alt="A woman driving along a sunny open road">
+                        <div class="slide-overlay">
+                            <h3>Comfortable journeys</h3>
+                            <p>Travel with a service designed around your everyday needs.</p>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <img src="assets/landing/photo-2-booking.webp" alt="View from the back seat of a car with sunlight coming through the windows">
+                        <div class="slide-overlay">
+                            <h3>Simple booking</h3>
+                            <p>Choose your pickup and destination with a simple interface.</p>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <img class="photo-low" src="assets/landing/photo-3-women.webp" alt="A woman standing beside a car at sunset">
+                        <div class="slide-overlay">
+                            <h3>Built for women</h3>
+                            <p>Connect female passengers and drivers through one platform.</p>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <img src="assets/landing/photo-4-connected.webp" alt="A woman driving towards the setting sun">
+                        <div class="slide-overlay">
+                            <h3>Stay connected</h3>
+                            <p>Keep important journey information close while you travel.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="carousel-btn prev" type="button" id="prevSlide" aria-label="Previous image">‹</button>
+                <button class="carousel-btn next" type="button" id="nextSlide" aria-label="Next image">›</button>
+
+                <div class="dots" id="dots">
+                    <button class="dot active" type="button" data-slide="0" aria-label="Slide 1"></button>
+                    <button class="dot" type="button" data-slide="1" aria-label="Slide 2"></button>
+                    <button class="dot" type="button" data-slide="2" aria-label="Slide 3"></button>
+                    <button class="dot" type="button" data-slide="3" aria-label="Slide 4"></button>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a class="btn btn-primary" href="login.html" data-auth="out">
+                    Login <span aria-hidden="true">|</span> Sign-up
+                </a>
+                <a class="btn btn-primary" href="login.html" data-auth="in" data-open-app hidden>
+                    Open my VERA
+                </a>
+                <a class="btn btn-secondary" href="#why-vera">Explore Safety</a>
+            </div>
+        </section>
+
+        <div class="glass-divider"></div>
+
+        <!-- =========================
+             ABOUT US
+        ========================== -->
+        <section id="about">
+            <div class="section-heading">
+                <h2>ABOUT US</h2>
+                <p>Travel with confidence, comfort and control.</p>
+            </div>
+
+            <div class="about-card">
+                <div>
+                    <img
+                        class="about-image"
+                        src="assets/landing/photo-about.webp"
+                        alt="A woman driving at golden hour, seen from the passenger seat"
+                    >
+                </div>
+
+                <div class="about-text">
+                    <p>
+                        VERA is a women-focused e-hailing concept designed to
+                        make everyday travel easier and more comfortable.
+                        The platform connects female passengers with female
+                        drivers through a simple digital experience.
+                    </p>
+
+                    <div class="mini-points">
+                        <div class="mini-point"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Women-focused service</div>
+                        <div class="mini-point"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/></svg> Safety-focused features</div>
+                        <div class="mini-point"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg> Simple digital experience</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="glass-divider"></div>
+
+        <!-- =========================
+             WHY VERA
+        ========================== -->
+        <section id="why-vera">
+            <div class="section-heading">
+                <h2>WHY VERA?</h2>
+                <p>Features designed to support a safer and more convenient journey.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="16.5" cy="9" r="2.5"/><path d="M15.5 14.2c3 .2 5.5 2.5 5.5 5.8"/></svg></div>
+                    <h3>Women-Only Rides</h3>
+                    <p>Connect female passengers and female drivers through the platform.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+                    <h3>Live Ride Tracking</h3>
+                    <p>Keep track of important journey information while travelling.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                    <h3>Verified Accounts</h3>
+                    <p>Users upload an ID and a selfie, which our team reviews before approval.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18v-5a5 5 0 0 1 10 0v5"/><path d="M5 21h14"/><path d="M12 3v2"/><path d="M4.2 7.2l1.4 1.4"/><path d="M19.8 7.2l-1.4 1.4"/><path d="M5 18h14"/></svg></div>
+                    <h3>Emergency Support</h3>
+                    <p>Quick access to an SOS alert that shares your location during a journey.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <div class="glass-divider"></div>
+
+        <!-- =========================
+             HOW IT WORKS
+        ========================== -->
+        <section id="how-it-works">
+            <div class="section-heading">
+                <h2>HOW VERA WORKS</h2>
+                <p>Four simple steps from sign-up to destination.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <h3>Sign Up</h3>
+                    <p>Create a passenger or driver account.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <h3>Book</h3>
+                    <p>Enter your pickup and destination.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <h3>Connect</h3>
+                    <p>View your ride and driver information.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <h3>Travel</h3>
+                    <p>Track your journey and arrive safely.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="glass-divider"></div>
+
+        <!-- =========================
+             PASSENGER / DRIVER
+        ========================== -->
+        <section>
+            <div class="section-heading">
+                <h2>CHOOSE YOUR VERA EXPERIENCE</h2>
+                <p>Use VERA as a passenger or join the platform as a driver.</p>
+            </div>
+
+            <div class="role-grid">
+
+                <article class="role-card passenger">
+                    <h3><svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Passenger</h3>
+                    <p>Looking for a ride?</p>
+
+                    <ul>
+                        <li>Book a ride</li>
+                        <li>View driver information</li>
+                        <li>Track your journey</li>
+                        <li>Access safety features</li>
+                    </ul>
+
+                    <a class="btn btn-primary" href="login.html?screen=login&amp;role=passenger">Passenger Login</a>
+                    <p class="role-alt" data-auth="out">New here? <a href="login.html?screen=signup&amp;role=passenger">Create a passenger account</a></p>
+                </article>
+
+                <article class="role-card driver">
+                    <h3><svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v4a1 1 0 0 1-1 1h-1M3 13v4a1 1 0 0 0 1 1h1M3 13h18"/><circle cx="7.5" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/><path d="M9.5 18h5"/></svg>Driver</h3>
+                    <p>Want to drive with VERA?</p>
+
+                    <ul>
+                        <li>Create a driver profile</li>
+                        <li>Register your vehicle</li>
+                        <li>Go online and share your location</li>
+                        <li>Review your ride history and earnings</li>
+                    </ul>
+
+                    <a class="btn btn-primary" href="login.html?screen=signup&amp;role=driver">Driver Sign-up</a>
+                    <p class="role-alt" data-auth="out">Already a driver? <a href="login.html?screen=login&amp;role=driver">Log in</a></p>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer>
+        <div class="footer-inner">
+
+            <div>
+                <h3><img class="footer-logo" src="cat.png" alt="" aria-hidden="true"> VERA</h3>
+                <p>Safe rides. Made for women.</p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#why-vera">Safety</a>
+                <a href="#how-it-works">How It Works</a>
+            </div>
+
+            <div>
+                <h3>Account</h3>
+                <div data-auth="out">
+                    <a href="login.html">Login</a>
+                    <a href="login.html">Sign-up</a>
+                    <a href="login.html?screen=login&amp;role=passenger">Passenger</a>
+                    <a href="login.html?screen=login&amp;role=driver">Driver</a>
+                </div>
+                <div data-auth="in" hidden>
+                    <a href="login.html" data-open-app>Open my VERA</a>
+                    <a href="#" id="footerLogout">Log out</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Support</h3>
+                <!-- FAQ, Safety, Help and legal pages need a login, so they are only linked once signed in -->
+                <p class="footer-note" data-auth="out">Log in to see the FAQ, safety centre and help chat.</p>
+                <div data-auth="in" hidden>
+                    <a href="faq.html">FAQs</a>
+                    <a href="chatbot.html">Help Centre</a>
+                    <a href="safety.html">Safety Centre</a>
+                    <a href="legal.html">Privacy &amp; Terms</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 VERA. University project.
+        </div>
+    </footer>
+
+    <script src="landing.js"></script>
 </body>
 </html>

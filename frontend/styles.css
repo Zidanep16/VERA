@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import url("theme.css");
+@import url("responsive.css");
+
+/* Shared look for the Privacy Policy and Terms pages (loaded through navbar.css).
+   Previously this forced a dark brown page with white text and purple accents,
+   which did not match the rest of VERA. It now uses the same cream theme as the app.
+   Colours come from theme.css. */
+
+:root {
+	--green: var(--vera-sage, #e7ebc0);
+	--pink: var(--vera-pink, #f7b1b0);
+	--cream: var(--vera-cream, #feeac7);
+	--brown: var(--vera-brown, #724319);
+	--white: var(--vera-surface, #fffdf8);
+	--dark-green: var(--vera-sage-deep, #cad182);
+	--deep-green: var(--vera-ink, #351c0b);
+	--glass: rgba(255, 255, 255, 0.34);
+	--glass-border: rgba(114, 67, 25, 0.14);
+	--shadow: 0 12px 30px rgba(114, 67, 25, 0.12);
+}
+
+body {
+	background: var(--cream) !important;
+	color: var(--vera-ink, #351c0b) !important;
+}
+
+body * {
+	color: var(--vera-ink, #351c0b) !important;
+}
+
+h1, h2, h3, h1 *, h2 *, h3 * {
+	color: var(--brown) !important;
+}
+
+/* Icons inside headings and notes pick up the rose accent */
+h1 i, h2 i, h3 i, .highlight-box i, .footer-note i, .last-updated i, .header-badge i {
+	color: var(--vera-rose, #a33d52) !important;
+}
+
+/* Page shell and cards: white surfaces on the cream page */
+[class*="container"],
+[class*="card"],
+[class*="panel"] {
+	background-color: var(--vera-surface, #fffdf8) !important;
+	background-image: none !important;
+	border-color: var(--glass-border) !important;
+	box-shadow: var(--shadow);
+}
+
+/* Quieter tinted areas */
+[class*="highlight"],
+[class*="badge"],
+[class*="notice"],
+[class*="alert"],
+[class*="status"],
+[class*="tabs"],
+.footer-note .safe {
+	background-color: var(--vera-surface-soft, #fff6e6) !important;
+	background-image: none !important;
+	border-color: rgba(114, 67, 25, 0.18) !important;
+	box-shadow: none;
+}
+[class*="highlight"] {
+	border-left-color: var(--pink) !important;
+}
+
+/* Tabs: active tab uses the brand brown */
+.nav-tab {
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+.nav-tab.active, .nav-tab.active *, .nav-tab.active i {
+	background-color: var(--brown) !important;
+	color: var(--vera-on-dark, #fff9e8) !important;
+}
+.nav-tab:hover:not(.active) {
+	background-color: rgba(247, 177, 176, 0.35) !important;
+}
+
+/* Buttons */
+button,
+[class*="button"],
+[class*="btn"] {
+	background-color: var(--brown) !important;
+	border-color: var(--brown) !important;
+	color: var(--vera-on-dark, #fff9e8) !important;
+}
+button *, [class*="btn"] * {
+	color: inherit !important;
+}
+.btn-outline,
+[class*="btn-outline"] {
+	background-color: transparent !important;
+	border: 2px solid rgba(114, 67, 25, 0.3) !important;
+	color: var(--brown) !important;
+}
+
+input,
+select,
+textarea {
+	background-color: var(--vera-surface, #fffdf8) !important;
+	border-color: rgba(114, 67, 25, 0.25) !important;
+	color: var(--vera-ink, #351c0b) !important;
+}
+
+/* VERA identity: show the existing cat logo instead of the purple car badge */
+.logo-icon {
+	background: url("cat.png") center / contain no-repeat transparent !important;
+	box-shadow: none !important;
+}
+.logo-icon i {
+	visibility: hidden;
+}
+.logo-text {
+	text-transform: uppercase;
+	letter-spacing: .04em;
+}
+.logo-text, .logo-text * {
+	color: var(--brown) !important;
+}
+
+::placeholder {
+	color: var(--vera-muted, #6b4e37) !important;
+	opacity: 0.8;
+}
+
+a, a * {
+	color: var(--vera-rose, #a33d52) !important;
+}
+.nav-tab, .nav-tab * {
+	color: var(--brown) !important;
+}
+a:hover,
+a:focus-visible {
+	color: var(--brown) !important;
+}
+
+::selection {
+	background: var(--pink);
+	color: var(--brown) !important;
+}
+
+/* Pop-up notice and floating help button (created by the page's own script) */
+.vera-toast, .vera-toast * {
+	background-color: var(--brown) !important;
+	color: var(--vera-on-dark, #fff9e8) !important;
+}
+.chatbot-floating-button, .chatbot-floating-button * {
+	color: var(--vera-on-dark, #fff9e8) !important;
+}

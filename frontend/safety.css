@@ -1,3 +1,5 @@
+@import url("styles.css");
+
 * {
             margin: 0;
             padding: 0;
@@ -347,11 +349,11 @@
 
         /* VERA safety visual alignment */
         :root {
-            --safety-ink: #20242b;
-            --safety-muted: #6f7075;
-            --safety-line: #eadfe2;
-            --safety-accent: #e85d75;
-            --safety-soft: #fff7f8;
+            --safety-ink: #351c0b;
+            --safety-muted: #8e7259;
+            --safety-line: #e6d4b0;
+            --safety-accent: #e78c92;
+            --safety-soft: #ffebc9;
         }
 
         body {
@@ -437,4 +439,14 @@
 
         @media (max-width: 600px) {
             .app-container { margin: calc(var(--nav-height-mobile) + 0.6rem) auto 0.6rem; }
+        }
+
+        html body {
+            background: var(--deep-green) !important;
+        }
+
+        html body .app-container,
+        html body .app-container * {
+            background-color: var(--brown) !important;
+            background-image: none !important;
         }

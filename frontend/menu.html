@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Menu</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
+  <style>
+    [hidden]{display:none!important}
+    .menu-links .menu-link-row{display:flex;align-items:center;gap:14px;width:100%;padding:17px 4px;border-bottom:1px solid rgba(164,154,112,.6);color:var(--dark);font-weight:700;text-decoration:none;text-align:left}
+    .menu-links .menu-link-row .iconify{font-size:1.5rem;color:var(--brown)}
+    .menu-links .menu-link-row > span:last-child{margin-left:auto;font-size:1.5rem}
+    .passenger-menu-links .menu-link-row{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:12px;align-items:center}
+    .passenger-menu-links .menu-link-row .iconify{font-size:1.9em}
+    .passenger-menu-links .menu-link-row > span:last-child{justify-self:end;font-size:1.5em;font-weight:800}
+    .passenger-menu-avatar{text-decoration:none;display:flex;align-items:center;justify-content:center;line-height:1}
+  </style>
+  <script src="auth-guard.js"></script>
+</head>
+<body>
+  <div class="app-shell" data-app="VERA">
+
+    <!-- ============================================================
+         SCREEN: Menu (prototype's screen-menu), driver and passenger
+         layouts. JS reads GET /api/users/me and shows ONE of them.
+         REAL: driver earnings summary + rating + reviews (GET
+         /api/rides/driver/{id}, GET /api/ratings/received-by/{userId});
+         passenger receipts (GET /api/rides/passenger/{id}); log out.
+         NOT BUILT (no backend / no screen): Settings, and the
+         prototype's "Help & Support" demo - it opens the real chatbot.
+         ============================================================ -->
+    <section aria-label="Menu" class="screen dashboard-screen active" id="screen-menu">
+
+      <!-- DRIVER header -->
+      <header aria-label="Menu summary" class="driver-banner driver-home-banner" id="driverMenuBanner" hidden>
+        <img alt="VERA cat logo" class="vera-header-logo" src="cat.png"/>
+        <button aria-label="Today's earnings" class="banner-earnings" id="bannerEarningsBtn" type="button">
+          <span class="banner-earnings-title">
+            <span class="iconify banner-earnings-icon" data-icon="mdi:cash-multiple" aria-hidden="true"></span>
+            <span class="banner-earnings-text">Today's earnings</span>
+          </span>
+          <span class="banner-earnings-amount" id="bannerToday">R0.00</span>
+        </button>
+        <div aria-live="polite" class="banner-welcome">
+          <span>Welcome back,</span>
+          <strong class="banner-driver-name" id="driverMenuName">...</strong>
+        </div>
+        <a aria-label="Open your profile" class="banner-profile-link" href="driverProfile.html">
+          <span class="banner-profile-initials" id="driverMenuInitials">?</span>
+        </a>
+      </header>
+
+      <!-- DRIVER content -->
+      <main class="dashboard-content driver-menu-content" id="driverMenu" hidden>
+        <section class="content-card">
+          <h2><span class="iconify" data-icon="mdi:cash-multiple"></span> Earnings &amp; Payouts</h2>
+          <div class="earnings-row"><span>Daily</span><strong id="menuDaily">R0.00</strong></div>
+          <div class="earnings-row"><span>Weekly (7 days)</span><strong id="menuWeekly">R0.00</strong></div>
+          <div class="earnings-row"><span>Monthly (31 days)</span><strong id="menuMonthly">R0.00</strong></div>
+          <a class="btn btn-soft btn-wide" href="earnings.html">View earnings</a>
+        </section>
+        <section class="content-card">
+          <h2><span class="iconify" data-icon="mdi:star-circle"></span> Ratings &amp; Reviews</h2>
+          <p class="muted" id="menuRatingSummary">Loading...</p>
+          <div id="menuReviews"></div>
+        </section>
+        <section class="content-card menu-links">
+          <a class="menu-link-row" href="driverProfile.html"><span class="iconify" data-icon="mdi:history"></span>Ride History<span>›</span></a>
+          <a class="menu-link-row" href="driverProfile.html"><span class="iconify" data-icon="mdi:car-cog"></span>Vehicle Details<span>›</span></a>
+          <a class="menu-link-row" href="chatbot.html"><span class="iconify" data-icon="mdi:headset"></span>Help &amp; Support<span>›</span></a>
+          <a class="menu-link-row" href="faq.html"><span class="iconify" data-icon="mdi:frequently-asked-questions"></span>FAQ &amp; Help Centre<span>›</span></a>
+          <a class="menu-link-row" href="verification.html"><span class="iconify" data-icon="mdi:shield-account-outline"></span>Identity Verification<span>›</span></a>
+          <a class="menu-link-row" href="legal.html"><span class="iconify" data-icon="mdi:file-document-outline"></span>Privacy &amp; Terms<span>›</span></a>
+          <button class="menu-logout" type="button"><span class="iconify" data-icon="mdi:logout"></span>Log Out<span>›</span></button>
+        </section>
+      </main>
+
+      <!-- PASSENGER header (uses the prototype's passenger-menu styles via body.passenger-mode) -->
+      <header class="passenger-menu-hero" aria-label="Passenger menu header">
+        <img class="passenger-menu-logo" src="cat.png" alt="VERA cat logo"/>
+        <div class="passenger-menu-location">
+          <h1><span class="iconify" data-icon="mdi:map-marker-outline" aria-hidden="true"></span> Current Location</h1>
+          <p id="passenger-menu-location-text">Locating...</p>
+        </div>
+        <a class="passenger-menu-avatar" href="driverProfile.html" aria-label="Open your profile" id="passengerMenuInitials">?</a>
+        <div class="passenger-menu-welcome"><span>Welcome back,</span><strong class="banner-driver-name" id="passengerMenuName">...</strong></div>
+      </header>
+
+      <!-- PASSENGER content -->
+      <main class="dashboard-content passenger-menu-content" id="passengerMenu" hidden>
+        <section class="content-card passenger-trips-card">
+          <h2>Receipts</h2>
+          <button class="vera-print-btn" type="button" onclick="window.print()">Print receipts</button>
+          <div id="passengerReceipts"><p class="muted">Loading...</p></div>
+          <div class="receipt-detail" id="passenger-receipt-detail" hidden aria-live="polite"></div>
+        </section>
+        <section class="content-card menu-links passenger-menu-links">
+          <a class="menu-link-row" href="chatbot.html"><span class="iconify" data-icon="mdi:headset" aria-hidden="true"></span><span>Help &amp; Support</span><span>›</span></a>
+          <button class="menu-logout" type="button"><span class="iconify" data-icon="mdi:logout" aria-hidden="true"></span><span>Log Out</span><span>›</span></button>
+        </section>
+      </main>
+
+      <p class="muted" id="menuError" hidden style="padding:16px;text-align:center;"></p>
+    </section>
+
+    <nav aria-label="Main navigation" class="bottom-nav" id="bottom-nav">
+      <a class="nav-item" id="navHome" href="driverDashboard.html">
+        <span class="iconify" data-icon="mdi:home"></span><span>Home</span>
+      </a>
+      <button class="nav-item active" type="button" disabled>
+        <span class="iconify" data-icon="mdi:menu"></span><span>Menu</span>
+      </button>
+      <a class="nav-item" href="safety.html">
+        <span class="iconify" data-icon="mdi:shield-check-outline"></span><span>Safety</span>
+      </a>
+      <a class="nav-item" href="driverProfile.html">
+        <span class="iconify" data-icon="mdi:account"></span><span>Profile</span>
+      </a>
+      <button class="nav-item menu-logout" type="button">
+        <span class="iconify" data-icon="mdi:logout"></span><span>Log Out</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>

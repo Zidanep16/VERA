@@ -20,8 +20,20 @@ public class RegisterRequest {
     @Size(min = 6, message = "Password must be at least 6 characters")
     private String password;
 
+    // Optional: "PASSENGER" or "DRIVER". Defaults to PASSENGER if blank/invalid.
+    // "ADMIN" can never be set here - see AuthService.register().
+    private String role;
+
 
     public RegisterRequest() {
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 
     public String getName() {

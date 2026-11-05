@@ -1,78 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VERA | Become a Driver</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navbar.css">
-  <link rel="stylesheet" href="DriverSetUp.css">
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Vehicle Registration</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
   <script src="auth-guard.js"></script>
 </head>
-<body data-page="driver-setup">
-  <nav class="navbar" id="navbar">
-    <div class="navbar__inner">
-      <a href="index.html" class="navbar__logo" aria-label="VERA home">
-        <span class="navbar__logo-img">VERA</span>
-      </a>
-      <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar__bar"></span><span class="navbar__bar"></span><span class="navbar__bar"></span>
-      </button>
-      <div class="navbar__nav" id="navMenu">
-        <ul class="navbar__links">
-          <li><a href="index.html" class="navbar__link">Home</a></li>
-          <li><a href="driverDashboard.html" class="navbar__link">Dashboard</a></li>
-          <li><a href="bookRide.html" class="navbar__link">Book Ride</a></li>
-          <li><a href="faq.html" class="navbar__link">FAQ</a></li>
-          <li><a href="safety.html" class="navbar__link">Safety</a></li>
-        </ul>
-      </div>
-        <a href="driverProfile.html" class="navbar__profile" aria-label="Profile" title="Profile">
-          <svg class="navbar__profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 21a8 8 0 0 1 16 0"></path>
-          </svg>
-        </a>
-    </div>
-  </nav>
-  <div class="navbar__overlay" id="navOverlay"></div>
+<body>
+  <div class="app-shell" data-app="VERA">
 
-  <main class="setup-page">
-    <section class="setup-intro" aria-labelledby="setup-title">
-      <p class="setup-eyebrow">VERA driver sign-up</p>
-      <h1 id="setup-title">Drive with purpose.</h1>
-      <p>Use your existing VERA account to unlock driver mode and build a schedule that works for you.</p>
-      <div class="setup-points">
-        <span>Flexible hours</span><span>Weekly payouts</span><span>Community-first support</span>
+    <!-- ============================================================
+         SCREEN: Vehicle registration (prototype's screen-vehicle).
+         REAL: vehicle make/model/year/colour, plate and licence number
+         are sent to POST /api/drivers.
+         NOT STORED (no backend field/endpoint exists yet): phone, city,
+         driving experience, vehicle photo. They are still collected to
+         match the prototype, and the page says so honestly.
+         ============================================================ -->
+    <section aria-label="Vehicle registration" class="screen auth-screen active" id="screen-vehicle" style="min-height:100vh;">
+      <div class="auth-logo">
+        <img alt="VERA cat mascot" src="cat.png"/>
+        <h1>VERA</h1>
       </div>
-    </section>
+      <h2 class="auth-title">Vehicle Registration</h2>
+      <p class="auth-subtitle">Add your vehicle details to finish driver sign-up.</p>
 
-    <section class="setup-panel" aria-labelledby="form-title">
-      <div class="panel-heading">
-        <div class="account-status"><span class="account-status__dot" aria-hidden="true"></span>Signed in to your VERA account</div>
-        <p class="setup-eyebrow">Driver sign-up</p>
-        <h2 id="form-title">Create your driver profile</h2>
-        <p>Complete your driver details to sign up for driving with VERA.</p>
-      </div>
-      <form id="driverForm" novalidate>
-        <div class="form-grid">
-          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required><small></small></div>
-          <div class="field"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2" required><small></small></div>
-          <div class="field"><label for="license">Driver's license number</label><input id="license" name="license" type="text" required><small></small></div>
-          <div class="field"><label for="experience">Driving experience</label><select id="experience" name="experience" required><option value="">Choose experience</option><option>Less than 1 year</option><option>1-3 years</option><option>4-7 years</option><option>8+ years</option></select><small></small></div>
-          <div class="field"><label for="vehicle">Vehicle make and model</label><input id="vehicle" name="vehicle" type="text" placeholder="e.g. Toyota Corolla" required><small></small></div>
-          <div class="field"><label for="plate">License plate</label><input id="plate" name="plate" type="text" required><small></small></div>
-        </div>
-        <label class="check-field"><input id="requirements" name="requirements" type="checkbox" required><span>I confirm that I am at least 21, have a valid license, and carry current vehicle insurance.</span></label>
-        <button class="submit-button" type="submit">Sign up as a driver <span aria-hidden="true">→</span></button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        <a class="profile-link" id="profileLink" href="driverProfile.html" hidden>View your driver profile</a>
+      <form class="form-card" id="vehicle-form" novalidate>
+        <label for="driver-phone">Phone number</label>
+        <input id="driver-phone" type="tel" placeholder="e.g. 082 123 4567" required/>
+        <label for="driver-city">City</label>
+        <input id="driver-city" placeholder="e.g. Durban" required/>
+        <label for="driver-license">Driver's license number</label>
+        <input id="driver-license" placeholder="Enter driver's license number" required/>
+        <label for="driver-experience">Driving experience</label>
+        <select id="driver-experience" required>
+          <option value="">Choose experience</option>
+          <option>Less than 1 year</option>
+          <option>1-3 years</option>
+          <option>4-7 years</option>
+          <option>8+ years</option>
+        </select>
+        <label for="vehicle-make">Vehicle Make</label>
+        <input id="vehicle-make" placeholder="e.g. Toyota" required/>
+        <label for="vehicle-model">Vehicle Model</label>
+        <input id="vehicle-model" placeholder="e.g. Corolla" required/>
+        <label for="vehicle-year">Vehicle Year</label>
+        <input id="vehicle-year" type="number" min="1990" max="2035" placeholder="e.g. 2022" required/>
+        <label for="license">License Plate</label>
+        <input id="license" placeholder="ND-000-000" required/>
+        <label for="vehicle-colour">Vehicle Colour</label>
+        <input id="vehicle-colour" placeholder="e.g. White" required/>
+
+        <label class="upload-box" for="vehicle-image">
+          <span class="iconify" data-icon="mdi:image-plus-outline"></span>
+          <strong>Upload vehicle image</strong>
+          <small>Choose an image from your device</small>
+          <input accept="image/*" id="vehicle-image" type="file"/>
+        </label>
+        <div class="file-name" id="vehicle-file-name">No image selected</div>
+        <p class="field-feedback" id="vehicle-image-note">Vehicle photo upload isn't available yet &mdash; this image is not saved.</p>
+
+        <label class="terms-check">
+          <input id="driver-confirmation" type="checkbox" required/>
+          I confirm I am at least 21, have a valid driver's license and current vehicle insurance.
+        </label>
+        <button class="btn btn-primary btn-wide" id="vehicleSubmitBtn" type="submit">Sign-up as a driver</button>
+        <p class="field-feedback" id="vehicleFeedback" aria-live="polite"></p>
+        <p class="field-feedback">Your vehicle and licence details are saved. Phone, city and experience aren't stored on your driver profile yet.</p>
       </form>
+      <a class="text-button" href="driverDashboard.html">&larr; Back to dashboard</a>
     </section>
-  </main>
-  <script src="navbar.js"></script>
-  <script src="DriverSetuo.js"></script>
-  <script src="chatbot-access.js"></script>
+
+    <!-- ============================================================
+         SCREEN: Success / already-registered / wrong-role message.
+         Text is filled in by DriverSetup.js depending on the case.
+         ============================================================ -->
+    <section aria-label="Driver registration status" class="screen auth-screen" id="screen-done" style="min-height:100vh; justify-content:center;">
+      <div class="auth-logo">
+        <img alt="VERA cat mascot" src="cat.png"/>
+        <h1>VERA</h1>
+      </div>
+      <h2 class="auth-title" id="doneTitle">All set</h2>
+      <p class="auth-subtitle" id="doneMessage"></p>
+      <a class="btn btn-primary btn-wide" id="doneLink" href="driverDashboard.html">Go to driver dashboard</a>
+    </section>
+
+  </div>
+
+  <script src="config.js"></script>
+  <script src="DriverSetup.js"></script>
 </body>
 </html>

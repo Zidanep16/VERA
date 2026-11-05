@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Identity Verification</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
+  <style>
+    [hidden]{display:none!important}
+    .verification-preview[hidden]{display:none}
+  </style>
+  <script src="auth-guard.js"></script>
+</head>
+<body>
+  <div class="app-shell" data-app="VERA">
+
+    <!-- ============================================================
+         SCREEN: Identity verification (prototype's screen-verification).
+         REAL: uploads idDocument + selfie to POST /api/users/me/verification
+         (multipart). Review is MANUAL by an admin (no face matching).
+         ============================================================ -->
+    <section aria-label="Identity verification" class="screen dashboard-screen active" id="screen-verification">
+      <header aria-label="Page header" class="driver-banner driver-home-banner">
+        <img alt="VERA cat logo" class="vera-header-logo" src="cat.png"/>
+        <button aria-label="Today's earnings" class="banner-earnings" id="bannerEarningsBtn" type="button" hidden>
+          <span class="banner-earnings-title">
+            <span class="iconify banner-earnings-icon" data-icon="mdi:cash-multiple" aria-hidden="true"></span>
+            <span class="banner-earnings-text">Today's earnings</span>
+          </span>
+          <span class="banner-earnings-amount" id="bannerToday">R0.00</span>
+        </button>
+        <div aria-live="polite" class="banner-welcome">
+          <span>Welcome back,</span>
+          <strong class="banner-driver-name" id="bannerName">...</strong>
+        </div>
+        <a aria-label="Open your profile" class="banner-profile-link" href="driverProfile.html">
+          <span class="banner-profile-initials" id="bannerInitials">?</span>
+        </a>
+      </header>
+      <main class="dashboard-content">
+        <a class="text-button" href="driverProfile.html">&larr; Back to Profile</a>
+        <section class="content-card verification-card">
+          <div class="verification-icon"><span class="iconify" data-icon="mdi:shield-account-outline"></span></div>
+          <h1>Verify your identity</h1>
+          <p class="muted">VERA is a women-only community, so an admin reviews every account. Add a photo of your ID document and a selfie.</p>
+          <form id="verification-form" class="verification-form">
+            <label class="upload-box verification-upload" for="verification-id">
+              <span class="iconify" data-icon="mdi:card-account-details-outline"></span>
+              <strong>ID document photo</strong>
+              <small>A clear photo of your ID card, passport or driver's licence</small>
+              <input id="verification-id" type="file" accept="image/*" capture="environment" required>
+            </label>
+            <img id="verification-id-preview" class="verification-preview" alt="ID document preview" hidden>
+            <label class="upload-box verification-upload" for="verification-selfie">
+              <span class="iconify" data-icon="mdi:face-recognition"></span>
+              <strong>Selfie</strong>
+              <small>A clear, well-lit photo of your face</small>
+              <input id="verification-selfie" type="file" accept="image/*" capture="user" required>
+            </label>
+            <img id="verification-selfie-preview" class="verification-preview" alt="Selfie preview" hidden>
+            <p class="form-feedback muted" id="verification-status" aria-live="polite">An admin compares your ID photo and selfie by hand. VERA does not use automated facial recognition.</p>
+            <button class="btn btn-primary btn-wide" id="verification-submit" type="submit">Submit for verification</button>
+          </form>
+        </section>
+      </main>
+    </section>
+
+    <nav aria-label="Main navigation" class="bottom-nav" id="bottom-nav">
+      <a class="nav-item" id="navHome" href="driverDashboard.html">
+        <span class="iconify" data-icon="mdi:home"></span><span>Home</span>
+      </a>
+      <a class="nav-item" href="menu.html">
+        <span class="iconify" data-icon="mdi:menu"></span><span>Menu</span>
+      </a>
+      <a class="nav-item" href="safety.html">
+        <span class="iconify" data-icon="mdi:shield-check-outline"></span><span>Safety</span>
+      </a>
+      <a class="nav-item" href="driverProfile.html">
+        <span class="iconify" data-icon="mdi:account"></span><span>Profile</span>
+      </a>
+      <button class="nav-item" id="logoutNavBtn" type="button">
+        <span class="iconify" data-icon="mdi:logout"></span><span>Log Out</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="banner.js"></script>
+  <script src="verification.js"></script>
+</body>
+</html>

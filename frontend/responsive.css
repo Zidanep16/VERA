@@ -1,0 +1,170 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	max-width: 100%;
+}
+
+html {
+	overflow-x: clip;
+}
+
+body {
+	min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+	max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+	max-width: 100%;
+	min-width: 0;
+}
+
+.app-container,
+.dashboard,
+.booking-card,
+.profile-card,
+.profile-content,
+.driver-entry__layout,
+.setup-page,
+.setup-panel,
+.terms-container,
+.privacy-container {
+	min-width: 0;
+	max-width: 100%;
+}
+
+@media (max-width: 900px) {
+	.driver-entry__layout,
+	.setup-page,
+	.main-grid {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.driver-entry__layout {
+		min-height: 0 !important;
+	}
+
+	.faq-categories,
+	.stats-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+	.app-container,
+	.dashboard,
+	.booking-card,
+	.profile-card,
+	.driver-entry__layout,
+	.setup-page,
+	.setup-panel,
+	.terms-container,
+	.privacy-container {
+		width: 100%;
+	}
+}
+
+@media (max-width: 760px) {
+	.form-grid,
+	.profile-edit__grid {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.app-container,
+	.dashboard,
+	.booking-card {
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.nav-tabs {
+		width: 100%;
+		max-width: 100%;
+		justify-content: flex-start;
+		flex-wrap: nowrap !important;
+		overflow-x: auto;
+		overscroll-behavior-inline: contain;
+	}
+
+	.nav-tab {
+		flex: 0 0 auto;
+		white-space: nowrap;
+	}
+
+	.header,
+	.panel-header,
+	.footer-note {
+		gap: 0.75rem;
+	}
+}
+
+@media (max-width: 600px) {
+	.app-container,
+	.dashboard,
+	.booking-card,
+	.terms-container,
+	.privacy-container {
+		padding: 1rem !important;
+	}
+
+	.faq-categories {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.profile-edit__grid {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.profile-content {
+		padding: 1rem !important;
+	}
+
+	.profile-nav {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+	.acceptance-actions,
+	.consent-actions {
+		align-items: stretch;
+		flex-direction: column !important;
+	}
+
+	.acceptance-actions .btn,
+	.consent-actions .btn {
+		width: 100%;
+		justify-content: center;
+	}
+
+	.ride-option {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		gap: 0.45rem;
+	}
+
+	.driver-badge {
+		max-width: 100%;
+		flex-wrap: wrap;
+	}
+}
+
+@media (max-width: 400px) {
+	.profile-content {
+		padding: 0.85rem !important;
+	}
+
+	.nav-tab {
+		padding-left: 0.65rem;
+		padding-right: 0.65rem;
+	}
+}

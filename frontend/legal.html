@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffebc9" name="theme-color"/>
+  <title>VERA &mdash; Privacy &amp; Terms</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <link href="prototype.css" rel="stylesheet"/>
+  <style>
+    [hidden]{display:none!important}
+  </style>
+  <script src="auth-guard.js"></script>
+</head>
+<body>
+  <div class="app-shell" data-app="VERA">
+
+    <!-- ============================================================
+         SCREEN: Privacy & Terms (prototype's screen-legal). A short
+         overview with links to the team's full documents (terms.html,
+         privactPolicy.html), which are unchanged.
+         ============================================================ -->
+    <section aria-label="Privacy and terms" class="screen dashboard-screen active" id="screen-legal">
+      <header aria-label="Page header" class="driver-banner driver-home-banner">
+        <img alt="VERA cat logo" class="vera-header-logo" src="cat.png"/>
+        <button aria-label="Today's earnings" class="banner-earnings" id="bannerEarningsBtn" type="button" hidden>
+          <span class="banner-earnings-title">
+            <span class="iconify banner-earnings-icon" data-icon="mdi:cash-multiple" aria-hidden="true"></span>
+            <span class="banner-earnings-text">Today's earnings</span>
+          </span>
+          <span class="banner-earnings-amount" id="bannerToday">R0.00</span>
+        </button>
+        <div aria-live="polite" class="banner-welcome">
+          <span>Welcome back,</span>
+          <strong class="banner-driver-name" id="bannerName">...</strong>
+        </div>
+        <a aria-label="Open your profile" class="banner-profile-link" href="driverProfile.html">
+          <span class="banner-profile-initials" id="bannerInitials">?</span>
+        </a>
+      </header>
+      <main class="dashboard-content">
+        <a class="text-button" href="menu.html">&larr; Back to Menu</a>
+        <section class="content-card legal-card">
+          <p class="eyebrow">VERA INFORMATION</p>
+          <h1>Privacy &amp; Terms</h1>
+          <p class="muted">A short overview. The full documents are linked at the bottom of this page.</p>
+
+          <details open><summary>Privacy overview</summary><p>VERA collects the details needed to run the service, such as your name, email, phone number, vehicle details (for drivers) and the ID and selfie photos you upload for verification. The privacy policy says your information is not sold, and describes your rights to access, correct and delete your data under South Africa's POPIA.</p></details>
+          <details><summary>Location and ride sharing</summary><p>Your location is used to book and follow rides. Drivers share their location while Online, and passengers can follow their driver on the live map. Sharing a ride shares a link from your device's share options.</p></details>
+          <details><summary>Terms of service overview</summary><p>VERA is a community for women aged 18 and over. Users must give accurate details, treat other members with respect, and follow the community safety rules. Drivers must hold a valid licence and keep their vehicle roadworthy and insured.</p></details>
+          <details><summary>About these summaries</summary><p>These summaries are for convenience and are not legal advice. If anything here differs from the full Terms or Privacy Policy, the full documents apply.</p></details>
+
+          <a class="btn btn-soft btn-wide" href="terms.html">Read the full Terms of Service</a>
+          <a class="btn btn-soft btn-wide" href="privactPolicy.html">Read the full Privacy Policy</a>
+        </section>
+      </main>
+    </section>
+
+    <nav aria-label="Main navigation" class="bottom-nav" id="bottom-nav">
+      <a class="nav-item" id="navHome" href="driverDashboard.html">
+        <span class="iconify" data-icon="mdi:home"></span><span>Home</span>
+      </a>
+      <a class="nav-item" href="menu.html">
+        <span class="iconify" data-icon="mdi:menu"></span><span>Menu</span>
+      </a>
+      <a class="nav-item" href="safety.html">
+        <span class="iconify" data-icon="mdi:shield-check-outline"></span><span>Safety</span>
+      </a>
+      <a class="nav-item" href="driverProfile.html">
+        <span class="iconify" data-icon="mdi:account"></span><span>Profile</span>
+      </a>
+      <button class="nav-item" id="logoutNavBtn" type="button">
+        <span class="iconify" data-icon="mdi:logout"></span><span>Log Out</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="banner.js"></script>
+</body>
+</html>

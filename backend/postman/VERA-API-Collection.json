@@ -152,7 +152,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MkBleGFtcGxlLmNvbSIsInJvbGUiOiJEUklWRVIiLCJpYXQiOjE3ODg4Mzk1MjYsImV4cCI6MTc4ODg0MzEyNn0.mBpPRreaLBzWiJeA64SCFs20UVNiiJSt1MkPNFOPcXc",
+              "value": "",
               "type": "string"
             }
           ]
@@ -192,7 +192,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MkBleGFtcGxlLmNvbSIsInJvbGUiOiJEUklWRVIiLCJpYXQiOjE3ODg4Mzk1MjYsImV4cCI6MTc4ODg0MzEyNn0.mBpPRreaLBzWiJeA64SCFs20UVNiiJSt1MkPNFOPcXc",
+              "value": "",
               "type": "string"
             }
           ]
@@ -240,7 +240,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MkBleGFtcGxlLmNvbSIsInJvbGUiOiJEUklWRVIiLCJpYXQiOjE3ODg4Mzk1MjYsImV4cCI6MTc4ODg0MzEyNn0.mBpPRreaLBzWiJeA64SCFs20UVNiiJSt1MkPNFOPcXc",
+              "value": "",
               "type": "string"
             }
           ]
@@ -288,7 +288,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "yJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0MkBleGFtcGxlLmNvbSIsInJvbGUiOiJEUklWRVIiLCJpYXQiOjE3ODg5MDc1MjMsImV4cCI6MTc4ODkxMTEyM30._rI9LgR-H5MDmYc1O48KGg14Vwsiq1q2gqatrh9JTUI",
+              "value": "",
               "type": "string"
             }
           ]
@@ -431,7 +431,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwYXNzZW5nZXJAdGVzdC5jb20iLCJyb2xlIjoiUEFTU0VOR0VSIiwiaWF0IjoxNzg4OTIxOTU4LCJleHAiOjE3ODg5MjU1NTh9.1xWhedtq2v0bNbJRV-QduHyvlrjq7vRCOvZ9oJ1cC18",
+              "value": "",
               "type": "string"
             }
           ]
@@ -470,7 +470,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkcml2ZXJAdGVzdC5jb20iLCJyb2xlIjoiRFJJVkVSIiwiaWF0IjoxNzg4OTIyODE4LCJleHAiOjE3ODg5MjY0MTh9.HwbUx3znoVjASzBaajKzJGo4CdhXF2YlhZg62V9eQ0Q",
+              "value": "",
               "type": "string"
             }
           ]
@@ -517,7 +517,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkcml2ZXJAdGVzdC5jb20iLCJyb2xlIjoiRFJJVkVSIiwiaWF0IjoxNzg4OTIyODE4LCJleHAiOjE3ODg5MjY0MTh9.HwbUx3znoVjASzBaajKzJGo4CdhXF2YlhZg62V9eQ0Q",
+              "value": "",
               "type": "string"
             }
           ]
@@ -558,7 +558,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkcml2ZXJAdGVzdC5jb20iLCJyb2xlIjoiRFJJVkVSIiwiaWF0IjoxNzg4OTIyODE4LCJleHAiOjE3ODg5MjY0MTh9.HwbUx3znoVjASzBaajKzJGo4CdhXF2YlhZg62V9eQ0Q",
+              "value": "",
               "type": "string"
             }
           ]
@@ -605,7 +605,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwYXNzZW5nZXJAdGVzdC5jb20iLCJyb2xlIjoiUEFTU0VOR0VSIiwiaWF0IjoxNzg4OTI0ODQ3LCJleHAiOjE3ODg5Mjg0NDd9.mgBFGJrCYhJFr3SgAW3JK54UwV54kv19cKiU1yqVeDQ",
+              "value": "",
               "type": "string"
             }
           ]
@@ -644,7 +644,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwYXNzZW5nZXJAdGVzdC5jb20iLCJyb2xlIjoiUEFTU0VOR0VSIiwiaWF0IjoxNzg4OTI0ODQ3LCJleHAiOjE3ODg5Mjg0NDd9.mgBFGJrCYhJFr3SgAW3JK54UwV54kv19cKiU1yqVeDQ",
+              "value": "",
               "type": "string"
             }
           ]
@@ -683,7 +683,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwYXNzZW5nZXJAdGVzdC5jb20iLCJyb2xlIjoiUEFTU0VOR0VSIiwiaWF0IjoxNzg4OTI0ODQ3LCJleHAiOjE3ODg5Mjg0NDd9.mgBFGJrCYhJFr3SgAW3JK54UwV54kv19cKiU1yqVeDQ",
+              "value": "",
               "type": "string"
             }
           ]
@@ -722,7 +722,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4ODkyNzY1MCwiZXhwIjoxNzg4OTMxMjUwfQ.3_ERD3HbE7KqNLH73j3jlmZqmak3vWd8HAU0NISWho4",
+              "value": "",
               "type": "string"
             }
           ]
@@ -758,7 +758,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4ODkyNzY1MCwiZXhwIjoxNzg4OTMxMjUwfQ.3_ERD3HbE7KqNLH73j3jlmZqmak3vWd8HAU0NISWho4",
+              "value": "",
               "type": "string"
             }
           ]

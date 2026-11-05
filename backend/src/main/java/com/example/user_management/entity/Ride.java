@@ -1,5 +1,6 @@
 package com.example.user_management.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -15,6 +16,9 @@ public class Ride {
     @JoinColumn(name = "passenger_id", nullable = false)
     private User passenger;
 
+    // The ride's other party only needs the driver's vehicle, rating and live location -
+    // not the driver's licence number.
+    @JsonIgnoreProperties({"licenseNumber"})
     @ManyToOne
     @JoinColumn(name = "driver_id")
     private Driver driver;
