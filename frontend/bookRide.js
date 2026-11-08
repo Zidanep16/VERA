@@ -217,17 +217,19 @@
       fare = base + route.km * PER_KM;
       eta = route.mins;
     } else {
-      // Fallback estimate (text length) until a real route is found.
-      fare = base + Math.min(25, Math.max(0, Math.round((Math.max(pickup.length, destination.length) - 12) / 3)));
-      eta = Math.max(5, Math.min(35, Math.round((pickup.length + destination.length) / 4)));
+      // No route yet: show only the base fare. The real estimate appears once
+      // both addresses have been found.
+      fare = base;
+      eta = null;
     }
     fare = Math.round(fare * 100) / 100;
 
     document.getElementById('booking-pickup-summary').textContent = pickup || 'Not entered';
     document.getElementById('booking-destination-summary').textContent = destination || 'Not entered';
-    document.getElementById('booking-fare').textContent = `R ${fare.toFixed(2)}`;
+    document.getElementById('booking-fare').textContent =
+      haveRoute ? `R ${fare.toFixed(2)}` : `From R ${fare.toFixed(2)}`;
     document.getElementById('booking-eta').textContent =
-      haveRoute ? `${route.km} km | ETA ${eta} min` : `ETA ${eta} min`;
+      haveRoute ? `${route.km} km | ETA ${eta} min` : 'ETA --';
 
     return { pickup, destination, fare, eta };
   }
