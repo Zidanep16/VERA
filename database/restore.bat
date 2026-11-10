@@ -41,15 +41,17 @@ if /i "%DB_NAME%"=="vera" if not "%OK%"=="YES" (
   exit /b 1
 )
 
+REM Find mysql: on the PATH, or in any MySQL Server install folder (8.x, 9.x ...)
 set "MYSQL=mysql"
 where mysql >nul 2>nul
 if errorlevel 1 (
-  if exist "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" set "MYSQL=C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe"
-  if exist "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" set "MYSQL=C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"
+  for /d %%D in ("C:\Program Files\MySQL\MySQL Server *") do if exist "%%D\bin\mysql.exe" set "MYSQL=%%D\bin\mysql.exe"
 )
 
 echo Restoring "%FILE%" into database "%DB_NAME%" on %DB_HOST%:%DB_PORT% ...
-"%MYSQL%" --host=%DB_HOST% --port=%DB_PORT% --user=%DB_USER% -p -e "CREATE DATABASE IF NOT EXISTS `%DB_NAME%` CHARACTER SET utf8mb4; USE `%DB_NAME%`; SOURCE %FILE:\=/%;"
+REM The database is created if needed, then the backup file is fed in. This works with
+REM every MySQL client version (newer clients refuse SOURCE inside -e).
+(echo CREATE DATABASE IF NOT EXISTS `%DB_NAME%` CHARACTER SET utf8mb4;& echo USE `%DB_NAME%`;& type "%FILE%") | "%MYSQL%" --host=%DB_HOST% --port=%DB_PORT% --user=%DB_USER% -p
 if errorlevel 1 (
   echo RESTORE FAILED.
   exit /b 1

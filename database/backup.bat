@@ -29,12 +29,11 @@ set "HERE=%~dp0"
 set "BACKUP_DIR=%HERE%backups"
 if not exist "%BACKUP_DIR%" mkdir "%BACKUP_DIR%"
 
-REM Find mysqldump: on the PATH, or in the default MySQL Server 8 install folders
+REM Find mysqldump: on the PATH, or in any MySQL Server install folder (8.x, 9.x ...)
 set "DUMP=mysqldump"
 where mysqldump >nul 2>nul
 if errorlevel 1 (
-  if exist "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqldump.exe" set "DUMP=C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqldump.exe"
-  if exist "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe" set "DUMP=C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe"
+  for /d %%D in ("C:\Program Files\MySQL\MySQL Server *") do if exist "%%D\bin\mysqldump.exe" set "DUMP=%%D\bin\mysqldump.exe"
 )
 
 REM Date and time stamp that does not depend on the Windows region settings

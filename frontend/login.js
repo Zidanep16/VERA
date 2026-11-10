@@ -101,6 +101,77 @@
   wireImagePreview('signup-selfie', 'signup-selfie-preview', 'signup-selfie-status', 'Photo');
   wireImagePreview('signup-id-photo', 'signup-id-preview', 'signup-id-status', 'ID image');
 
+  // ============================================================
+  // Sign-up field rules. The API enforces the same rules (RegisterRequest),
+  // so these give instant feedback but can't be bypassed.
+  // ============================================================
+  const COMMON_PASSWORDS = ['12345678', '123456789', '1234567890', 'password', 'password1',
+    'password123', 'qwerty123', 'iloveyou', 'admin123', 'letmein1', 'welcome1', 'abc12345'];
+
+  const signupRules = {
+    'signup-name': (v) => {
+      const name = v.trim();
+      if (!name) return 'Please enter your full name.';
+      if (name.length < 2) return 'Your name must be at least 2 characters.';
+      if (name.length > 60) return 'Your name must be 60 characters or fewer.';
+      if (!/^[\p{L}][\p{L}' .-]*$/u.test(name)) return 'Your name can only contain letters, spaces, hyphens and apostrophes.';
+      return '';
+    },
+    'signup-email': (v) => {
+      const email = v.trim();
+      if (!email) return 'Please enter your email.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return 'Please enter a valid email, e.g. name@example.com.';
+      return '';
+    },
+    'signup-password': (v) => {
+      if (!v) return 'Please create a password.';
+      if (v.length < 8) return 'Your password must be at least 8 characters.';
+      if (v.length > 72) return 'Your password must be 72 characters or fewer.';
+      if (/^(.)\1+$/.test(v)) return 'Your password can\'t be the same character repeated.';
+      if (COMMON_PASSWORDS.includes(v.toLowerCase())) return 'That password is too common. Please choose another.';
+      if (!/[a-z]/.test(v) || !/[A-Z]/.test(v) || !/\d/.test(v) || !/[^A-Za-z\d]/.test(v)) {
+        return 'Use an uppercase letter, a lowercase letter, a number and a symbol.';
+      }
+      return '';
+    },
+    'signup-phone': (v) => {
+      const digits = v.replace(/[\s()-]/g, '');
+      if (!digits) return 'Please enter your phone number.';
+      if (!/^(0\d{9}|\+27\d{9})$/.test(digits)) return 'Please enter a valid South African number, e.g. 082 123 4567.';
+      return '';
+    }
+  };
+  const passwordHint = 'At least 8 characters, with an uppercase letter, a lowercase letter, a number and a symbol.';
+
+  // Shows the result under one field and colours its border. Returns the error ('' if valid).
+  function checkSignupField(id) {
+    const input = document.getElementById(id);
+    const feedback = document.getElementById(id + '-feedback');
+    const error = signupRules[id](input.value);
+    input.classList.toggle('input-invalid', !!error);
+    input.classList.toggle('input-valid', !error);
+    input.setAttribute('aria-invalid', error ? 'true' : 'false');
+    if (feedback) {
+      feedback.textContent = error || (id === 'signup-password' ? 'Strong password.' : '');
+      feedback.className = 'field-feedback ' + (error ? 'invalid' : 'valid');
+    }
+    return error;
+  }
+
+  // Check a field when the person leaves it, then live while they fix it.
+  Object.keys(signupRules).forEach((id) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    input.addEventListener('blur', () => { if (input.value) { input.dataset.touched = '1'; checkSignupField(id); } });
+    input.addEventListener('input', () => {
+      if (input.dataset.touched) checkSignupField(id);
+      else if (id === 'signup-password') {
+        const fb = document.getElementById('signup-password-feedback');
+        fb.textContent = passwordHint; fb.className = 'field-feedback';
+      }
+    });
+  });
+
   function setFeedback(id, text, kind) {
     const el = document.getElementById(id);
     el.textContent = text;
@@ -156,8 +227,28 @@
   document.getElementById('signup-form').addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    if (!validateSignupPasswordMatch()) {
-      setFeedback('signupFeedback', '❌ Passwords do not match.', 'error');
+    // Check every field and list all problems at once.
+    const errors = [];
+    let firstInvalid = null;
+    Object.keys(signupRules).forEach((id) => {
+      const input = document.getElementById(id);
+      input.dataset.touched = '1';
+      const error = checkSignupField(id);
+      if (error) { errors.push(error); if (!firstInvalid) firstInvalid = input; }
+    });
+    if (!signupConfirmPassword.value) {
+      errors.push('Please confirm your password.');
+      firstInvalid = firstInvalid || signupConfirmPassword;
+    } else if (!validateSignupPasswordMatch()) {
+      errors.push('Passwords do not match.');
+      firstInvalid = firstInvalid || signupConfirmPassword;
+    }
+    if (!document.getElementById('signup-selfie').files[0]) errors.push('Please add a photo of yourself.');
+    if (!document.getElementById('signup-id-photo').files[0]) errors.push('Please add a photo of your ID.');
+    if (!document.getElementById('signup-terms').checked) errors.push('Please agree to the terms and conditions.');
+    if (errors.length) {
+      setFeedback('signupFeedback', '❌ ' + errors.join(' • '), 'error');
+      if (firstInvalid) firstInvalid.focus();
       return;
     }
 

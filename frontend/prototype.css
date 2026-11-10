@@ -2024,3 +2024,12 @@ body.passenger-mode #screen-menu .passenger-menu-content { padding-top: 26px; }
   .content-card{border:1px solid #999 !important;box-shadow:none !important;break-inside:avoid}
   a{color:#000 !important;text-decoration:none !important}
 }
+
+/* Sign-up field validation: red/green borders next to the messages under each field */
+.form-card input.input-invalid:not([type=checkbox]):not([type=file]) {
+  border-color:#a13d48;
+  box-shadow:0 0 0 2px rgba(161,61,72,.18)
+}
+.form-card input.input-valid:not([type=checkbox]):not([type=file]) {
+  border-color:#397247
+}

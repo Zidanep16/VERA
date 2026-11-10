@@ -85,15 +85,18 @@
       </div>
       <h2 class="auth-title">Join the girl gang!</h2>
       <p class="auth-subtitle">Create your VERA account.</p>
-      <form class="form-card" id="signup-form">
+      <form class="form-card" id="signup-form" novalidate>
         <label for="signup-name">Full name</label>
-        <input id="signup-name" placeholder="Enter your full name" required type="text"/>
+        <input id="signup-name" placeholder="Enter your full name" required type="text" autocomplete="name" aria-describedby="signup-name-feedback"/>
+        <small class="field-feedback" id="signup-name-feedback" aria-live="polite"></small>
         <label for="signup-email">Email</label>
-        <input id="signup-email" placeholder="Enter your email" required type="email"/>
+        <input id="signup-email" placeholder="Enter your email" required type="email" autocomplete="email" aria-describedby="signup-email-feedback"/>
+        <small class="field-feedback" id="signup-email-feedback" aria-live="polite"></small>
         <label for="signup-password">Password</label>
-        <input id="signup-password" minlength="6" autocomplete="new-password" placeholder="Create a password (at least 6 characters)" required type="password"/>
+        <input id="signup-password" minlength="8" autocomplete="new-password" placeholder="Create a password" required type="password" aria-describedby="signup-password-feedback"/>
+        <small class="field-feedback" id="signup-password-feedback" aria-live="polite">At least 8 characters, with an uppercase letter, a lowercase letter, a number and a symbol.</small>
         <label for="signup-confirm-password">Confirm password</label>
-        <input id="signup-confirm-password" minlength="6" autocomplete="new-password" placeholder="Re-enter your password" required type="password" aria-describedby="password-match-message"/>
+        <input id="signup-confirm-password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password" required type="password" aria-describedby="password-match-message"/>
         <small class="field-feedback" id="password-match-message" aria-live="polite">Enter your password again to confirm it.</small>
 
         <div class="signup-upload-grid">
@@ -120,7 +123,8 @@
         </div>
 
         <label for="signup-phone">Phone number</label>
-        <input id="signup-phone" placeholder="e.g. 082 123 4567" required type="tel"/>
+        <input id="signup-phone" placeholder="e.g. 082 123 4567" required type="tel" autocomplete="tel" aria-describedby="signup-phone-feedback"/>
+        <small class="field-feedback" id="signup-phone-feedback" aria-live="polite"></small>
         <label class="terms-check">
           <input id="signup-terms" required type="checkbox"/>
           I agree to the terms and conditions

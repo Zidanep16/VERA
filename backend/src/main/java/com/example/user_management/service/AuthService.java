@@ -6,6 +6,7 @@ import com.example.user_management.dto.UserResponse;
 import com.example.user_management.entity.User;
 import com.example.user_management.entity.UserRole;
 import com.example.user_management.entity.VerificationStatus;
+import com.example.user_management.exception.BadRequestException;
 import com.example.user_management.exception.EmailAlreadyExistsException;
 import com.example.user_management.exception.InvalidCredentialsException;
 import com.example.user_management.exception.PhoneAlreadyExistsException;
@@ -31,7 +32,34 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
+    // Passwords that pass the character rules but are still too easy to guess.
+    // Same list as the sign-up page (frontend/login.js).
+    private static final List<String> COMMON_PASSWORDS = List.of(
+            "12345678", "123456789", "1234567890", "password", "password1",
+            "password123", "qwerty123", "iloveyou", "admin123", "letmein1", "welcome1", "abc12345");
+
+    /**
+     * Rules that need more than an annotation on RegisterRequest:
+     * a South African phone number (spaces, dashes and brackets allowed),
+     * and a password that isn't one repeated character or a common password.
+     */
+    static void validateNewAccount(RegisterRequest request) {
+        String digits = request.getPhone() == null ? "" : request.getPhone().replaceAll("[\\s()-]", "");
+        if (!digits.matches("^(0\\d{9}|\\+27\\d{9})$")) {
+            throw new BadRequestException("Please enter a valid South African phone number, e.g. 082 123 4567");
+        }
+        String password = request.getPassword() == null ? "" : request.getPassword();
+        if (password.matches("^(.)\\1+$")) {
+            throw new BadRequestException("Password can't be the same character repeated");
+        }
+        if (COMMON_PASSWORDS.contains(password.toLowerCase())) {
+            throw new BadRequestException("That password is too common. Please choose another");
+        }
+    }
+
     public String register(RegisterRequest request) {
+
+        validateNewAccount(request);
 
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new EmailAlreadyExistsException(

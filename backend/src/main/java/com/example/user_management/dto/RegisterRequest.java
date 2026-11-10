@@ -2,22 +2,31 @@ package com.example.user_management.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public class RegisterRequest {
 
+    // Same rules as the sign-up page (frontend/login.js).
     @NotBlank(message = "Name is required")
+    @Size(min = 2, max = 60, message = "Name must be between 2 and 60 characters")
+    @Pattern(regexp = "^[\\p{L}][\\p{L}' .-]*$",
+            message = "Name can only contain letters, spaces, hyphens and apostrophes")
     private String name;
 
     @NotBlank(message = "Email is required")
     @Email(message = "Please provide a valid email")
+    @Size(max = 254, message = "Email is too long")
     private String email;
 
+    // The South African format check is in AuthService (spaces and dashes are allowed).
     @NotBlank(message = "Phone number is required")
     private String phone;
 
     @NotBlank(message = "Password is required")
-    @Size(min = 6, message = "Password must be at least 6 characters")
+    @Size(min = 8, max = 72, message = "Password must be between 8 and 72 characters")
+    @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z\\d]).+$",
+            message = "Password must include an uppercase letter, a lowercase letter, a number and a symbol")
     private String password;
 
     // Optional: "PASSENGER" or "DRIVER". Defaults to PASSENGER if blank/invalid.
